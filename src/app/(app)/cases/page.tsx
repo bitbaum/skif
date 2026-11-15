@@ -59,16 +59,13 @@ export default async function CasesPage() {
             <Field label="When did it happen?">
               <TextInput name="happenedOn" type="date" />
             </Field>
-            <Field
+            <TextArea
               label="In your own words"
               hint="You can add to it later. Who contacted you, what they said, what you did."
-            >
-              <TextArea
-                name="summary"
-                maxLength={CASE_LIMITS.summaryMax}
-                rows={5}
-              />
-            </Field>
+              name="summary"
+              maxLength={CASE_LIMITS.summaryMax}
+              rows={5}
+            />
           </ActionForm>
         </Card>
         <Card title="Your case files">

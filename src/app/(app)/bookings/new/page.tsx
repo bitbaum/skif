@@ -77,9 +77,7 @@ export default async function NewBookingPage() {
               selected={[]}
               inline
             />
-            <Field label="Anything they should know (optional)" hint="Also revealed only after acceptance.">
-              <TextArea name="notes" maxLength={BOOKING_LIMITS.notesMax} />
-            </Field>
+            <TextArea label="Anything they should know (optional)" hint="Also revealed only after acceptance." name="notes" maxLength={BOOKING_LIMITS.notesMax} />
           </ActionForm>
         </Card>
         <Card title="From your preferences">

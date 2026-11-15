@@ -19,9 +19,8 @@ export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={inputClass} />;
 }
 
-export function TextArea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea rows={4} {...props} className={inputClass} />;
-}
+/** Every text area is chatkit's box: see ./text-area. */
+export { TextArea } from "./text-area";
 
 export function Select({
   options,
