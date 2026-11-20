@@ -129,16 +129,13 @@ export default async function PreferencesPage({
             selected={prefs?.languages ?? []}
             inline
           />
-          <Field
+          <TextArea
             label="What matters to you (optional)"
             hint="Shared with Operations, not with Protectors."
-          >
-            <TextArea
-              name="valuesNote"
-              maxLength={BOOKING_LIMITS.notesMax}
-              defaultValue={prefs?.valuesNote ?? ""}
-            />
-          </Field>
+            name="valuesNote"
+            maxLength={BOOKING_LIMITS.notesMax}
+            defaultValue={prefs?.valuesNote ?? ""}
+          />
         </ActionForm>
       </Prefs>
     </>

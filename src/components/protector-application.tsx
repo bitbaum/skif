@@ -72,15 +72,16 @@ export function ProtectorApplication({
             required
           />
         </Field>
-        <Field label="About you" hint={note("bio") ?? "How you keep situations calm. Customers read this."}>
-          <TextArea
-            name="bio"
-            maxLength={PROTECTOR_LIMITS.bioMax}
-            value={form.text("bio")}
-            onChange={(e) => form.setValue("bio", e.target.value)}
-            required
-          />
-        </Field>
+        <TextArea
+          label="About you"
+          hint={note("bio") ?? "How you keep situations calm. Customers read this."}
+          name="bio"
+          maxLength={PROTECTOR_LIMITS.bioMax}
+          value={form.text("bio")}
+          onChange={(e) => form.setValue("bio", e.target.value)}
+          required
+          speak
+        />
         <CheckboxGroup
           legend="Services you offer"
           name="services"
