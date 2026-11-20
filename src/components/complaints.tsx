@@ -1,7 +1,7 @@
 import { COMPLAINT_TEXT_MAX } from "@/config/complaints";
 import type { ComplaintAction } from "@/domain/complaints";
 import { ActionForm, type FormAction } from "./action-form";
-import { Field, TextArea } from "./fields";
+import { TextArea } from "./fields";
 
 const ACTION_COPY: Record<ComplaintAction, { label: string; field: string; hint?: string; variant: "primary" | "secondary" | "danger" }> = {
   ASK_PROTECTOR: {
@@ -44,9 +44,7 @@ export function ComplaintActions({
             hidden={{ complaintId, action: a }}
             className="space-y-2 rounded-lg border border-line p-3"
           >
-            <Field label={copy.field} hint={copy.hint}>
-              <TextArea name="text" rows={2} maxLength={COMPLAINT_TEXT_MAX} />
-            </Field>
+            <TextArea label={copy.field} hint={copy.hint} name="text" rows={2} maxLength={COMPLAINT_TEXT_MAX} />
           </ActionForm>
         );
       })}

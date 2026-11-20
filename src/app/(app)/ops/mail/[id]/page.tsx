@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
-import { Field, TextArea } from "@/components/fields";
+import { TextArea } from "@/components/fields";
 import {
   Badge,
   Card,
@@ -102,17 +102,14 @@ export default async function OpsMailPage({
               submitLabel="Send the answer"
               hidden={{ mailId: mail.id }}
             >
-              <Field
+              <TextArea
                 label={`To ${mail.fromAddress}`}
                 hint={`Sent from Skif; their reply comes back to ${skifAddress()} and lands here.`}
-              >
-                <TextArea
-                  name="text"
-                  rows={6}
-                  maxLength={MAIL_REPLY_MAX}
-                  required
-                />
-              </Field>
+                name="text"
+                rows={6}
+                maxLength={MAIL_REPLY_MAX}
+                required
+              />
             </ActionForm>
             <div className="mt-4">
               <ActionForm

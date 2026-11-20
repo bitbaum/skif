@@ -43,9 +43,7 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
           {RATING_DIMENSIONS.map((d) => (
             <RatingScale key={d.key} name={d.key} question={d.question} optional={d.optional} />
           ))}
-          <Field label="Anything else (optional)">
-            <TextArea name="comment" maxLength={RATING_COMMENT_MAX} />
-          </Field>
+          <TextArea label="Anything else (optional)" name="comment" maxLength={RATING_COMMENT_MAX} />
         </ActionForm>
       ) : booking.status === "COMPLETED" ? (
         <RatingSummary rating={rating} />
@@ -125,9 +123,7 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
             <Field label="What is it about?">
               <Select name="category" options={COMPLAINT_CATEGORIES} />
             </Field>
-            <Field label="What happened">
-              <TextArea name="body" maxLength={COMPLAINT_TEXT_MAX} required />
-            </Field>
+            <TextArea label="What happened" name="body" maxLength={COMPLAINT_TEXT_MAX} required />
           </ActionForm>
         </FoldCard>
         {reports.length > 0 && (

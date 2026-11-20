@@ -76,9 +76,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
             <Select name="severity" options={[{ key: "", label: "—" }, ...INCIDENT_SEVERITIES]} />
           </Field>
         </div>
-        <Field label="In your words">
-          <TextArea name="summary" maxLength={BOOKING_LIMITS.notesMax} required />
-        </Field>
+        <TextArea label="In your words" name="summary" maxLength={BOOKING_LIMITS.notesMax} required />
         <label className="flex min-h-11 items-center gap-2 text-sm">
           <input type="checkbox" name="policeInvolved" className="accent-accent" />
           The police were involved

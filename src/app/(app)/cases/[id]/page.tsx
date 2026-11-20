@@ -111,15 +111,14 @@ export default async function CasePage({
               >
                 <TextInput name="at" type="datetime-local" required />
               </Field>
-              <Field label="What happened">
-                <TextArea
-                  name="what"
-                  rows={2}
-                  maxLength={CASE_LIMITS.whatMax}
-                  placeholder="They called from +41 77 … and said they were from PostFinance."
-                  required
-                />
-              </Field>
+              <TextArea
+                label="What happened"
+                name="what"
+                rows={2}
+                maxLength={CASE_LIMITS.whatMax}
+                placeholder="They called from +41 77 … and said they were from PostFinance."
+                required
+              />
             </ActionForm>
           </Card>
 
@@ -216,14 +215,13 @@ export default async function CasePage({
                   maxLength={CASE_LIMITS.referenceMax}
                 />
               </Field>
-              <Field label="In your own words">
-                <TextArea
-                  name="summary"
-                  defaultValue={c.summary}
-                  rows={6}
-                  maxLength={CASE_LIMITS.summaryMax}
-                />
-              </Field>
+              <TextArea
+                label="In your own words"
+                name="summary"
+                defaultValue={c.summary}
+                rows={6}
+                maxLength={CASE_LIMITS.summaryMax}
+              />
             </ActionForm>
           </FoldCard>
         </div>
