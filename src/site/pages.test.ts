@@ -21,4 +21,19 @@ describe("translated pages and articles", () => {
       for (const [slug, tr] of Object.entries(articles)) expectSameShape(RESEARCH.find((r) => r.slug === slug), tr, `${locale}/${slug}`, SAME);
     });
   }
+
+  // The page once said the microphone is "never requested" while a Protector
+  // applicant can dictate. It must say plainly when the microphone is used.
+  const FALSE_CLAIM = /(microphone|mikrofon|microfono)[^.]{0,40}(never|nie\b|jamais|mai\b)|(never|nie\b|jamais|mai\b)[^.]{0,40}(microphone|mikrofon|microfono)/i;
+  const MIC = { en: /microphone/i, de: /mikrofon/i, fr: /microphone/i, it: /microfono/i };
+  const STEP = { en: /Groq.*text/i, de: /Groq.*Text/i, fr: /Groq.*texte/i, it: /Groq.*testo/i };
+  for (const locale of ["en", "de", "fr", "it"] as const) {
+    it(`${locale}: the privacy page says when the microphone is used and where the audio goes`, () => {
+      const page = locale === "en" ? ENGLISH_PAGES.privacy() : PAGE_TRANSLATIONS[locale].privacy;
+      const text = JSON.stringify(page);
+      expect(text).toMatch(MIC[locale]);
+      expect(text).toMatch(STEP[locale]);
+      expect(text).not.toMatch(FALSE_CLAIM);
+    });
+  }
 });

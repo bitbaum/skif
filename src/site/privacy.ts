@@ -41,9 +41,17 @@ export function privacyPage(): SitePage {
         anchor: "not",
         items: [
           { term: "Your location", detail: "No tracking, ever. A booking holds the meeting point you type." },
-          { term: "Camera and microphone", detail: "Never requested." },
+          { term: "Your camera", detail: "Never requested." },
           { term: "Your quick check and checklists", detail: "Worked out and remembered in your browser only. Nothing you tick there reaches Skif." },
           { term: "Analytics and advertising", detail: "None. Public pages load one feedback button so you can report a problem if you choose to; pages behind sign-in load no third-party script." },
+        ],
+      },
+      {
+        kind: "prose",
+        heading: "If you choose to speak",
+        anchor: "microphone",
+        paragraphs: [
+          "Skif asks for your microphone only when you tap it to dictate, today only on the Protector application. Your browser asks you first. The recording goes through Skif's server to Groq, a speech-to-text service, which turns it into text; Skif does not keep the audio. You read the text and change it before you send it, and only that text is kept.",
         ],
       },
       {

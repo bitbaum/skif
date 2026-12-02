@@ -53,7 +53,7 @@ export const PRIVACY_IT: SitePage = {
           term: "La tua posizione",
           detail: "Nessun tracciamento, mai. Una prenotazione contiene il punto d'incontro che scrivi tu.",
         },
-        { term: "Fotocamera e microfono", detail: "Mai richiesti." },
+        { term: "La tua fotocamera", detail: "Mai richiesta." },
         {
           term: "Il tuo controllo rapido e le tue liste",
           detail: "Elaborati e memorizzati solo nel tuo browser. Nulla di ciò che spunti lì arriva a Skif.",
@@ -62,6 +62,14 @@ export const PRIVACY_IT: SitePage = {
           term: "Statistiche e pubblicità",
           detail: "Nessuna. Le pagine pubbliche caricano un pulsante per il feedback, così puoi segnalare un problema se lo desideri; le pagine dopo l'accesso non caricano alcuno script di terzi.",
         },
+      ],
+    },
+    {
+      kind: "prose",
+      heading: "Se scegli di parlare",
+      anchor: "microphone",
+      paragraphs: [
+        "Skif chiede il tuo microfono solo se lo tocchi per dettare, oggi soltanto nella candidatura come Protector. Prima te lo chiede il browser. La registrazione passa dal server di Skif a Groq, un servizio di riconoscimento vocale, che la trasforma in testo; Skif non conserva l'audio. Rileggi il testo e lo modifichi prima di inviarlo, e solo quel testo viene conservato.",
       ],
     },
     {

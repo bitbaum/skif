@@ -34,9 +34,17 @@ export const PRIVACY_FR: SitePage = {
       anchor: "not",
       items: [
         { term: "Votre position", detail: "Aucun suivi, jamais. Une réservation contient le lieu de rendez-vous que vous saisissez." },
-        { term: "Caméra et microphone", detail: "Jamais demandés." },
+        { term: "Votre caméra", detail: "Jamais demandée." },
         { term: "Votre contrôle rapide et vos listes", detail: "Calculés et mémorisés uniquement dans votre navigateur. Rien de ce que vous y cochez ne parvient à Skif." },
         { term: "Statistiques d'audience et publicité", detail: "Aucune. Les pages publiques chargent un seul bouton de retour d'expérience, pour que vous puissiez signaler un problème si vous le souhaitez ; les pages accessibles après connexion ne chargent aucun script tiers." },
+      ],
+    },
+    {
+      kind: "prose",
+      heading: "Si vous choisissez de parler",
+      anchor: "microphone",
+      paragraphs: [
+        "Skif ne demande votre microphone que si vous le touchez pour dicter, aujourd'hui uniquement sur la candidature de Protector. Votre navigateur vous demande d'abord. L'enregistrement passe par le serveur de Skif jusqu'à Groq, un service de reconnaissance vocale, qui le transforme en texte ; Skif ne conserve pas l'audio. Vous relisez le texte et le modifiez avant de l'envoyer, et seul ce texte est conservé.",
       ],
     },
     {
