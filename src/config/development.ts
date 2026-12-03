@@ -53,6 +53,10 @@ export const PUBLIC_DEVELOPMENT: DevelopmentProfile = {
   ],
   changelog: [
     {
+      date: "2026-12-02",
+      done: "Corrected the privacy page: it said the microphone is never requested. It is asked for only if you choose to speak your answer on the Protector application; the audio is turned into text and not kept.",
+    },
+    {
       date: "2026-10-23",
       done: "Booking a Protector now asks what they should call you the first time, because starting out no longer makes you give a name; they see it once they accept, and you are not asked again. And Operations reads a Protector's hours as \"Every day 10:00–23:30\" instead of seven identical lines.",
     },

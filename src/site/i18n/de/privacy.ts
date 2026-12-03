@@ -42,7 +42,7 @@ export const PRIVACY_DE: SitePage = {
       anchor: "not",
       items: [
         { term: "Deinen Standort", detail: "Kein Tracking, niemals. Eine Buchung enthält den Treffpunkt, den du eintippst." },
-        { term: "Kamera und Mikrofon", detail: "Werden nie angefragt." },
+        { term: "Deine Kamera", detail: "Wird nie angefragt." },
         {
           term: "Deinen Schnellcheck und deine Checklisten",
           detail: "Werden nur in deinem Browser ausgewertet und gespeichert. Nichts, was du dort ankreuzt, erreicht Skif.",
@@ -51,6 +51,14 @@ export const PRIVACY_DE: SitePage = {
           term: "Analyse und Werbung",
           detail: "Keine. Öffentliche Seiten laden einen Feedback-Knopf, damit du ein Problem melden kannst, wenn du willst; Seiten hinter der Anmeldung laden kein Skript von Dritten.",
         },
+      ],
+    },
+    {
+      kind: "prose",
+      heading: "Wenn du sprechen willst",
+      anchor: "microphone",
+      paragraphs: [
+        "Skif fragt nur dann nach deinem Mikrofon, wenn du es zum Diktieren antippst, heute nur bei der Bewerbung als Protector. Dein Browser fragt dich zuerst. Die Aufnahme geht über den Server von Skif zu Groq, einem Dienst für Spracherkennung, der daraus Text macht; Skif behält die Aufnahme nicht. Du liest den Text und änderst ihn, bevor du ihn abschickst, und nur dieser Text wird gespeichert.",
       ],
     },
     {
