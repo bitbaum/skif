@@ -42,6 +42,8 @@ export const PRIVACY_IT: SitePage = {
           "Quale persona delle Operazioni ha aperto un dato sensibile, e quando.",
           "Le Operazioni",
         ],
+          ["Avviso di mancata risposta (solo se attivi il server di Skif)", "La scadenza, le iscrizioni alle notifiche dei tuoi contatti e, solo se lo scegli, il tuo ultimo luogo noto. Nessun account, nome o messaggio. Eliminato quando ti fai vivo, o 24 ore dopo l'avviso.", "I sistemi di Skif; i tuoi contatti ricevono l'avviso e il luogo"],
+          ["Passaggi di consegna", "Se per una prenotazione è stato consegnato un dispositivo in prestito o fatto un accompagnamento, da chi e quando.", "La gestione"],
       ],
     },
     {
@@ -51,7 +53,7 @@ export const PRIVACY_IT: SitePage = {
       items: [
         {
           term: "La tua posizione",
-          detail: "Nessun tracciamento, mai. Una prenotazione contiene il punto d'incontro che scrivi tu.",
+          detail: "Nessun tracciamento, mai. Una prenotazione contiene il punto d'incontro che scrivi, e un controllo tramite server contiene il tuo ultimo luogo noto solo se scegli di aggiungerlo.",
         },
         { term: "La tua fotocamera", detail: "Mai richiesta." },
         {
@@ -66,10 +68,27 @@ export const PRIVACY_IT: SitePage = {
     },
     {
       kind: "prose",
+      heading: "Cosa resta sul tuo telefono",
+      anchor: "device",
+      paragraphs: [
+        "I contatti per l'allarme, il registro dei tuoi avvisi, la scheda del dispositivo, gli appunti per la denuncia, il numero dell'incarto, il luogo scelto e le registrazioni restano nel browser del tuo dispositivo. Skif non li riceve. Una posizione lascia il telefono solo in un messaggio che invii tu alle persone che scegli, o in un controllo tramite server che attivi tu.",
+        "I registri degli avvisi e gli appunti vengono eliminati dopo 30 giorni; questi e tutto il resto puoi eliminarli in qualsiasi momento.",
+      ],
+    },
+    {
+      kind: "prose",
+      heading: "Registrare una conversazione",
+      anchor: "recording",
+      paragraphs: [
+        "La registrazione inizia solo dopo che confermi che tutti i partecipanti hanno acconsentito. Si registra solo l'audio, un segnale resta sullo schermo finché non fermi, e la registrazione resta sul tuo dispositivo: non viene caricata, trascritta né inviata a Skif o al tuo Protector. Puoi ascoltarla, salvarla, eliminarla o eliminare tutto.",
+      ],
+    },
+    {
+      kind: "prose",
       heading: "Se scegli di parlare",
       anchor: "microphone",
       paragraphs: [
-        "Skif chiede il tuo microfono solo se lo tocchi per dettare, oggi soltanto nella candidatura come Protector. Prima te lo chiede il browser. La registrazione passa dal server di Skif a Groq, un servizio di riconoscimento vocale, che la trasforma in testo; Skif non conserva l'audio. Rileggi il testo e lo modifichi prima di inviarlo, e solo quel testo viene conservato.",
+        "Skif chiede il tuo microfono solo se lo tocchi per dettare, nella candidatura come Protector e, dopo un furto, per i tuoi appunti per la denuncia. Prima te lo chiede il browser. La registrazione passa dal server di Skif a Groq, un servizio di riconoscimento vocale, che la trasforma in testo; Skif non conserva l'audio. Rileggi il testo e lo modifichi prima di inviarlo, e solo quel testo viene conservato.",
       ],
     },
     {
@@ -77,7 +96,7 @@ export const PRIVACY_IT: SitePage = {
       heading: "Dove si trovano, e come cancellarli",
       anchor: "where",
       paragraphs: [
-        "Tutto si trova nella banca dati di Skif, su un server che gestisce in Germania, mai presso un'azienda di telecamere, di allarmi o di pubblicità.",
+        "Ciò che Skif conserva si trova nella sua banca dati, su un server che gestisce in Germania, mai presso un'azienda di telecamere, di allarmi o di pubblicità.",
         "Puoi cancellare il tuo account, e con esso come accedi, in «Il tuo account». Cancellare da solo i dati che contiene non è ancora possibile. Finché non lo sarà, scrivi a cato@orangecat.ch e una persona li cancella.",
       ],
     },

@@ -33,6 +33,8 @@ export function privacyPage(): SitePage {
           ["Bookings", "The service, time, district and meeting point, your notes, the booking's messages, the report and your rating.", "You, Operations, and the Protector — the meeting point only after they accept"],
           ["Complaints", "What you raise, the answer, and the decision.", "You, Operations, and the Protector concerned"],
           ["Access log", "Which Operations person opened a sensitive record, and when.", "Operations"],
+          ["Check-in warning (only if you switch on Skif's server for it)", "The deadline, your contacts' push subscriptions and, only if you choose, your last known place. No account, name or message. Deleted when you check in, or 24 hours after the warning.", "Skif's systems; your contacts get the warning and the place"],
+          ["Hand-over steps", "Whether a loaner device was handed over or an escort made on a booking, by whom and when.", "Operations"],
         ],
       },
       {
@@ -40,7 +42,7 @@ export function privacyPage(): SitePage {
         heading: "What Skif does not collect",
         anchor: "not",
         items: [
-          { term: "Your location", detail: "No tracking, ever. A booking holds the meeting point you type." },
+          { term: "Your location", detail: "No tracking, ever. A booking holds the meeting point you type, and a server check-in holds your last known place only if you choose to include it." },
           { term: "Your camera", detail: "Never requested." },
           { term: "Your quick check and checklists", detail: "Worked out and remembered in your browser only. Nothing you tick there reaches Skif." },
           { term: "Analytics and advertising", detail: "None. Public pages load one feedback button so you can report a problem if you choose to; pages behind sign-in load no third-party script." },
@@ -48,10 +50,27 @@ export function privacyPage(): SitePage {
       },
       {
         kind: "prose",
+        heading: "What stays on your phone",
+        anchor: "device",
+        paragraphs: [
+          "Your alert contacts, the record of your alerts, your device card, your notes for the report, your police case number, the place you chose and your recordings are kept in your browser on your device. Skif does not receive them. A location leaves your phone only in a message you send yourself to people you choose, or in a server check-in you switch on.",
+          "Alert records and notes for the report are deleted after 30 days; each of them, and the rest, you can delete at any time.",
+        ],
+      },
+      {
+        kind: "prose",
+        heading: "Recording a conversation",
+        anchor: "recording",
+        paragraphs: [
+          "Recording starts only after you confirm that everyone taking part has agreed. Only sound is recorded, a sign stays on the screen until you stop, and the recording stays on your device: it is not uploaded, not transcribed, and not sent to Skif or your Protector. You can play, save, delete or delete all.",
+        ],
+      },
+      {
+        kind: "prose",
         heading: "If you choose to speak",
         anchor: "microphone",
         paragraphs: [
-          "Skif asks for your microphone only when you tap it to dictate, today only on the Protector application. Your browser asks you first. The recording goes through Skif's server to Groq, a speech-to-text service, which turns it into text; Skif does not keep the audio. You read the text and change it before you send it, and only that text is kept.",
+          "Skif asks for your microphone only when you tap it to dictate, on the Protector application and, in the after-a-theft kit, for your notes for the report. Your browser asks you first. The recording goes through Skif's server to Groq, a speech-to-text service, which turns it into text; Skif does not keep the audio. You read the text and change it before you send it, and only that text is kept.",
         ],
       },
       {
@@ -59,7 +78,7 @@ export function privacyPage(): SitePage {
         heading: "Where it lives, and deleting it",
         anchor: "where",
         paragraphs: [
-          "Everything is in Skif's own database on a server it runs in Germany, never with a camera, alarm or advertising company.",
+          "What Skif stores is in its own database on a server it runs in Germany, never with a camera, alarm or advertising company.",
           `You can delete your account, and with it how you sign in, under Your account. Deleting the records it holds yourself is not built yet. Until it is, write to ${CONTACT_EMAIL} and a person deletes them.`,
         ],
       },

@@ -34,6 +34,8 @@ export const PRIVACY_DE: SitePage = {
         ],
         ["Beschwerden", "Was du vorbringst, die Antwort und der Entscheid.", "Du, der Betrieb und der betroffene Protector"],
         ["Zugriffsprotokoll", "Welche Person im Betrieb einen heiklen Eintrag geöffnet hat, und wann.", "Der Betrieb"],
+          ["Rückmelde-Warnung (nur wenn du dafür den Server von Skif einschaltest)", "Die Frist, die Push-Abos deiner Kontakte und nur auf deinen Wunsch dein letzter bekannter Ort. Kein Konto, kein Name, keine Nachricht. Gelöscht, wenn du dich zurückmeldest, oder 24 Stunden nach der Warnung.", "Skifs Systeme; deine Kontakte bekommen die Warnung und den Ort"],
+          ["Übergabe-Schritte", "Ob zu einer Buchung ein Leihgerät übergeben wurde oder eine Begleitung stattfand, durch wen und wann.", "Der Betrieb"],
       ],
     },
     {
@@ -41,7 +43,7 @@ export const PRIVACY_DE: SitePage = {
       heading: "Was Skif nicht sammelt",
       anchor: "not",
       items: [
-        { term: "Deinen Standort", detail: "Kein Tracking, niemals. Eine Buchung enthält den Treffpunkt, den du eintippst." },
+        { term: "Deinen Standort", detail: "Kein Tracking, niemals. Eine Buchung enthält den Treffpunkt, den du eintippst, und eine Rückmeldung über den Server nur dann deinen letzten bekannten Ort, wenn du ihn mitgeben willst." },
         { term: "Deine Kamera", detail: "Wird nie angefragt." },
         {
           term: "Deinen Schnellcheck und deine Checklisten",
@@ -55,10 +57,27 @@ export const PRIVACY_DE: SitePage = {
     },
     {
       kind: "prose",
+      heading: "Was auf deinem Telefon bleibt",
+      anchor: "device",
+      paragraphs: [
+        "Deine Alarm-Kontakte, das Protokoll deiner Alarme, deine Gerätekarte, deine Notizen für die Anzeige, deine Fallnummer, der gewählte Ort und deine Aufnahmen liegen in deinem Browser auf deinem Gerät. Skif bekommt sie nicht. Ein Standort verlässt dein Telefon nur in einer Nachricht, die du selbst an Personen deiner Wahl schickst, oder bei einer Rückmeldung über den Server, die du einschaltest.",
+        "Alarm-Protokolle und Notizen für die Anzeige werden nach 30 Tagen gelöscht; diese und alles andere kannst du jederzeit selbst löschen.",
+      ],
+    },
+    {
+      kind: "prose",
+      heading: "Ein Gespräch aufnehmen",
+      anchor: "recording",
+      paragraphs: [
+        "Die Aufnahme beginnt erst, wenn du bestätigst, dass alle Beteiligten zugestimmt haben. Aufgenommen wird nur der Ton, ein Zeichen bleibt auf dem Bildschirm, bis du stoppst, und die Aufnahme bleibt auf deinem Gerät: Sie wird nicht hochgeladen, nicht abgeschrieben und weder an Skif noch an deinen Protector geschickt. Du kannst sie abspielen, speichern, löschen oder alles löschen.",
+      ],
+    },
+    {
+      kind: "prose",
       heading: "Wenn du sprechen willst",
       anchor: "microphone",
       paragraphs: [
-        "Skif fragt nur dann nach deinem Mikrofon, wenn du es zum Diktieren antippst, heute nur bei der Bewerbung als Protector. Dein Browser fragt dich zuerst. Die Aufnahme geht über den Server von Skif zu Groq, einem Dienst für Spracherkennung, der daraus Text macht; Skif behält die Aufnahme nicht. Du liest den Text und änderst ihn, bevor du ihn abschickst, und nur dieser Text wird gespeichert.",
+        "Skif fragt nur dann nach deinem Mikrofon, wenn du es zum Diktieren antippst, bei der Bewerbung als Protector und, nach einem Diebstahl, für deine Notizen für die Anzeige. Dein Browser fragt dich zuerst. Die Aufnahme geht über den Server von Skif zu Groq, einem Dienst für Spracherkennung, der daraus Text macht; Skif behält die Aufnahme nicht. Du liest den Text und änderst ihn, bevor du ihn abschickst, und nur dieser Text wird gespeichert.",
       ],
     },
     {
@@ -66,7 +85,7 @@ export const PRIVACY_DE: SitePage = {
       heading: "Wo es liegt, und wie es gelöscht wird",
       anchor: "where",
       paragraphs: [
-        "Alles liegt in Skifs eigener Datenbank auf einem Server, den Skif in Deutschland betreibt, nie bei einer Kamera-, Alarm- oder Werbefirma.",
+        "Was Skif speichert, liegt in seiner eigenen Datenbank auf einem Server, den Skif in Deutschland betreibt, nie bei einer Kamera-, Alarm- oder Werbefirma.",
         "Dein Konto, und damit wie du dich anmeldest, löschst du unter «Dein Konto». Die Einträge darin selbst zu löschen, ist noch nicht gebaut. Bis es so weit ist, schreib an cato@orangecat.ch, und ein Mensch löscht sie.",
       ],
     },

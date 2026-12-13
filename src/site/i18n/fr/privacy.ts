@@ -26,6 +26,8 @@ export const PRIVACY_FR: SitePage = {
         ["Réservations", "Le service, l'heure, le quartier et le lieu de rendez-vous, vos remarques, les messages de la réservation, le rapport et votre évaluation.", "Vous, les opérations et le Protector — le lieu de rendez-vous seulement après qu'il a accepté"],
         ["Plaintes", "Ce que vous soulevez, la réponse et la décision.", "Vous, les opérations et le Protector concerné"],
         ["Journal des accès", "Quelle personne des opérations a ouvert une donnée sensible, et quand.", "Les opérations"],
+          ["Avertissement de suivi (seulement si vous activez le serveur de Skif)", "L'échéance, les abonnements aux notifications de vos contacts et, seulement si vous le choisissez, votre dernier lieu connu. Ni compte, ni nom, ni message. Supprimé quand vous donnez des nouvelles, ou 24 heures après l'avertissement.", "Les systèmes de Skif ; vos contacts reçoivent l'avertissement et le lieu"],
+          ["Étapes de remise", "Si un appareil a été prêté ou une personne accompagnée pour une réservation, par qui et quand.", "L'exploitation"],
       ],
     },
     {
@@ -33,7 +35,7 @@ export const PRIVACY_FR: SitePage = {
       heading: "Ce que Skif ne collecte pas",
       anchor: "not",
       items: [
-        { term: "Votre position", detail: "Aucun suivi, jamais. Une réservation contient le lieu de rendez-vous que vous saisissez." },
+        { term: "Votre position", detail: "Aucun suivi, jamais. Une réservation contient le point de rendez-vous que vous tapez, et un suivi par le serveur ne contient votre dernier lieu connu que si vous choisissez de le joindre." },
         { term: "Votre caméra", detail: "Jamais demandée." },
         { term: "Votre contrôle rapide et vos listes", detail: "Calculés et mémorisés uniquement dans votre navigateur. Rien de ce que vous y cochez ne parvient à Skif." },
         { term: "Statistiques d'audience et publicité", detail: "Aucune. Les pages publiques chargent un seul bouton de retour d'expérience, pour que vous puissiez signaler un problème si vous le souhaitez ; les pages accessibles après connexion ne chargent aucun script tiers." },
@@ -41,10 +43,27 @@ export const PRIVACY_FR: SitePage = {
     },
     {
       kind: "prose",
+      heading: "Ce qui reste sur votre téléphone",
+      anchor: "device",
+      paragraphs: [
+        "Vos contacts d'alerte, le relevé de vos alertes, la fiche de votre appareil, vos notes pour la plainte, votre numéro de dossier, le lieu choisi et vos enregistrements sont conservés dans votre navigateur, sur votre appareil. Skif ne les reçoit pas. Une position ne quitte votre téléphone que dans un message que vous envoyez vous-même aux personnes de votre choix, ou dans un suivi par le serveur que vous activez.",
+        "Les relevés d'alerte et les notes pour la plainte sont supprimés après 30 jours ; vous pouvez les supprimer, comme le reste, à tout moment.",
+      ],
+    },
+    {
+      kind: "prose",
+      heading: "Enregistrer une conversation",
+      anchor: "recording",
+      paragraphs: [
+        "L'enregistrement ne commence qu'après que vous avez confirmé que tous les participants ont accepté. Seul le son est enregistré, un signal reste à l'écran jusqu'à l'arrêt, et l'enregistrement reste sur votre appareil : il n'est ni téléversé, ni transcrit, ni envoyé à Skif ou à votre Protector. Vous pouvez l'écouter, l'exporter, le supprimer ou tout supprimer.",
+      ],
+    },
+    {
+      kind: "prose",
       heading: "Si vous choisissez de parler",
       anchor: "microphone",
       paragraphs: [
-        "Skif ne demande votre microphone que si vous le touchez pour dicter, aujourd'hui uniquement sur la candidature de Protector. Votre navigateur vous demande d'abord. L'enregistrement passe par le serveur de Skif jusqu'à Groq, un service de reconnaissance vocale, qui le transforme en texte ; Skif ne conserve pas l'audio. Vous relisez le texte et le modifiez avant de l'envoyer, et seul ce texte est conservé.",
+        "Skif ne demande votre microphone que si vous le touchez pour dicter, sur la candidature de Protector et, après un vol, pour vos notes pour la plainte. Votre navigateur vous demande d'abord. L'enregistrement passe par le serveur de Skif jusqu'à Groq, un service de reconnaissance vocale, qui le transforme en texte ; Skif ne conserve pas l'audio. Vous relisez le texte et le modifiez avant de l'envoyer, et seul ce texte est conservé.",
       ],
     },
     {
@@ -52,7 +71,7 @@ export const PRIVACY_FR: SitePage = {
       heading: "Où se trouvent ces données, et leur suppression",
       anchor: "where",
       paragraphs: [
-        "Tout se trouve dans la propre base de données de Skif, sur un serveur qu'il exploite en Allemagne, jamais chez une entreprise de caméras, d'alarmes ou de publicité.",
+        "Ce que Skif enregistre se trouve dans sa propre base de données, sur un serveur qu'il exploite en Allemagne, jamais chez une entreprise de caméras, d'alarmes ou de publicité.",
         "Vous pouvez supprimer votre compte, et avec lui votre façon de vous connecter, sous « Votre compte ». La suppression par vous-même des données qu'il contient n'est pas encore disponible. D'ici là, écrivez à cato@orangecat.ch et une personne les supprime.",
       ],
     },
