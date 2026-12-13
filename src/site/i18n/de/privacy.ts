@@ -60,7 +60,7 @@ export const PRIVACY_DE: SitePage = {
       heading: "Was auf deinem Telefon bleibt",
       anchor: "device",
       paragraphs: [
-        "Deine Alarm-Kontakte, das Protokoll deiner Alarme, deine Gerätekarte, deine Notizen für die Anzeige, deine Fallnummer, der gewählte Ort und deine Aufnahmen liegen in deinem Browser auf deinem Gerät. Skif bekommt sie nicht. Ein Standort verlässt dein Telefon nur in einer Nachricht, die du selbst an Personen deiner Wahl schickst, oder bei einer Rückmeldung über den Server, die du einschaltest.",
+        "Deine Alarm-Kontakte, das Protokoll deiner Alarme, deine Gerätekarte, deine Notizen für die Anzeige, deine Fallnummer, der gewählte Ort und deine Aufnahmen liegen in deinem Browser auf deinem Gerät. Skif bekommt sie nicht. Nichts geht an die Polizei, ausser du entscheidest es oder das Gesetz verpflichtet uns dazu. Ein Standort verlässt dein Telefon nur in einer Nachricht, die du selbst an Personen deiner Wahl schickst, oder bei einer Rückmeldung über den Server, die du einschaltest.",
         "Alarm-Protokolle und Notizen für die Anzeige werden nach 30 Tagen gelöscht; diese und alles andere kannst du jederzeit selbst löschen.",
       ],
     },

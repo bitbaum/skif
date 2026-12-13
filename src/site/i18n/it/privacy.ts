@@ -71,7 +71,7 @@ export const PRIVACY_IT: SitePage = {
       heading: "Cosa resta sul tuo telefono",
       anchor: "device",
       paragraphs: [
-        "I contatti per l'allarme, il registro dei tuoi avvisi, la scheda del dispositivo, gli appunti per la denuncia, il numero dell'incarto, il luogo scelto e le registrazioni restano nel browser del tuo dispositivo. Skif non li riceve. Una posizione lascia il telefono solo in un messaggio che invii tu alle persone che scegli, o in un controllo tramite server che attivi tu.",
+        "I contatti per l'allarme, il registro dei tuoi avvisi, la scheda del dispositivo, gli appunti per la denuncia, il numero dell'incarto, il luogo scelto e le registrazioni restano nel browser del tuo dispositivo. Skif non li riceve. Nulla viene inviato alla polizia se non lo decidi tu, salvo quando la legge ci obbliga. Una posizione lascia il telefono solo in un messaggio che invii tu alle persone che scegli, o in un controllo tramite server che attivi tu.",
         "I registri degli avvisi e gli appunti vengono eliminati dopo 30 giorni; questi e tutto il resto puoi eliminarli in qualsiasi momento.",
       ],
     },

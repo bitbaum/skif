@@ -170,10 +170,10 @@ const DE: Translations = {
     when: "Dein Telefon, Portemonnaie oder deine Tasche wurde gerade gestohlen.",
     steps: [
       { text: "Sperr das Telefon oder schalte den Verloren-Modus ein.", detail: "Von einem anderen Telefon oder Computer aus: Apple «Wo ist?» oder Google Find Hub." },
-      { text: "Lass die SIM-Karte bei deinem Mobilfunkanbieter sperren und gib die IMEI an.", detail: "Auf deiner Gerätekarte unten stehen die Nummer des Anbieters und die IMEI, wenn du sie ausgefüllt hast." },
+      { text: "Lass die SIM-Karte bei deinem Mobilfunkanbieter sperren.", detail: "Notiere die IMEI für die Polizei und frag den Anbieter, ob er das Gerät sperren kann. Auf deiner Gerätekarte unten stehen beide Nummern, wenn du sie ausgefüllt hast." },
       { text: "Bitte den Ort noch heute, die Kameraaufnahmen aufzubewahren.", detail: "Private Videoaufnahmen werden meist nur etwa 24 Stunden gespeichert. Eine kurze Bitte zum Kopieren steht unten." },
       { text: "Schreib auf, was passiert ist, solange es frisch ist.", detail: "Sprich oder tippe es unten ein. Jede Person darf eine Straftat mündlich oder schriftlich bei der Polizei anzeigen und eine Bestätigung verlangen." },
-      { text: "Erstatte die Meldung selbst bei der Polizei.", detail: "Online geht es möglicherweise nur ohne Hinweise, Spuren, Zeugen oder Aufnahmen. Sonst ein Videocall oder ein Polizeiposten. Frag bei der Polizei nach." },
+      { text: "Erstatte die Meldung selbst bei der Polizei.", detail: "Zuerst: Gab es eine Kamera oder Zeugen, einen Hinweis oder sichtbare Einbruchspuren? Wenn ja oder unsicher, geh auf einen Polizeiposten oder buche einen Videocall. Das Online-Formular passt möglicherweise nur, wenn nichts davon zutrifft und es in der Schweiz passiert ist. Frag bei der Polizei nach." },
       // PROVISIONAL: pending Causius verification
       { text: "Ist der Wert gering, musst du möglicherweise innert drei Monaten Strafantrag stellen.", detail: "Diebstahl wird in der Regel von Amtes wegen verfolgt. Bei geringem Wert (etwa CHF 300 oder weniger) braucht es möglicherweise deinen Antrag. Frag bei der Polizei nach." },
     ],
@@ -334,10 +334,10 @@ const FR: Translations = {
     when: "Votre téléphone, portefeuille ou sac vient d'être pris.",
     steps: [
       { text: "Verrouillez le téléphone ou activez le mode perdu.", detail: "Depuis un autre téléphone ou ordinateur : Localiser d'Apple ou Find Hub de Google." },
-      { text: "Faites bloquer la carte SIM par votre opérateur et indiquez l'IMEI.", detail: "Votre fiche de l'appareil ci-dessous contient le numéro de l'opérateur et l'IMEI, si vous l'avez remplie." },
+      { text: "Faites bloquer la carte SIM par votre opérateur.", detail: "Notez l'IMEI pour la police et demandez à l'opérateur s'il peut bloquer l'appareil. Votre fiche de l'appareil ci-dessous contient les deux numéros, si vous l'avez remplie." },
       { text: "Demandez aujourd'hui même au lieu de conserver les images des caméras.", detail: "Les enregistrements vidéo privés ne sont en général conservés qu'environ 24 heures. Une courte demande à copier se trouve ci-dessous." },
       { text: "Notez ce qui s'est passé tant que c'est frais.", detail: "Dites-le ou tapez-le ci-dessous. Chacun peut dénoncer une infraction à la police, oralement ou par écrit, et demander une confirmation." },
-      { text: "Déposez vous-même la plainte auprès de la police.", detail: "En ligne, ce n'est peut-être possible que sans indices, traces, témoins ni enregistrements. Sinon, un appel vidéo ou un poste de police. Renseignez-vous auprès de la police." },
+      { text: "Déposez vous-même la plainte auprès de la police.", detail: "D'abord : y avait-il une caméra ou un témoin, un indice ou des traces d'effraction visibles ? Si oui, ou en cas de doute, allez dans un poste de police ou réservez un appel vidéo. Le formulaire en ligne ne convient peut-être que si rien de cela n'est le cas et que les faits ont eu lieu en Suisse. Renseignez-vous auprès de la police." },
       // PROVISIONAL: pending Causius verification
       { text: "Si la valeur est faible, il faudra peut-être déposer plainte dans les trois mois.", detail: "Le vol est en général poursuivi d'office. Pour une valeur faible (environ 300 CHF ou moins), votre plainte peut être nécessaire. Renseignez-vous auprès de la police." },
     ],
@@ -498,10 +498,10 @@ const IT: Translations = {
     when: "Ti hanno appena preso il telefono, il portafoglio o la borsa.",
     steps: [
       { text: "Blocca il telefono o attiva la modalità smarrito.", detail: "Da un altro telefono o computer: Dov'è di Apple o Find Hub di Google." },
-      { text: "Fai bloccare la SIM dal tuo operatore e comunica l'IMEI.", detail: "La scheda del dispositivo qui sotto contiene il numero dell'operatore e l'IMEI, se l'hai compilata." },
+      { text: "Fai bloccare la SIM dal tuo operatore.", detail: "Annota l'IMEI per la polizia e chiedi all'operatore se può bloccare il dispositivo. La scheda del dispositivo qui sotto contiene entrambi i numeri, se l'hai compilata." },
       { text: "Chiedi oggi stesso al locale di conservare le immagini delle telecamere.", detail: "Le registrazioni video private vengono di solito conservate solo per circa 24 ore. Qui sotto c'è una breve richiesta da copiare." },
       { text: "Annota cosa è successo finché il ricordo è fresco.", detail: "Dillo o scrivilo qui sotto. Chiunque può denunciare un reato alla polizia, a voce o per iscritto, e chiedere una conferma." },
-      { text: "Sporgi tu la denuncia alla polizia.", detail: "Online potrebbe essere possibile solo senza indizi, tracce, testimoni o registrazioni. Altrimenti una videochiamata o un posto di polizia. Chiedi alla polizia." },
+      { text: "Sporgi tu la denuncia alla polizia.", detail: "Prima: c'era una telecamera o un testimone, un indizio o segni visibili di scasso? Se sì, o se non sei sicuro, vai a un posto di polizia o prenota una videochiamata. Il modulo online va bene forse solo se nulla di questo si applica ed è successo in Svizzera. Chiedi alla polizia." },
       // PROVISIONAL: pending Causius verification
       { text: "Se il valore è esiguo, potresti dover presentare querela entro tre mesi.", detail: "Il furto è in genere perseguito d'ufficio. Per un valore esiguo (circa 300 CHF o meno) può servire la tua querela. Chiedi alla polizia." },
     ],

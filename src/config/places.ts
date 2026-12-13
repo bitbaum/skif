@@ -17,6 +17,9 @@ export type Place = {
   onlineReport?: Sourced;
   /** Going to a police post in person; the source says a report may be oral. */
   policePost?: Sourced;
+  /** A video call with an officer, or a police post, when the online form does
+   * not fit. */
+  videoCall?: Sourced;
   /** A defence-lawyer hotline; the number is PIKETT, shown only when switched on. */
   legalHotline?: Sourced;
 };
@@ -28,6 +31,13 @@ const POST: Sourced = {
   source: "https://solon.orangecat.ch/law/46d2d1e8-76b6-4f17-a9e6-c4a8a119e646?at=art_301",
 };
 
+/** PROVISIONAL: pending Causius verification. Both pages state when the online
+ * form fits and offer a booked video call; opened 13 December 2026. */
+const VIDEO: Sourced = {
+  url: "https://www.stadt-zuerich.ch/de/stadtleben/sicherheit/online-polizeiposten.html",
+  source: "https://www.zh.ch/de/sicherheit-justiz/epolice.html",
+};
+
 export const PLACES: readonly Place[] = [
   {
     key: "zurich",
@@ -36,6 +46,7 @@ export const PLACES: readonly Place[] = [
     full: true,
     onlineReport: EPOLICE,
     policePost: POST,
+    videoCall: VIDEO,
     legalHotline: {
       url: "https://pikett-strafverteidigung.ch/faqs",
       source: "https://www.zav.ch/fuer-rechtssuchende/anwalt-der-ersten-stunde.html",

@@ -105,7 +105,7 @@ export const METHOD_DE: SitePage = {
         { term: "Keine Gesichtserkennung", detail: "Nichts, was Gesichter identifiziert, auf keinem Gerät, nirgends." },
         { term: "Keine Kameras in meiner Wohnung", detail: "Keine Kamera, die in einen privaten Raum gerichtet ist." },
         { term: "Kein Video in der Cloud", detail: "Video, wenn überhaupt, verlässt nie das Gelände." },
-        { term: "Keine automatische Weitergabe an die Polizei", detail: "Nichts geht an die Polizei, ausser ich entscheide es, Fall für Fall." },
+        { term: "Keine automatische Weitergabe an die Polizei", detail: "Nichts geht an die Polizei, ausser ich entscheide es, Fall für Fall, oder das Gesetz verpflichtet Skif dazu." },
         { term: "Nur lokale Verarbeitung", detail: "Keine Daten über mein Zuhause oder mich verlassen es in Richtung der Server eines Anbieters oder einer Alarmzentrale." },
         { term: "Keine dauerhafte Aufzeichnung", detail: "Nichts zeichnet ununterbrochen auf, auch nicht lokal." },
         { term: "Auch draussen keine Kameras", detail: "Keine Kamera an meiner Tür oder an meinem Haus, egal wohin gerichtet." },

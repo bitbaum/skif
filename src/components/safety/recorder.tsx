@@ -74,7 +74,7 @@ export function Recorder({ locale }: { locale: Locale }) {
                 {law.label}
               </a>
             ))}
-            {safetyWords(locale).notAdvice}
+            {w.video} {safetyWords(locale).notAdvice}
           </>
         ) : (
           w.elsewhere

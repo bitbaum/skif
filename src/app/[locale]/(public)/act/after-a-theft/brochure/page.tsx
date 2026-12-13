@@ -61,6 +61,14 @@ export default async function BrochurePage({ params }: { params: LocaleParams })
           ))}
         </ol>
         <p className="border border-strong p-3">{w.theft.cctvTemplate}</p>
+        <p className="font-medium">{w.theft.ask}</p>
+        <p className="text-sm">
+          {w.theft.askSome}: {w.theft.post}{" "}
+          <a href={placeByKey(HOME_PLACE)!.videoCall!.url} className="underline">
+            {w.theft.videoSource}
+          </a>
+        </p>
+        <p className="text-sm">{w.theft.askNone}:</p>
         <div className="flex items-center gap-4">
           <Qr text={online.url} label={w.theft.qrAlt} className="size-28 shrink-0" />
           <div>
@@ -68,7 +76,6 @@ export default async function BrochurePage({ params }: { params: LocaleParams })
               {w.theft.sendOnline}
             </a>
             <p className="text-sm">{w.theft.conditions}</p>
-            <p className="text-sm">{w.theft.post}</p>
           </div>
         </div>
         <p className="font-semibold">{w.theft.neverFiles}</p>

@@ -93,7 +93,7 @@ export const METHOD_FR: SitePage = {
         { term: "Pas de reconnaissance faciale", detail: "Rien qui identifie des visages, sur aucun appareil, nulle part." },
         { term: "Pas de caméra chez moi", detail: "Aucune caméra tournée vers un espace privé." },
         { term: "Pas de vidéo dans le cloud", detail: "La vidéo, s'il y en a, ne quitte jamais les lieux." },
-        { term: "Pas de transmission automatique à la police", detail: "Rien n'est transmis à la police sans que je le décide, au cas par cas." },
+        { term: "Pas de transmission automatique à la police", detail: "Rien n'est transmis à la police sans que je le décide, au cas par cas, sauf lorsque la loi y oblige Skif." },
         { term: "Traitement local uniquement", detail: "Aucune donnée sur mon logement ou sur moi n'en sort vers les serveurs d'un fournisseur ou une centrale de surveillance." },
         { term: "Pas d'enregistrement permanent", detail: "Rien n'enregistre en continu, pas même localement." },
         { term: "Pas de caméra à l'extérieur non plus", detail: "Aucune caméra à ma porte ou sur mon immeuble, quelle que soit son orientation." },

@@ -71,6 +71,7 @@ export const PROTECTORS_IT: SitePage = {
           detail: "Rispetto, discrezione e quanto ti sei sentito al sicuro, ognuno sulla propria scala, non stelle. Un reclamo viene ascoltato in modo confidenziale e deciso da una persona.",
         },
         { term: "Note e registrazioni", detail: "I Protector prendono appunti su un tablet o registrano, mai su un taccuino di carta. Per registrare serve prima il consenso di tutti. Puoi chiedere di registrare, e al tuo Protector va chiesto." },
+        { term: "Quando la polizia dà un'istruzione", detail: "Quando la polizia dà un'istruzione, eseguila subito e contestala dopo. Mai bloccare, fare da scudo, mettersi in mezzo o aiutare qualcuno ad andarsene. Resta presente solo fin dove la polizia lo consente, a distanza." },
       ],
     },
     {

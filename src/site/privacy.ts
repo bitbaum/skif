@@ -53,7 +53,7 @@ export function privacyPage(): SitePage {
         heading: "What stays on your phone",
         anchor: "device",
         paragraphs: [
-          "Your alert contacts, the record of your alerts, your device card, your notes for the report, your police case number, the place you chose and your recordings are kept in your browser on your device. Skif does not receive them. A location leaves your phone only in a message you send yourself to people you choose, or in a server check-in you switch on.",
+          "Your alert contacts, the record of your alerts, your device card, your notes for the report, your police case number, the place you chose and your recordings are kept in your browser on your device. Skif does not receive them. Nothing is sent to the police unless you decide, except where the law obliges us. A location leaves your phone only in a message you send yourself to people you choose, or in a server check-in you switch on.",
           "Alert records and notes for the report are deleted after 30 days; each of them, and the rest, you can delete at any time.",
         ],
       },

@@ -7,7 +7,7 @@ export const ACADEMY_DE: AcademyWords = {
     PEOPLE: {
       title: "Urteilsvermögen und Menschen",
       intro:
-        "Der Kern der Arbeit. Die meisten Situationen werden damit gewonnen oder verloren, wie jemand einen Raum liest und mit dem Menschen vor sich spricht.",
+        "Der Kern der Arbeit. Die meisten Situationen werden damit gewonnen oder verloren, wie jemand einen Raum liest und mit dem Menschen vor sich spricht. Gibt die Polizei eine Anweisung, befolge sie sofort und beanstande sie danach. Nie blockieren, abschirmen, dazwischentreten oder jemandem beim Weggehen helfen. Bleib nur so weit dabei, wie die Polizei es erlaubt, mit Abstand.",
     },
     MEDICAL: {
       title: "Erste Hilfe und Notfälle",
@@ -26,7 +26,7 @@ export const ACADEMY_DE: AcademyWords = {
     GRAPPLING: {
       title: "Ringkampfkünste",
       intro:
-        "Kontrolle ohne Schaden: auf den Beinen bleiben, wieder aufstehen und jemanden festhalten. Hier schlägt die Technik einer kleineren Person die Kraft einer grösseren.",
+        "Kontrolle ohne Schaden: auf den Beinen bleiben, wieder aufstehen und sich aus Griffen lösen. Hier schlägt die Technik einer kleineren Person die Kraft einer grösseren.",
     },
     SELF_DEFENCE: {
       title: "Selbstverteidigungssysteme",
@@ -118,7 +118,7 @@ export const ACADEMY_DE: AcademyWords = {
     RESTRAINT: {
       title: "Festhalten und Kontrolle",
       outcome:
-        "Jemanden sicher festhalten, bis Hilfe kommt, mit den Positionen, die die Person atmen lassen, und dem Gesetz, das dir Grenzen setzt.",
+        "Kontroll- und Befreiungstechniken, die Positionen, die das Atmen gefährden, und das Gesetz, das jeder Gewalt Grenzen setzt.",
     },
     SELF_DEFENCE: {
       title: "Grundlagen der Selbstverteidigung",

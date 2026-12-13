@@ -66,7 +66,10 @@ function ReportDraft({ w }: { w: SafetyWords }) {
   const device = parseDevice(parseJson(useStored(KEYS.device)));
   const { place } = usePlace();
   // Online filing is offered only where it was curated.
-  const online = placeByKey(place)?.onlineReport;
+  const curated = placeByKey(place);
+  const online = curated?.onlineReport;
+  // No online link until the person has said there is no camera, witness or lead.
+  const [clear, setClear] = useState<boolean | null>(null);
   const [said, setSaid] = useState("");
   const save = (next: Report) => writeJson(KEYS.report, { ...next, savedAt: new Date().toISOString() });
   const field = (key: keyof Report) => (
@@ -106,15 +109,37 @@ function ReportDraft({ w }: { w: SafetyWords }) {
         </button>
       </div>
       {online ? (
-        <div className="flex flex-wrap items-center gap-4">
-          <Qr text={online.url} label={t.qrAlt} />
-          <div className="max-w-sm space-y-2">
-            <a href={online.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">
-              {t.sendOnline}
-            </a>
-            <p className="text-sm text-fg-secondary">{t.conditions}</p>
-            <p className="text-sm text-fg-secondary">{t.post}</p>
+        <div className="space-y-3">
+          <p className="font-medium text-fg-primary">{t.ask}</p>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" aria-pressed={clear === false} className={ACTION.secondary} onClick={() => setClear(false)}>
+              {t.askSome}
+            </button>
+            <button type="button" aria-pressed={clear === true} className={ACTION.secondary} onClick={() => setClear(true)}>
+              {t.askNone}
+            </button>
           </div>
+          {clear === true ? (
+            <div className="flex flex-wrap items-center gap-4">
+              <Qr text={online.url} label={t.qrAlt} />
+              <div className="max-w-sm space-y-2">
+                <a href={online.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">
+                  {t.sendOnline}
+                </a>
+                <p className="text-sm text-fg-secondary">{t.conditions}</p>
+              </div>
+            </div>
+          ) : null}
+          {clear === false ? (
+            <div className="space-y-2">
+              <p className="text-fg-primary">{t.post}</p>
+              {curated?.videoCall ? (
+                <a href={curated.videoCall.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">
+                  {t.videoSource}
+                </a>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       ) : null}
     </section>

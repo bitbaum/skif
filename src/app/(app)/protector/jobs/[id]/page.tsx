@@ -143,7 +143,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
           />
           {job.hardConstraints.includes("NO_AUTO_POLICE_SHARING") && (
             <p className="mt-4 rounded-lg bg-warn-soft p-3 text-sm text-warn">
-              They&apos;ve asked that nothing goes to the police without their decision. Ask them first — except in an emergency.
+              They&apos;ve asked that nothing goes to the police without their decision. Ask them first — except in an emergency, or where the law obliges it.
             </p>
           )}
         </Card>
@@ -153,6 +153,9 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
             Take notes on a tablet, or record, never in a paper notebook. Record only after everyone has agreed. The person you are with may ask to record the conversation, with you in it: they have to ask you
             first, and you may say no.
           </p>
+        </Card>
+        <Card title="Police">
+          <p className="text-sm">When police give an instruction, comply at once and challenge it afterwards. Never block or shield anyone, stand in between, or help someone leave. Be present only as far as police allow, at a distance.</p>
         </Card>
         {job.whyMatched.length > 0 && (
           <Card title="Why you were matched">

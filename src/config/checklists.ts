@@ -253,8 +253,8 @@ export const CHECKLISTS = [
         minutes: 1,
       },
       {
-        text: "Block the SIM with your mobile provider, and give the IMEI.",
-        detail: "Your device card below holds the provider's number and the IMEI, if you filled it in.",
+        text: "Block your SIM with your mobile provider.",
+        detail: "Note your IMEI for the police, and ask your provider whether they can block the device. Your device card below holds both numbers, if you filled it in.",
         sources: [{ label: "Swisscom: block your SIM", href: "https://www.swisscom.ch/en/residential/help/mobile/block-replace-sim.html" }],
         minutes: 1,
       },
@@ -273,8 +273,12 @@ export const CHECKLISTS = [
       // PROVISIONAL: pending Causius verification
       {
         text: "File it yourself with the police.",
-        detail: "Online filing may only be possible without leads, traces, witnesses or recordings. Otherwise a video call or a police post. Check with the police.",
-        sources: [{ label: "Suisse ePolice", href: "https://www.suisse-epolice.ch/" }],
+        detail: "First: was there a camera or a witness, any lead, or visible break-in traces? If so, or if you are not sure, go to a police post or book a video call. The online form may fit only if none of these apply and it happened in Switzerland. Check with the police.",
+        sources: [
+          { label: "Suisse ePolice", href: "https://www.suisse-epolice.ch/" },
+          { label: "City of Zurich", href: "https://www.stadt-zuerich.ch/de/stadtleben/sicherheit/online-polizeiposten.html" },
+          { label: "Canton of Zurich", href: "https://www.zh.ch/de/sicherheit-justiz/epolice.html" },
+        ],
         minutes: 1,
       },
       // PROVISIONAL: pending Causius verification

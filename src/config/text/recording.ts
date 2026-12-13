@@ -12,6 +12,7 @@ export type RecordingWords = {
   stop: string;
   swiss: string;
   elsewhere: string;
+  video: string;
   kept: string;
   export: string;
   remove: string;
@@ -32,6 +33,8 @@ const WORDS: Record<Locale, RecordingWords> = {
     stop: "Stop",
     swiss: "In Switzerland everyone taking part must consent. Recording a non-public conversation without consent is a criminal offence.",
     elsewhere: "Recording rules differ by place. Ask everyone first.",
+    // PROVISIONAL: pending Causius verification
+    video: "This is about sound. Filming without sound, from a distance in a public place, is a different matter and is generally allowed.",
     kept: "Recordings stay on this device. Skif and your Protector never receive them.",
     export: "Save a copy",
     remove: "Delete",
@@ -50,6 +53,8 @@ const WORDS: Record<Locale, RecordingWords> = {
     stop: "Stopp",
     swiss: "In der Schweiz müssen alle Beteiligten einwilligen. Wer ein nichtöffentliches Gespräch ohne Einwilligung aufnimmt, macht sich strafbar.",
     elsewhere: "Die Regeln für Aufnahmen sind je nach Ort verschieden. Frag zuerst alle.",
+    // PROVISIONAL: pending Causius verification
+    video: "Das betrifft den Ton. Ohne Ton aus Distanz im öffentlichen Raum zu filmen, ist etwas anderes und in der Regel erlaubt.",
     kept: "Aufnahmen bleiben auf diesem Gerät. Skif und dein Protector bekommen sie nie.",
     export: "Kopie speichern",
     remove: "Löschen",
@@ -68,6 +73,8 @@ const WORDS: Record<Locale, RecordingWords> = {
     stop: "Arrêter",
     swiss: "En Suisse, tous les participants doivent consentir. Enregistrer une conversation non publique sans consentement est une infraction pénale.",
     elsewhere: "Les règles d'enregistrement varient selon le lieu. Demandez d'abord à chacun.",
+    // PROVISIONAL: pending Causius verification
+    video: "Cela concerne le son. Filmer sans le son, à distance, dans un lieu public, est une autre question et est en général permis.",
     kept: "Les enregistrements restent sur cet appareil. Ni Skif ni votre Protector ne les reçoivent.",
     export: "Enregistrer une copie",
     remove: "Supprimer",
@@ -86,6 +93,8 @@ const WORDS: Record<Locale, RecordingWords> = {
     stop: "Ferma",
     swiss: "In Svizzera tutti i partecipanti devono acconsentire. Registrare una conversazione non pubblica senza consenso è un reato.",
     elsewhere: "Le regole sulle registrazioni cambiano da luogo a luogo. Chiedi prima a tutti.",
+    // PROVISIONAL: pending Causius verification
+    video: "Questo riguarda l'audio. Filmare senza audio, a distanza, in un luogo pubblico, è un'altra cosa ed è in genere consentito.",
     kept: "Le registrazioni restano su questo dispositivo. Né Skif né il tuo Protector le ricevono.",
     export: "Salva una copia",
     remove: "Elimina",

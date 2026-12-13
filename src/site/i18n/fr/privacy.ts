@@ -46,7 +46,7 @@ export const PRIVACY_FR: SitePage = {
       heading: "Ce qui reste sur votre téléphone",
       anchor: "device",
       paragraphs: [
-        "Vos contacts d'alerte, le relevé de vos alertes, la fiche de votre appareil, vos notes pour la plainte, votre numéro de dossier, le lieu choisi et vos enregistrements sont conservés dans votre navigateur, sur votre appareil. Skif ne les reçoit pas. Une position ne quitte votre téléphone que dans un message que vous envoyez vous-même aux personnes de votre choix, ou dans un suivi par le serveur que vous activez.",
+        "Vos contacts d'alerte, le relevé de vos alertes, la fiche de votre appareil, vos notes pour la plainte, votre numéro de dossier, le lieu choisi et vos enregistrements sont conservés dans votre navigateur, sur votre appareil. Skif ne les reçoit pas. Rien n'est transmis à la police sans que vous le décidiez, sauf lorsque la loi nous y oblige. Une position ne quitte votre téléphone que dans un message que vous envoyez vous-même aux personnes de votre choix, ou dans un suivi par le serveur que vous activez.",
         "Les relevés d'alerte et les notes pour la plainte sont supprimés après 30 jours ; vous pouvez les supprimer, comme le reste, à tout moment.",
       ],
     },

@@ -132,6 +132,10 @@ export type SafetyWords = {
     neverFiles: string;
     sendOnline: string;
     post: string;
+    ask: string;
+    askNone: string;
+    askSome: string;
+    videoSource: string;
     conditions: string;
     qrAlt: string;
     brochure: string;
@@ -264,7 +268,7 @@ const EN: SafetyWords = {
     provider: "Mobile provider",
     hotline: "Provider's blocking hotline",
     imei: "IMEI",
-    imeiHint: "Dial *#06# to see it.",
+    imeiHint: "Dial *#06# to see it, and note it for the police.",
     lostMode: "Lost mode",
     cctvTitle: "Ask the venue to keep the footage",
     cctvLead: "Fill in the gaps, then send it yourself. Skif sends nothing.",
@@ -290,9 +294,13 @@ const EN: SafetyWords = {
     deleteReport: "Delete notes",
     neverFiles: "Skif never files a report for you. You file it yourself with the police.",
     sendOnline: "Open Suisse ePolice",
-    post: "Or go to a police post.",
+    post: "Go to a police post, or book a video call with an officer. In Zurich the call is in German and needs official ID. Emergency: 117.",
+    ask: "Was there a camera or a witness? Any lead on who did it, or visible break-in traces?",
+    askNone: "No, none of these",
+    askSome: "Yes, or not sure",
+    videoSource: "City of Zurich: video call or police post",
     // PROVISIONAL: pending Causius verification
-    conditions: "Online filing may only be possible without leads, traces, witnesses or recordings. Otherwise a video call or a police post. Check with the police.",
+    conditions: "The online form fits only if all of this holds: no lead, no visible break-in traces, no witnesses or recordings, you live or it happened in Zurich or another Suisse ePolice canton, and not abroad. Check with the police.",
     qrAlt: "QR code for suisse-epolice.ch",
     brochure: "Printable brochure",
     brochureLead: "The after-a-theft kit on one page. Print it, or open it once on your phone to keep it for when you are offline.",
@@ -424,7 +432,7 @@ const DE: SafetyWords = {
     provider: "Mobilfunkanbieter",
     hotline: "Sperr-Hotline des Anbieters",
     imei: "IMEI",
-    imeiHint: "Wähl *#06#, um sie zu sehen.",
+    imeiHint: "Wähl *#06#, um sie zu sehen, und notiere sie für die Polizei.",
     lostMode: "Verloren-Modus",
     cctvTitle: "Den Ort bitten, die Aufnahmen aufzubewahren",
     cctvLead: "Füll die Lücken aus und schick es selbst. Skif verschickt nichts.",
@@ -450,9 +458,13 @@ const DE: SafetyWords = {
     deleteReport: "Notizen löschen",
     neverFiles: "Skif meldet nie etwas für dich. Du meldest es selbst bei der Polizei.",
     sendOnline: "Suisse ePolice öffnen",
-    post: "Oder geh auf einen Polizeiposten.",
+    post: "Geh auf einen Polizeiposten oder buche einen Videocall mit der Polizei. In Zürich findet er auf Deutsch statt und braucht einen amtlichen Ausweis. Notfall: 117.",
+    ask: "Gab es eine Kamera oder Zeugen? Einen Hinweis auf die Täterschaft oder sichtbare Einbruchspuren?",
+    askNone: "Nein, nichts davon",
+    askSome: "Ja oder unsicher",
+    videoSource: "Stadt Zürich: Videocall oder Polizeiposten",
     // PROVISIONAL: pending Causius verification
-    conditions: "Online geht es möglicherweise nur ohne Hinweise, Spuren, Zeugen oder Aufnahmen. Sonst ein Videocall oder ein Polizeiposten. Frag bei der Polizei nach.",
+    conditions: "Das Online-Formular passt nur, wenn alles zutrifft: keine Hinweise, keine sichtbaren Einbruchspuren, keine Zeugen oder Aufnahmen, Wohnort oder Tatort in Zürich oder einem anderen Suisse-ePolice-Kanton, Tatort nicht im Ausland. Frag bei der Polizei nach.",
     qrAlt: "QR-Code für suisse-epolice.ch",
     brochure: "Merkblatt zum Drucken",
     brochureLead: "Alles für nach einem Diebstahl auf einer Seite. Druck es aus oder öffne es einmal auf dem Telefon, damit du es auch ohne Netz hast.",
@@ -584,7 +596,7 @@ const FR: SafetyWords = {
     provider: "Opérateur mobile",
     hotline: "Ligne de blocage de l'opérateur",
     imei: "IMEI",
-    imeiHint: "Composez *#06# pour l'afficher.",
+    imeiHint: "Composez *#06# pour l'afficher, et notez-le pour la police.",
     lostMode: "Mode perdu",
     cctvTitle: "Demander au lieu de conserver les images",
     cctvLead: "Complétez, puis envoyez-le vous-même. Skif n'envoie rien.",
@@ -610,9 +622,13 @@ const FR: SafetyWords = {
     deleteReport: "Supprimer les notes",
     neverFiles: "Skif ne dépose jamais de plainte à votre place. Vous la déposez vous-même auprès de la police.",
     sendOnline: "Ouvrir Suisse ePolice",
-    post: "Ou allez dans un poste de police.",
+    post: "Allez dans un poste de police ou réservez un appel vidéo avec un agent. À Zurich, l'appel se fait en allemand et demande une pièce d'identité officielle. Urgence : 117.",
+    ask: "Y avait-il une caméra ou un témoin ? Un indice sur l'auteur, ou des traces d'effraction visibles ?",
+    askNone: "Non, rien de tout cela",
+    askSome: "Oui, ou pas sûr",
+    videoSource: "Ville de Zurich : appel vidéo ou poste de police",
     // PROVISIONAL: pending Causius verification
-    conditions: "En ligne, ce n'est peut-être possible que sans indices, traces, témoins ni enregistrements. Sinon, un appel vidéo ou un poste de police. Renseignez-vous auprès de la police.",
+    conditions: "Le formulaire en ligne ne convient que si tout est réuni : aucun indice, aucune trace d'effraction visible, ni témoins ni enregistrements, domicile ou lieu des faits à Zurich ou dans un autre canton Suisse ePolice, et pas à l'étranger. Renseignez-vous auprès de la police.",
     qrAlt: "Code QR pour suisse-epolice.ch",
     brochure: "Fiche à imprimer",
     brochureLead: "Tout ce qu'il faut après un vol sur une page. Imprimez-la, ou ouvrez-la une fois sur votre téléphone pour la garder hors connexion.",
@@ -744,7 +760,7 @@ const IT: SafetyWords = {
     provider: "Operatore mobile",
     hotline: "Numero di blocco dell'operatore",
     imei: "IMEI",
-    imeiHint: "Digita *#06# per vederlo.",
+    imeiHint: "Digita *#06# per vederlo, e annotalo per la polizia.",
     lostMode: "Modalità smarrito",
     cctvTitle: "Chiedere al locale di conservare le immagini",
     cctvLead: "Completa gli spazi e invialo tu. Skif non invia nulla.",
@@ -770,9 +786,13 @@ const IT: SafetyWords = {
     deleteReport: "Elimina gli appunti",
     neverFiles: "Skif non sporge mai denuncia al posto tuo. La sporgi tu alla polizia.",
     sendOnline: "Apri Suisse ePolice",
-    post: "Oppure vai a un posto di polizia.",
+    post: "Vai a un posto di polizia o prenota una videochiamata con un agente. A Zurigo si svolge in tedesco e richiede un documento ufficiale. Emergenza: 117.",
+    ask: "C'era una telecamera o un testimone? Un indizio sull'autore o segni visibili di scasso?",
+    askNone: "No, niente di questo",
+    askSome: "Sì, o non so",
+    videoSource: "Città di Zurigo: videochiamata o posto di polizia",
     // PROVISIONAL: pending Causius verification
-    conditions: "Online potrebbe essere possibile solo senza indizi, tracce, testimoni o registrazioni. Altrimenti una videochiamata o un posto di polizia. Chiedi alla polizia.",
+    conditions: "Il modulo online va bene solo se vale tutto: nessun indizio, nessun segno visibile di scasso, né testimoni né registrazioni, domicilio o luogo del fatto a Zurigo o in un altro cantone Suisse ePolice, e non all'estero. Chiedi alla polizia.",
     qrAlt: "Codice QR per suisse-epolice.ch",
     brochure: "Scheda da stampare",
     brochureLead: "Tutto il necessario dopo un furto in una pagina. Stampala, o aprila una volta sul telefono per averla anche offline.",
