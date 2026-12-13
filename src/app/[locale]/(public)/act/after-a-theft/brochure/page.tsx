@@ -51,7 +51,7 @@ export default async function BrochurePage({ params }: { params: LocaleParams })
             <li key={step.text}>
               <span className="font-medium">{step.text}</span> {step.detail}
               <span className="block text-xs text-fg-tertiary wrap-anywhere">
-                {list.steps[i].sources.map((s) => (
+                {list.steps[i].sources?.map((s) => (
                   <a key={s.href} href={s.href} className="mr-3 underline">
                     {s.href}
                   </a>

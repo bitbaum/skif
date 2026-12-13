@@ -11,6 +11,9 @@ export const FEATURE_ENV = {
   checkinPush: "SKIF_FEATURE_CHECKIN_PUSH",
   /** The "Send to Causius" button on an incident. */
   causiusHandoff: "SKIF_FEATURE_CAUSIUS_HANDOFF",
+  /** Handing notes to Solon (src/server/report-handoff.ts). No button yet:
+   * Solon's filing API does not exist. */
+  solonHandoff: "SKIF_FEATURE_SOLON_HANDOFF",
 } as const;
 
 export type Feature = keyof typeof FEATURE_ENV;

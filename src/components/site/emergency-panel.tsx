@@ -4,11 +4,13 @@ import { Check, Copy, MapPin, MessageSquareText, Phone, Route, Share2 } from "lu
 import { useState, useSyncExternalStore } from "react";
 import { EU_112_SOURCE, type CountryNumbers } from "@/config/emergency-world";
 import { wordsFor, type SiteWords } from "@/config/text";
-import { LOCALE_TAGS, type Locale } from "@/i18n/locales";
+import type { Locale } from "@/i18n/locales";
 import { locationMessage, planMessage, smsLink, type Plan, type Position } from "@/lib/share-text";
 import { ACTION, LABEL, PANEL } from "./shell";
 import { rememberFix } from "@/lib/alert/locate";
 import { countryNamer, PlaceNotice, PlaceSelect, usePlace } from "@/components/safety/place";
+
+const subscribeNothing = () => () => {};
 
 /**
  * The emergency page's three jobs, in the order they are needed: call the

@@ -50,7 +50,7 @@ const WHERE = /(?<![\p{L}])(?:at|in|on|near|bei|am|an der|in der|beim|à|au|deva
 
 /** What people name, in the four languages, as word beginnings. */
 const ITEMS =
-  /(?<![\p{L}])(phone|iphone|smartphone|wallet|purse|keys?|bag|backpack|laptop|tablet|camera|watch|bicycle|bike|passport|id card|bank card|credit card|cash|headphones|handy|telefon|portemonnaie|brieftasche|schlüssel|tasche|rucksack|velo|uhr(?!\p{L})|pass(?!\p{L})|ausweis|bargeld|kopfhörer|téléphone|portefeuille|clés?|sac|ordinateur|montre|vélo|passeport|espèces|telefono|cellulare|portafoglio|chiavi|borsa|zaino|computer|orologio|bici(?:cletta)?|passaporto|contanti)\p{L}*/giu;
+  /(?<![\p{L}])(phone|iphone|smartphone|wallet|purse|keys?|bag|backpack|laptop|tablet|camera|watch|bicycle|bike|passport|id card|bank card|credit card|cash|headphones|handy|telefon|portemonnaie|brieftasche|schlüssel|tasche|rucksack|velo|(?<!\d\s?)uhr(?!\p{L})|pass(?!\p{L})|ausweis|bargeld|kopfhörer|téléphone|portefeuille|clés?|sac|ordinateur|montre|vélo|passeport|espèces|telefono|cellulare|portafoglio|chiavi|borsa|zaino|computer|orologio|bici(?:cletta)?|passaporto|contanti)\p{L}*/giu;
 
 /**
  * A first guess at the fields from what the person said. Deliberately simple:

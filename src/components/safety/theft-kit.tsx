@@ -79,6 +79,7 @@ function ReportDraft({ w }: { w: SafetyWords }) {
     <section id="report" className={`${PANEL} scroll-mt-20 space-y-4 p-5`}>
       <h2 className={HEADING}>{t.reportTitle}</h2>
       <p className="text-sm text-fg-secondary">{t.reportLead}</p>
+      {/* TODO(voicekit): switch when @bitbaum/voicekit is published */}
       <TextArea label={t.said} hint={t.speakHint} value={said} rows={4} maxLength={2000} speak onChange={(e) => setSaid(e.target.value)} />
       <button
         type="button"
