@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
 import { ConstraintList, RequirementList, RatingSummary, ReportList, StatusBadge, Timeline, languagesText } from "@/components/booking";
@@ -61,6 +62,14 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
       <div className="grid gap-6 md:grid-cols-2">
         {toRate && feeling}
         {!isTerminal(booking.status) && <EmergencyNotice className="md:col-span-2" />}
+        {!isTerminal(booking.status) && (
+          <Card title="Recording">
+            <p className="text-sm">You may ask to record a conversation with your Protector. Ask them first; record only if they agree.</p>
+            <Link href="/emergency#record" className="inline-flex min-h-11 items-center text-sm underline">
+              Record a conversation
+            </Link>
+          </Card>
+        )}
         <Card title="Your Protector">
           {protector ? (
             <div className="space-y-2 text-sm">
