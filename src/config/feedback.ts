@@ -4,7 +4,7 @@
  * page) and identifies Skif to Loki.
  *
  * It is a third-party script, so for everyone else it runs on PUBLIC pages
- * only. Inside the signed-in app it loads for the people in
+ * only (not the ones in private-pages.ts). Inside the signed-in app it loads for the people in
  * SKIF_LOKI_WATCH_SUBS alone (the owner, so Loki's watch mode can see the app
  * being used), on their own pages (preferences, bookings, assessments,
  * Protector), never under /ops, where other people's bookings, incidents and

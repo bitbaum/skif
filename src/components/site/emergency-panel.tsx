@@ -7,6 +7,7 @@ import { wordsFor, type SiteWords } from "@/config/text";
 import { LOCALE_TAGS, type Locale } from "@/i18n/locales";
 import { locationMessage, planMessage, smsLink, type Plan, type Position } from "@/lib/share-text";
 import { ACTION, LABEL, PANEL } from "./shell";
+import { rememberFix } from "@/lib/alert/locate";
 
 /**
  * The emergency page's three jobs, in the order they are needed: call the
@@ -181,7 +182,10 @@ function ShareLocation({ w }: { w: Words }) {
     if (!("geolocation" in navigator)) return setFix({ state: "unavailable" });
     setFix({ state: "asking" });
     navigator.geolocation.getCurrentPosition(
-      (p) => setFix({ state: "found", position: { latitude: p.coords.latitude, longitude: p.coords.longitude, accuracy: p.coords.accuracy }, at: new Date() }),
+      (p) => {
+        rememberFix({ lat: p.coords.latitude, lon: p.coords.longitude, at: new Date().toISOString() });
+        setFix({ state: "found", position: { latitude: p.coords.latitude, longitude: p.coords.longitude, accuracy: p.coords.accuracy }, at: new Date() });
+      },
       (e) => setFix({ state: e.code === e.PERMISSION_DENIED ? "denied" : "unavailable" }),
       { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 },
     );

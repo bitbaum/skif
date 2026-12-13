@@ -39,6 +39,6 @@ describe("translations", () => {
   });
 
   it("writes German the Swiss way: no ß anywhere", () => {
-    for (const f of ["de.ts", "fields.ts", "checklists.ts", "assessment.de.json", "academy.de.ts"]) expect(readFileSync(join(__dirname, f), "utf8"), f).not.toContain("ß");
+    for (const f of ["de.ts", "safety.ts", "../alert.ts", "fields.ts", "checklists.ts", "assessment.de.json", "academy.de.ts"]) expect(readFileSync(join(__dirname, f), "utf8"), f).not.toContain("ß");
   });
 });
