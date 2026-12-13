@@ -58,6 +58,7 @@ export const PROTECTORS_DE: SitePage = {
           term: "5 · Du bewertest",
           detail: "Respekt, Diskretion und wie sicher du dich gefühlt hast, jedes auf einer eigenen Skala, keine Sterne. Eine Beschwerde wird vertraulich angehört und von einem Menschen entschieden.",
         },
+        { term: "Notizen und Aufnahmen", detail: "Protectors machen Notizen auf einem Tablet oder nehmen auf, nie in einem Notizbuch aus Papier. Für eine Aufnahme braucht es vorher die Einwilligung aller. Du darfst um eine Aufnahme bitten, und dein Protector muss gefragt werden." },
       ],
     },
     {

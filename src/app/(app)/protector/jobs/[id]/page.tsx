@@ -148,6 +148,12 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
           )}
         </Card>
         {thread && <BookingThread bookingId={job.id} seat="PROTECTOR" view={thread} className="md:col-span-2" />}
+        <Card title="Notes and recording">
+          <p className="text-sm">
+            Take notes on a tablet, or record, never in a paper notebook. Record only after everyone has agreed. The person you are with may ask to record the conversation, with you in it: they have to ask you
+            first, and you may say no.
+          </p>
+        </Card>
         {job.whyMatched.length > 0 && (
           <Card title="Why you were matched">
             <ReasonList reasons={job.whyMatched} />

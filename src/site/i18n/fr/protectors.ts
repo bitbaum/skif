@@ -43,6 +43,7 @@ export const PROTECTORS_FR: SitePage = {
         { term: "3 · Un Protector accepte", detail: "Il voit où vous rejoindre, jamais qui vous êtes au-delà de ce dont la mission a besoin." },
         { term: "4 · Le jour même", detail: "Il signale son arrivée, reste avec vous et rédige un rapport ensuite. En cas d'urgence, il appelle le 117 ou le 144 ; Skif n'est pas un service d'urgence." },
         { term: "5 · Vous évaluez", detail: "Le respect, la discrétion et votre sentiment de sécurité, chacun sur sa propre échelle, pas des étoiles. Une plainte est entendue en toute confidentialité et tranchée par une personne." },
+        { term: "Notes et enregistrements", detail: "Les Protectors prennent leurs notes sur une tablette ou enregistrent, jamais dans un carnet papier. Un enregistrement demande d'abord le consentement de tous. Vous pouvez demander à enregistrer, et il faut poser la question à votre Protector." },
       ],
     },
     {
