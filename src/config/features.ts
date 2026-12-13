@@ -14,6 +14,8 @@ export const FEATURE_ENV = {
   /** Handing notes to Solon (src/server/report-handoff.ts). No button yet:
    * Solon's filing API does not exist. */
   solonHandoff: "SKIF_FEATURE_SOLON_HANDOFF",
+  /** The loaner-device and escort steps on an Operations booking. */
+  loanerDevice: "SKIF_FEATURE_LOANER_DEVICE",
 } as const;
 
 export type Feature = keyof typeof FEATURE_ENV;

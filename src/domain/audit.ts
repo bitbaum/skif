@@ -12,6 +12,8 @@ export const AUDIT_ACTIONS = [
   "OVERRIDE_MATCH",
   "VIEW_MAIL",
   "REPLY_MAIL",
+  "LOANER_HANDED_OVER",
+  "ESCORTED",
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 
@@ -27,6 +29,8 @@ export const AUDIT_LABELS: Record<AuditAction, string> = {
   OVERRIDE_MATCH: "Assigned a Protector the matcher excluded",
   VIEW_MAIL: "Opened a message sent to Skif",
   REPLY_MAIL: "Answered a message sent to Skif",
+  LOANER_HANDED_OVER: "Handed over a loaner device",
+  ESCORTED: "Recorded an escort",
 };
 
 /** How many entries the Operations audit page shows. */

@@ -6,7 +6,9 @@ import type { ActionState } from "@/components/action-form";
 import { getDb } from "@/db/client";
 import { BOOKING_LIMITS } from "@/config/services";
 import { complaintActionInput, describeIssue, formFields, idInput, incidentReviewInput } from "@/domain/inputs";
+import { OPS_STEP_KEYS } from "@/config/ops-checklist";
 import { audit } from "@/server/audit";
+import { recordOpsStep } from "@/server/ops-steps";
 import { actOnComplaint } from "@/server/complaints";
 import { replyToMail, setHandled } from "@/server/mail";
 import { reviewIncident } from "@/server/feedback";
@@ -131,5 +133,15 @@ export async function mailHandledAction(_: ActionState, form: FormData): Promise
   await setHandled(getDb(), id.data, viewer.sub, form.get("handled") === "true");
   revalidatePath(`/ops/mail/${encodeURIComponent(id.data)}`);
   revalidatePath("/ops");
+  return null;
+}
+
+export async function opsStepAction(_: ActionState, form: FormData): Promise<ActionState> {
+  const viewer = await requireOps();
+  const bookingId = idInput.safeParse(form.get("bookingId"));
+  const step = z.enum(OPS_STEP_KEYS).safeParse(form.get("step"));
+  if (!bookingId.success || !step.success) return { error: "Invalid request" };
+  if (!(await recordOpsStep(getDb(), viewer.sub, bookingId.data, step.data))) return { error: "This step is switched off." };
+  revalidatePath(`/ops/bookings/${bookingId.data}`);
   return null;
 }

@@ -29,12 +29,14 @@ import { complaintCategoryLabel } from "@/config/complaints";
 import { isOpen as isComplaintOpen, STATUS_LABELS as COMPLAINT_STATUS_LABELS } from "@/domain/complaints";
 import Link from "next/link";
 import { getPreferences } from "@/server/preferences";
+import { featureOn } from "@/config/features";
 import { audit } from "@/server/audit";
+import { listOpsSteps } from "@/server/ops-steps";
 import { requireOps } from "@/server/viewer";
 import { IncidentReview } from "@/components/incident-review";
 import { BookingThread } from "@/components/booking-thread";
 import { openThreadFor } from "@/server/booking-thread";
-import { assignAction, opsCancelAction, reviewIncidentAction, unassignAction } from "../../actions";
+import { assignAction, opsCancelAction, opsStepAction, reviewIncidentAction, unassignAction } from "../../actions";
 
 export const metadata: Metadata = { title: "Booking · Operations" };
 
@@ -106,6 +108,7 @@ export default async function OpsBookingPage({ params }: { params: Promise<{ id:
   if (!detail) notFound();
   await audit(db, viewer.sub, "VIEW_BOOKING", { type: "BOOKING", id: id.data });
   const { booking, protector, events, rating, reports } = detail;
+  const steps = featureOn("loanerDevice") ? await listOpsSteps(db, booking.id) : null;
   const canAssign = availableActions(booking.status, "OPS").includes("ASSIGN");
   const canCancel = availableActions(booking.status, "OPS").includes("CANCEL");
   const canUnassign = availableActions(booking.status, "OPS").includes("UNASSIGN");
@@ -201,6 +204,21 @@ export default async function OpsBookingPage({ params }: { params: Promise<{ id:
             )}
           </div>
         </Card>
+        {steps && (
+          <Card title="Hand-over">
+            <ul className="space-y-3 text-sm">
+              {steps.map((s) => (
+                <li key={s.key} className="flex flex-wrap items-center justify-between gap-2">
+                  <span>
+                    {s.label}
+                    {s.done && <span className="block text-muted">{`${formatWhen(s.done.at)} · ${s.done.actorSub}`}</span>}
+                  </span>
+                  {!s.done && <ActionForm action={opsStepAction} submitLabel="Done" variant="secondary" hidden={{ bookingId: booking.id, step: s.key }} className="" />}
+                </li>
+              ))}
+            </ul>
+          </Card>
+        )}
         {thread && <BookingThread bookingId={booking.id} seat="OPS" view={thread} className="md:col-span-2" />}
         <Card title="Lifecycle">
           <Timeline events={events} showNotes />
