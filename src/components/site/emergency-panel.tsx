@@ -2,12 +2,13 @@
 
 import { Check, Copy, MapPin, MessageSquareText, Phone, Route, Share2 } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
-import { COUNTRIES, countryByCode, countryForTimeZone, EU_112_SOURCE, type CountryNumbers } from "@/config/emergency-world";
+import { EU_112_SOURCE, type CountryNumbers } from "@/config/emergency-world";
 import { wordsFor, type SiteWords } from "@/config/text";
 import { LOCALE_TAGS, type Locale } from "@/i18n/locales";
 import { locationMessage, planMessage, smsLink, type Plan, type Position } from "@/lib/share-text";
 import { ACTION, LABEL, PANEL } from "./shell";
 import { rememberFix } from "@/lib/alert/locate";
+import { countryNamer, PlaceNotice, PlaceSelect, usePlace } from "@/components/safety/place";
 
 /**
  * The emergency page's three jobs, in the order they are needed: call the
@@ -18,51 +19,35 @@ import { rememberFix } from "@/lib/alert/locate";
 type Words = SiteWords["emergencyPanel"];
 
 export function EmergencyPanel({ locale }: { locale: Locale }) {
-  const guessed = useSyncExternalStore(subscribeNothing, guessCountry, () => "CH");
-  const [chosen, setChosen] = useState<string | null>(null);
-  const country = countryByCode(chosen ?? guessed) ?? countryByCode("CH")!;
+  const { place, country, guessed, choose } = usePlace();
   const w = wordsFor(locale).emergencyPanel;
 
   return (
     <div className="space-y-10">
-      <CallNow w={w} locale={locale} country={country} guessed={!chosen && guessed === country.code} onChoose={setChosen} />
+      <CallNow w={w} locale={locale} country={country} place={place} guessed={guessed} onChoose={choose} />
+      <PlaceNotice locale={locale} />
       <ShareLocation w={w} />
       <SharePlan w={w} />
     </div>
   );
 }
 
-/** A country's name in the reader's language, from the browser itself. */
-function countryNamer(locale: Locale): (c: CountryNumbers) => string {
-  const names = new Intl.DisplayNames([LOCALE_TAGS[locale]], { type: "region" });
-  return (c) => names.of(c.code) ?? c.name;
-}
-
-function subscribeNothing() {
-  return () => {};
-}
-
-/** The phone's own time zone says where it is set to be, without asking for
- * its location: a guess the person can correct in one tap. */
-function guessCountry(): string {
-  return countryForTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone) ?? "CH";
-}
-
 function CallNow({
   w,
   locale,
   country,
+  place,
   guessed,
   onChoose,
 }: {
   w: Words;
   locale: Locale;
   country: CountryNumbers;
+  place: string;
   guessed: boolean;
   onChoose: (code: string) => void;
 }) {
   const nameOf = countryNamer(locale);
-  const sorted = [...COUNTRIES].sort((a, b) => nameOf(a).localeCompare(nameOf(b), LOCALE_TAGS[locale]));
   const lines =
     country.police === country.ambulance && country.ambulance === country.fire
       ? [{ label: w.allThree, number: country.police }]
@@ -82,17 +67,7 @@ function CallNow({
         </div>
         <label className="flex flex-col gap-1 text-sm text-fg-secondary">
           {w.elsewhere}
-          <select
-            value={country.code}
-            onChange={(e) => onChoose(e.target.value)}
-            className="min-h-11 rounded-lg border border-subtle bg-surface-page px-3 text-fg-primary"
-          >
-            {sorted.map((c) => (
-              <option key={c.code} value={c.code}>
-                {nameOf(c)}
-              </option>
-            ))}
-          </select>
+          <PlaceSelect locale={locale} value={place} onChange={onChoose} />
         </label>
       </div>
       <ul className={`mt-6 grid gap-3 ${lines.length === 3 ? "sm:grid-cols-3" : ""}`}>

@@ -10,10 +10,11 @@ import "@bitbaum/chatkit/styles.css";
  * on). Server forms stay server forms: `name` + `defaultValue` post with the
  * native form (uncontrolled); `value` + `onChange` make it controlled.
  *
- * `speak` turns the microphone on. Off by default, and only for what a person
- * says about themselves on the Protector application (README, "AI form
- * assistance"): the audio goes to a transcription vendor, and location,
- * incident and matching data never leave Skif's database. Server leg first,
+ * `speak` turns the microphone on. Off by default, and on in two places: what
+ * a person says about themselves on the Protector application (README, "AI
+ * form assistance"), and the person's own account of a theft in the
+ * after-a-theft kit. The audio goes to a transcription vendor when they tap
+ * the microphone and is not kept; nothing else leaves. Server leg first,
  * never remembered on the device, through Skif's own signed-in route.
  */
 export function TextArea({

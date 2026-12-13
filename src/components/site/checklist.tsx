@@ -48,7 +48,10 @@ function subscribe(onChange: () => void) {
 
 export type ChecklistViewWords = { stepsDone: string; done: string; again: string; privacy: string };
 
-export function ChecklistView({ slug, steps, words }: { slug: string; steps: readonly ChecklistStep[]; words: ChecklistViewWords }) {
+/** `time`: the step's estimate, already worded; `sourceLabel` heads its links. */
+export type ShownStep = ChecklistStep & { time?: string };
+
+export function ChecklistView({ slug, steps, words, sourceLabel }: { slug: string; steps: readonly ShownStep[]; words: ChecklistViewWords; sourceLabel?: string }) {
   const raw = useSyncExternalStore(subscribe, () => read(slug), () => "[]");
   const done = parse(raw);
 
@@ -92,10 +95,21 @@ export function ChecklistView({ slug, steps, words }: { slug: string; steps: rea
                   <span className={`block leading-relaxed ${checked ? "text-fg-tertiary line-through decoration-1" : "text-fg-primary"}`}>
                     <span className="mr-2 font-mono text-xs tabular-nums text-fg-tertiary">{String(i + 1).padStart(2, "0")}</span>
                     {step.text}
+                    {step.time && <span className="ml-2 whitespace-nowrap font-mono text-xs text-fg-tertiary">{step.time}</span>}
                   </span>
                   {step.detail && <span className="mt-1 block text-sm leading-relaxed text-fg-secondary">{step.detail}</span>}
                 </span>
               </label>
+              {step.sources && (
+                <p className="-mt-2 flex flex-wrap gap-x-4 pb-3 pl-10 text-xs text-fg-tertiary">
+                  <span>{sourceLabel}:</span>
+                  {step.sources.map((s) => (
+                    <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                      {s.label}
+                    </a>
+                  ))}
+                </p>
+              )}
             </li>
           );
         })}

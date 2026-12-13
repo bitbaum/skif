@@ -18,6 +18,8 @@ export const KEYS = {
   checkin: "skif:checkin",
   device: "skif:theft:device",
   report: "skif:theft:report",
+  case: "skif:theft:case",
+  place: "skif:place",
 } as const;
 
 export function readRaw(key: string): string {

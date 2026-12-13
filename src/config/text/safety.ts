@@ -122,6 +122,33 @@ export type SafetyWords = {
     onDevice: string;
     clear: string;
     source: string;
+    minutes: (n: number) => string;
+    reportTitle: string;
+    reportLead: string;
+    speakHint: string;
+    said: string;
+    fill: string;
+    fields: { what: string; when: string; where: string; items: string; serial: string };
+    copyReport: string;
+    deleteReport: string;
+    neverFiles: string;
+    sendOnline: string;
+    post: string;
+    conditions: string;
+    qrAlt: string;
+    brochure: string;
+    brochureLead: string;
+    print: string;
+    swissOnly: string;
+  };
+  place: {
+    label: string;
+    zurich: string;
+    elsewhereSwiss: string;
+    title: (place: string) => string;
+    numbers: (police: string, ambulance: string, fire: string) => string;
+    steps: readonly string[];
+    legal: (place: string) => string;
   };
 };
 
@@ -248,13 +275,42 @@ const EN: SafetyWords = {
     cctvTemplate: "Hello. Please keep the camera footage of [date], [time], [place] for the police; it goes only to the police. Thank you.",
     copy: "Copy",
     copied: "Copied",
-    caseTitle: "Your police report",
+    caseTitle: "Your case number",
     caseNumber: "Case number",
     date: "Date of the theft",
-    deadline: (date) => `File a formal complaint by ${date} to be safe: three months counted from the theft. By law the period starts when you learn who did it.`,
+    // PROVISIONAL: pending Causius verification
+    deadline: (date) => `A formal complaint may be needed by ${date} (three months from the theft). Check with the police.`,
     onDevice: "Kept on this phone only.",
     clear: "Delete",
     source: "Source",
+    minutes: (n) => `About ${n} min`,
+    reportTitle: "Your notes for the report",
+    reportLead: "Say or type what happened, then check every field. Your notes stay on this phone and are deleted after 30 days.",
+    speakHint: "The microphone needs a signed-in Skif account: the recording goes to a speech-to-text service and is not kept. Without an account, type, or use your keyboard's microphone.",
+    said: "What happened",
+    fill: "Fill the fields",
+    fields: { what: "What happened", when: "When", where: "Where", items: "What is missing", serial: "IMEI or serial number" },
+    copyReport: "Copy notes",
+    deleteReport: "Delete notes",
+    neverFiles: "Skif never files a report for you. You file it yourself with the police.",
+    sendOnline: "Open Suisse ePolice",
+    post: "Or go to a police post.",
+    // PROVISIONAL: pending Causius verification
+    conditions: "Online filing may only be possible without leads, traces, witnesses or recordings. Otherwise a video call or a police post. Check with the police.",
+    qrAlt: "QR code for suisse-epolice.ch",
+    brochure: "Printable brochure",
+    brochureLead: "The after-a-theft kit on one page. Print it, or open it once on your phone to keep it for when you are offline.",
+    print: "Print",
+    swissOnly: "The legal steps here are for Switzerland.",
+  },
+  place: {
+    label: "Where are you?",
+    zurich: "Zürich",
+    elsewhereSwiss: "Switzerland, outside Zürich",
+    title: (place) => `In ${place}`,
+    numbers: (a, b, c) => `Police ${a}, ambulance ${b}, fire ${c}.`,
+    steps: ["Block your SIM with your mobile provider.", "Lock your phone or switch on lost mode.", "Report it to the local police and ask for a confirmation."],
+    legal: (place) => `Legal aid: not curated for ${place} yet.`,
   },
 };
 
@@ -381,13 +437,42 @@ const DE: SafetyWords = {
     cctvTemplate: "Guten Tag. Bitte bewahren Sie die Kameraaufnahmen vom [Datum], [Zeit], [Ort] für die Polizei auf; sie gehen nur an die Polizei. Vielen Dank.",
     copy: "Kopieren",
     copied: "Kopiert",
-    caseTitle: "Deine Anzeige",
+    caseTitle: "Deine Fallnummer",
     caseNumber: "Fallnummer",
     date: "Datum des Diebstahls",
-    deadline: (date) => `Stell sicherheitshalber bis ${date} Strafantrag: drei Monate ab dem Diebstahl gerechnet. Das Gesetz lässt die Frist erst beginnen, wenn du weisst, wer es war.`,
+    // PROVISIONAL: pending Causius verification
+    deadline: (date) => `Möglicherweise braucht es bis ${date} einen Strafantrag (drei Monate ab dem Diebstahl). Frag bei der Polizei nach.`,
     onDevice: "Nur auf diesem Telefon gespeichert.",
     clear: "Löschen",
     source: "Quelle",
+    minutes: (n) => `Etwa ${n} Min.`,
+    reportTitle: "Deine Notizen für die Anzeige",
+    reportLead: "Sag oder tippe, was passiert ist, und prüf dann jedes Feld. Deine Notizen bleiben auf diesem Telefon und werden nach 30 Tagen gelöscht.",
+    speakHint: "Das Mikrofon braucht ein angemeldetes Skif-Konto: Die Aufnahme geht an einen Dienst für Spracherkennung und wird nicht gespeichert. Ohne Konto tippst du oder nutzt das Mikrofon deiner Tastatur.",
+    said: "Was passiert ist",
+    fill: "Felder ausfüllen",
+    fields: { what: "Was passiert ist", when: "Wann", where: "Wo", items: "Was fehlt", serial: "IMEI oder Seriennummer" },
+    copyReport: "Notizen kopieren",
+    deleteReport: "Notizen löschen",
+    neverFiles: "Skif meldet nie etwas für dich. Du meldest es selbst bei der Polizei.",
+    sendOnline: "Suisse ePolice öffnen",
+    post: "Oder geh auf einen Polizeiposten.",
+    // PROVISIONAL: pending Causius verification
+    conditions: "Online geht es möglicherweise nur ohne Hinweise, Spuren, Zeugen oder Aufnahmen. Sonst ein Videocall oder ein Polizeiposten. Frag bei der Polizei nach.",
+    qrAlt: "QR-Code für suisse-epolice.ch",
+    brochure: "Merkblatt zum Drucken",
+    brochureLead: "Alles für nach einem Diebstahl auf einer Seite. Druck es aus oder öffne es einmal auf dem Telefon, damit du es auch ohne Netz hast.",
+    print: "Drucken",
+    swissOnly: "Die rechtlichen Schritte hier gelten für die Schweiz.",
+  },
+  place: {
+    label: "Wo bist du?",
+    zurich: "Zürich",
+    elsewhereSwiss: "Schweiz, ausserhalb von Zürich",
+    title: (place) => `In ${place}`,
+    numbers: (a, b, c) => `Polizei ${a}, Ambulanz ${b}, Feuerwehr ${c}.`,
+    steps: ["Lass die SIM-Karte bei deinem Mobilfunkanbieter sperren.", "Sperr das Telefon oder schalte den Verloren-Modus ein.", "Melde es der Polizei vor Ort und verlang eine Bestätigung."],
+    legal: (place) => `Rechtliche Hilfe: für ${place} noch nicht zusammengestellt.`,
   },
 };
 
@@ -514,13 +599,42 @@ const FR: SafetyWords = {
     cctvTemplate: "Bonjour. Veuillez conserver pour la police les images des caméras du [date], [heure], [lieu] ; elles ne sont destinées qu'à la police. Merci.",
     copy: "Copier",
     copied: "Copié",
-    caseTitle: "Votre plainte",
+    caseTitle: "Votre numéro de dossier",
     caseNumber: "Numéro de dossier",
     date: "Date du vol",
-    deadline: (date) => `Par prudence, déposez plainte avant le ${date} : trois mois comptés depuis le vol. Selon la loi, le délai ne commence que lorsque vous savez qui en est l'auteur.`,
+    // PROVISIONAL: pending Causius verification
+    deadline: (date) => `Une plainte peut être nécessaire avant le ${date} (trois mois depuis le vol). Renseignez-vous auprès de la police.`,
     onDevice: "Conservé sur ce téléphone uniquement.",
     clear: "Supprimer",
     source: "Source",
+    minutes: (n) => `Environ ${n} min`,
+    reportTitle: "Vos notes pour la plainte",
+    reportLead: "Dites ou tapez ce qui s'est passé, puis vérifiez chaque champ. Vos notes restent sur ce téléphone et sont supprimées après 30 jours.",
+    speakHint: "Le micro demande un compte Skif connecté : l'enregistrement va à un service de transcription et n'est pas conservé. Sans compte, tapez ou utilisez le micro de votre clavier.",
+    said: "Ce qui s'est passé",
+    fill: "Remplir les champs",
+    fields: { what: "Ce qui s'est passé", when: "Quand", where: "Où", items: "Ce qui manque", serial: "IMEI ou numéro de série" },
+    copyReport: "Copier les notes",
+    deleteReport: "Supprimer les notes",
+    neverFiles: "Skif ne dépose jamais de plainte à votre place. Vous la déposez vous-même auprès de la police.",
+    sendOnline: "Ouvrir Suisse ePolice",
+    post: "Ou allez dans un poste de police.",
+    // PROVISIONAL: pending Causius verification
+    conditions: "En ligne, ce n'est peut-être possible que sans indices, traces, témoins ni enregistrements. Sinon, un appel vidéo ou un poste de police. Renseignez-vous auprès de la police.",
+    qrAlt: "Code QR pour suisse-epolice.ch",
+    brochure: "Fiche à imprimer",
+    brochureLead: "Tout ce qu'il faut après un vol sur une page. Imprimez-la, ou ouvrez-la une fois sur votre téléphone pour la garder hors connexion.",
+    print: "Imprimer",
+    swissOnly: "Les démarches juridiques ici valent pour la Suisse.",
+  },
+  place: {
+    label: "Où êtes-vous ?",
+    zurich: "Zurich",
+    elsewhereSwiss: "Suisse, hors de Zurich",
+    title: (place) => `${place}`,
+    numbers: (a, b, c) => `Police ${a}, ambulance ${b}, pompiers ${c}.`,
+    steps: ["Faites bloquer votre carte SIM par votre opérateur.", "Verrouillez votre téléphone ou activez le mode perdu.", "Signalez le vol à la police locale et demandez une confirmation."],
+    legal: (place) => `Aide juridique : pas encore établie pour ${place}.`,
   },
 };
 
@@ -647,13 +761,42 @@ const IT: SafetyWords = {
     cctvTemplate: "Buongiorno. Vi prego di conservare per la polizia le immagini delle telecamere del [data], [ora], [luogo]; saranno consegnate solo alla polizia. Grazie.",
     copy: "Copia",
     copied: "Copiato",
-    caseTitle: "La tua denuncia",
+    caseTitle: "Il tuo numero di incarto",
     caseNumber: "Numero dell'incarto",
     date: "Data del furto",
-    deadline: (date) => `Per sicurezza, presenta querela entro il ${date}: tre mesi contati dal furto. Per legge il termine decorre da quando sai chi è l'autore.`,
+    // PROVISIONAL: pending Causius verification
+    deadline: (date) => `Entro il ${date} può servire una querela (tre mesi dal furto). Chiedi alla polizia.`,
     onDevice: "Conservato solo su questo telefono.",
     clear: "Elimina",
     source: "Fonte",
+    minutes: (n) => `Circa ${n} min`,
+    reportTitle: "I tuoi appunti per la denuncia",
+    reportLead: "Di' o scrivi cosa è successo, poi controlla ogni campo. Gli appunti restano su questo telefono e vengono eliminati dopo 30 giorni.",
+    speakHint: "Il microfono richiede un account Skif con accesso effettuato: la registrazione va a un servizio di trascrizione e non viene conservata. Senza account, scrivi o usa il microfono della tastiera.",
+    said: "Cosa è successo",
+    fill: "Compila i campi",
+    fields: { what: "Cosa è successo", when: "Quando", where: "Dove", items: "Cosa manca", serial: "IMEI o numero di serie" },
+    copyReport: "Copia gli appunti",
+    deleteReport: "Elimina gli appunti",
+    neverFiles: "Skif non sporge mai denuncia al posto tuo. La sporgi tu alla polizia.",
+    sendOnline: "Apri Suisse ePolice",
+    post: "Oppure vai a un posto di polizia.",
+    // PROVISIONAL: pending Causius verification
+    conditions: "Online potrebbe essere possibile solo senza indizi, tracce, testimoni o registrazioni. Altrimenti una videochiamata o un posto di polizia. Chiedi alla polizia.",
+    qrAlt: "Codice QR per suisse-epolice.ch",
+    brochure: "Scheda da stampare",
+    brochureLead: "Tutto il necessario dopo un furto in una pagina. Stampala, o aprila una volta sul telefono per averla anche offline.",
+    print: "Stampa",
+    swissOnly: "I passi legali qui valgono per la Svizzera.",
+  },
+  place: {
+    label: "Dove sei?",
+    zurich: "Zurigo",
+    elsewhereSwiss: "Svizzera, fuori Zurigo",
+    title: (place) => `${place}`,
+    numbers: (a, b, c) => `Polizia ${a}, ambulanza ${b}, pompieri ${c}.`,
+    steps: ["Fai bloccare la SIM dal tuo operatore.", "Blocca il telefono o attiva la modalità smarrito.", "Segnalalo alla polizia locale e chiedi una conferma."],
+    legal: (place) => `Assistenza legale: non ancora raccolta per ${place}.`,
   },
 };
 
