@@ -76,8 +76,6 @@ export type SafetyWords = {
     push: {
       title: string;
       lead: string;
-      message: string;
-      defaultMessage: string;
       sharePlace: string;
       use: string;
       invite: string;
@@ -227,9 +225,7 @@ const EN: SafetyWords = {
     notifyBody: "Time to check in.",
     push: {
       title: "Warn my contacts even if my phone is off",
-      lead: "Skif keeps the deadline, your contacts' push subscriptions, the short message and, only if you choose, your last known place. All of it is deleted when you check in, or 24 hours after it fires. The notification travels through the browser maker's push service.",
-      message: "Short message",
-      defaultMessage: "I have not checked in. Please try to reach me.",
+      lead: "To warn them, Skif's server keeps only your contacts' push subscriptions, the deadline that times the warning and, only if you choose, your last known place. All of it is deleted when you check in, or 24 hours after the warning. The notification travels through the browser maker's push service.",
       sharePlace: "Include my last known place",
       use: "Also use Skif's server",
       invite: "Each contact opens this link and allows notifications. They need no account.",
@@ -389,9 +385,7 @@ const DE: SafetyWords = {
     notifyBody: "Zeit, dich zurückzumelden.",
     push: {
       title: "Kontakte auch warnen, wenn mein Telefon aus ist",
-      lead: "Skif speichert die Frist, die Push-Abos deiner Kontakte, die kurze Nachricht und nur auf deinen Wunsch deinen letzten bekannten Ort. Alles wird gelöscht, wenn du dich zurückmeldest, oder 24 Stunden nach der Warnung. Die Mitteilung läuft über den Push-Dienst des Browser-Herstellers.",
-      message: "Kurze Nachricht",
-      defaultMessage: "Ich habe mich nicht zurückgemeldet. Bitte versuch, mich zu erreichen.",
+      lead: "Damit er sie warnen kann, speichert der Server von Skif nur die Push-Abos deiner Kontakte, die Frist, nach der er warnt, und nur auf deinen Wunsch deinen letzten bekannten Ort. Alles wird gelöscht, wenn du dich zurückmeldest, oder 24 Stunden nach der Warnung. Die Mitteilung läuft über den Push-Dienst des Browser-Herstellers.",
       sharePlace: "Meinen letzten bekannten Ort mitgeben",
       use: "Auch den Server von Skif nutzen",
       invite: "Jeder Kontakt öffnet diesen Link und erlaubt Mitteilungen. Ein Konto braucht es nicht.",
@@ -551,9 +545,7 @@ const FR: SafetyWords = {
     notifyBody: "C'est l'heure de donner des nouvelles.",
     push: {
       title: "Prévenir mes contacts même si mon téléphone est éteint",
-      lead: "Skif conserve l'échéance, les abonnements aux notifications de vos contacts, le court message et, seulement si vous le choisissez, votre dernier lieu connu. Tout est supprimé quand vous donnez des nouvelles, ou 24 heures après l'avertissement. La notification passe par le service de l'éditeur du navigateur.",
-      message: "Court message",
-      defaultMessage: "Je n'ai pas donné de nouvelles. Essayez de me joindre, s'il vous plaît.",
+      lead: "Pour les avertir, le serveur de Skif ne conserve que les abonnements aux notifications de vos contacts, l'échéance qui déclenche l'avertissement et, seulement si vous le choisissez, votre dernier lieu connu. Tout est supprimé quand vous donnez des nouvelles, ou 24 heures après l'avertissement. La notification passe par le service de l'éditeur du navigateur.",
       sharePlace: "Joindre mon dernier lieu connu",
       use: "Utiliser aussi le serveur de Skif",
       invite: "Chaque contact ouvre ce lien et autorise les notifications. Aucun compte n'est nécessaire.",
@@ -713,9 +705,7 @@ const IT: SafetyWords = {
     notifyBody: "È ora di farti vivo.",
     push: {
       title: "Avvisare i miei contatti anche se il telefono è spento",
-      lead: "Skif conserva la scadenza, le iscrizioni alle notifiche dei tuoi contatti, il breve messaggio e, solo se lo scegli, il tuo ultimo luogo noto. Tutto viene eliminato quando ti fai vivo, o 24 ore dopo l'avviso. La notifica passa dal servizio del produttore del browser.",
-      message: "Breve messaggio",
-      defaultMessage: "Non mi sono fatto vivo. Per favore prova a contattarmi.",
+      lead: "Per avvisarli, il server di Skif conserva solo le iscrizioni alle notifiche dei tuoi contatti, la scadenza che fa partire l'avviso e, solo se lo scegli, il tuo ultimo luogo noto. Tutto viene eliminato quando ti fai vivo, o 24 ore dopo l'avviso. La notifica passa dal servizio del produttore del browser.",
       sharePlace: "Aggiungi il mio ultimo luogo noto",
       use: "Usa anche il server di Skif",
       invite: "Ogni contatto apre questo link e consente le notifiche. Non serve un account.",

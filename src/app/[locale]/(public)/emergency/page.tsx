@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { AlertPanel } from "@/components/safety/alert-panel";
+import { CheckIn } from "@/components/safety/check-in";
 import { auth } from "@/auth";
 import { isPreset } from "@/config/alert";
 import { featureOn } from "@/config/features";
+import { pushPublicKey } from "@/server/push";
 import { EmergencyPanel } from "@/components/site/emergency-panel";
 import { LABEL, SHELL } from "@/components/site/shell";
 import { siteText } from "@/config/site";
@@ -38,6 +40,7 @@ export default async function EmergencyPage({
         <p className="max-w-2xl text-lg leading-relaxed text-fg-secondary">{EMERGENCY_PAGE.lead}</p>
       </header>
       <AlertPanel locale={locale} initial={isPreset(alert) ? alert : null} handoff={handoff} />
+      <CheckIn locale={locale} pushKey={pushPublicKey()} />
       <EmergencyPanel locale={locale} />
     </div>
   );

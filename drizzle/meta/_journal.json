@@ -134,6 +134,13 @@
       "when": 1793649638111,
       "tag": "0018_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797168390873,
+      "tag": "0019_checkins",
+      "breakpoints": true
     }
   ]
 }

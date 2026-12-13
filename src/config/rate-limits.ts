@@ -18,6 +18,8 @@ export const RATE_LIMITS = {
   TRANSCRIBE: { limit: 30, windowMs: HOUR, per: "person" },
   // Generous for coordinating a meeting, tight enough to stop a flood.
   MESSAGE: { limit: 60, windowMs: 10 * MINUTE, per: "person" },
+  // Arming or joining a check-in needs no account.
+  CHECKIN: { limit: 20, windowMs: HOUR, per: "ip" },
 } as const satisfies Record<string, { limit: number; windowMs: number; per: "ip" | "person" }>;
 
 export type RateLimited = keyof typeof RATE_LIMITS;
