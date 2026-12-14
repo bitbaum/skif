@@ -117,6 +117,7 @@ jobs:
   ship:
     needs: verify
     if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    timeout-minutes: 60
     runs-on: ubuntu-latest
     permissions:
       actions: write
