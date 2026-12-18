@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@bitbaum/design-tokens/tokens.css";
 import "@bitbaum/accountkit/styles.css";
+import "@bitbaum/sitekit/styles.css";
 import "@/app/globals.css";
 import { PUBLIC_ORIGIN } from "@/config/site";
 

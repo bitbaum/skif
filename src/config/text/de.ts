@@ -53,8 +53,7 @@ export const DE: SiteWords = {
   header: {
     home: "Skif, Startseite",
     main: "Hauptmenü",
-    openMenu: "Menü öffnen",
-    closeMenu: "Menü schliessen",
+    menu: "Menü",
     signIn: "Anmelden",
     createAccount: "Konto erstellen",
     language: "Sprache",
