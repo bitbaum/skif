@@ -13,3 +13,7 @@ minimumReleaseAgeExclude:
   - bip-kit
   - threadkit
   - ai-forms
+# vite 8 < 8.3.7 carries a critical advisory; better-auth pulls vite into the
+# production tree, so every copy is lifted, not only the dev one.
+overrides:
+  "vite@8": ^8.3.7

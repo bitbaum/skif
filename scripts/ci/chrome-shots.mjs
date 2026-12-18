@@ -75,6 +75,50 @@ async function emergencyShown(page) {
   }, EMERGENCY);
 }
 
+/**
+ * What a before/after ledger compares, measured rather than eyeballed: the
+ * header's height and what its row shows, and the featured photo of an open
+ * panel (the source the browser chose and its bytes). Recorded, never failed.
+ */
+async function measureHeader(page) {
+  return page.evaluate(() => {
+    const box = (el) => {
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return r.width && r.height
+        ? { w: Math.round(r.width), h: Math.round(r.height) }
+        : null;
+    };
+    const header = document.querySelector("header");
+    const stage = [...(header?.querySelectorAll("span") ?? [])].find(
+      (s) => s.children.length === 0 && /beta/i.test(s.textContent ?? ""),
+    );
+    const img = [...document.querySelectorAll("header img")].find(
+      (i) => i.getBoundingClientRect().width > 0,
+    );
+    const entry = img?.currentSrc
+      ? performance.getEntriesByName(img.currentSrc)[0]
+      : null;
+    return {
+      header: box(header),
+      stage: stage
+        ? { text: stage.textContent, ...box(stage), clipped: stage.scrollWidth > stage.clientWidth }
+        : null,
+      rowActions: Boolean(
+        box(document.querySelector(".sk-masthead-row > .sk-account-actions")),
+      ),
+      featured: img
+        ? {
+            currentSrc: img.currentSrc,
+            natural: img.naturalWidth,
+            shown: box(img),
+            bytes: entry ? entry.encodedBodySize || entry.transferSize : null,
+          }
+        : null,
+    };
+  });
+}
+
 /** Tab presses until the emergency link has focus, or null within 80. */
 async function tabsToEmergency(page) {
   for (let i = 1; i <= 80; i++) {
@@ -101,6 +145,7 @@ for (const [name, url] of PAGES) {
     const row = { page: name, width };
 
     row.closed = await emergencyShown(page);
+    row.closedMeasure = await measureHeader(page);
     row.closedTabs = await tabsToEmergency(page);
     row.sideways = await page.evaluate(
       () => document.documentElement.scrollWidth - innerWidth,
@@ -122,6 +167,8 @@ for (const [name, url] of PAGES) {
       await page.screenshot({
         path: path.join(OUT, `${name}-${width}-open.png`),
       });
+      await page.waitForLoadState("networkidle").catch(() => {});
+      row.openMeasure = await measureHeader(page);
       row.open = await emergencyShown(page);
       row.openTabs = await tabsToEmergency(page);
     } else {
@@ -174,9 +221,25 @@ for (const [name, url] of PAGES) {
           ),
         };
       });
+      row.footerHeadings = await page.evaluate(() => {
+        const h = document.querySelector("footer nav h2, footer nav h3");
+        if (!h) return null;
+        const c = getComputedStyle(h);
+        return {
+          text: h.textContent,
+          font: c.fontFamily.split(",")[0],
+          size: c.fontSize,
+          weight: c.fontWeight,
+          lineHeight: c.lineHeight,
+          tracking: c.letterSpacing,
+          transform: c.textTransform,
+          color: c.color,
+        };
+      });
       row.footer = box && {
         numbersFirst: box.numbersFirst,
         numbers: box.numbers,
+        height: Math.round(box.bottom - box.top),
       };
       if (!box || !box.numbersFirst)
         failures.push(

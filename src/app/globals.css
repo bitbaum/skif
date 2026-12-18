@@ -222,6 +222,12 @@ body {
   --sk-masthead-blur: blur(8px);
   /* The emergency numbers sit above the footer and carry the gap. */
   --sk-footer-gap: 0;
+  /* Footer headings in Skif's LABEL style: mono caps, tracked, tertiary. */
+  --sk-footer-heading-font: var(--font-mono);
+  --sk-footer-heading-weight: 400;
+  --sk-footer-heading-size: 0.75rem;
+  --sk-footer-heading-tracking: var(--tracking-caps);
+  --sk-footer-heading-transform: uppercase;
 }
 @media (min-width: 40rem) {
   :root {
@@ -251,23 +257,10 @@ body {
 .sk-grouped-actions > .skif-actions > .skif-language {
   order: 1;
 }
-/* Once the row collapses to the Menu button, the bar holds the brand with
-   its stage pill, the pinned emergency button and Menu, as before; the
-   actions are at the top of the sheet. Left in the bar, sitekit shrinks the
-   brand first and clipped "Beta" to "B" at 768px. */
-@media (max-width: 1100px) {
-  .sk-masthead .sk-masthead-row > .sk-account-actions {
-    display: none;
-  }
-}
-.sk-masthead[data-sk-collapsed] .sk-masthead-row > .sk-account-actions {
-  display: none;
-}
-/* The sheet's own Close button repeats the menu button, which says Close in
-   the bar right above it while the sheet is open (and is in its Tab cycle),
-   and pushed the account links 60px down. To be raised in sitekit. */
-.sk-masthead .sk-grouped-menu--narrow[data-sk-menu-js] .sk-sheet-close {
-  display: none;
+/* sitekit gives the footer headings --sk-fg; Skif's LABEL is the tertiary
+   text, as the live footer. */
+.sk-footer-group h2 {
+  --sk-fg: hsl(var(--text-tertiary));
 }
 /* On a wide screen the emergency button sits with the actions at the end of
    the row, as before, not halfway between them and the sections (sitekit

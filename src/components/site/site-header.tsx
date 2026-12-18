@@ -24,18 +24,23 @@ import { SkifMark } from "./skif-mark";
 const LocalLink: LinkLike = (props) => <Link {...props} />;
 
 /**
- * The featured photo through Next's image optimiser, resized and re-encoded
- * as the old next/image did, instead of the original JPEG (up to 700KB).
- * sitekit takes one `src`, so this is the 828px candidate next/image picks
- * for a panel a third of a wide screen on a 2x display.
+ * The featured photo through Next's image optimiser, as the old next/image
+ * did (`fill`, `sizes="33vw"`): the same resized, re-encoded candidates, so a
+ * 1x screen loads the small one and a 2x screen the large one, never the
+ * original JPEG (up to 700KB).
  */
-function optimised(src: string): string {
-  return getImageProps({ src, alt: "", width: 414, height: 276 }).props.src;
+function optimised(src: string): {
+  src: string;
+  srcSet?: string;
+  sizes?: string;
+} {
+  const { props } = getImageProps({ src, alt: "", fill: true, sizes: "33vw" });
+  return { src: props.src, srcSet: props.srcSet, sizes: props.sizes };
 }
 
 /**
  * The public header: @bitbaum/sitekit's masthead with section panels. While
- * the row fits (sitekit measures it; never at 1100px and below) each MENU
+ * the row fits (sitekit measures it) each MENU
  * section is a native disclosure opening a full-width panel (blurb, its pages
  * with one line each, a featured page with a photograph); otherwise the whole
  * map is one full-screen sheet. Escape, a click outside and navigating close it;
@@ -71,7 +76,7 @@ export function SiteHeader({ account }: { account?: { name: string } }) {
     featured: {
       href: m.featured.href,
       label: m.featured.label,
-      image: { src: optimised(PHOTOS[m.featured.photo].src) },
+      image: optimised(PHOTOS[m.featured.photo].src),
     },
   }));
 
@@ -87,6 +92,7 @@ export function SiteHeader({ account }: { account?: { name: string } }) {
       navLabel={HEADER.main}
       menuLabel={HEADER.menu}
       closeLabel={HEADER.close}
+      sheetClose={false}
       brand={
         <>
           <SkifMark className="size-8 text-gold" />
