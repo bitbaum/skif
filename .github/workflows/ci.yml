@@ -88,6 +88,11 @@ jobs:
         # not fail the site's first CI run.
         run: pnpm run --if-present lint
 
+      # The product's name is typed once (src/config/brand.ts); the count of
+      # it typed anywhere else may fall, never rise (package.json bitbaum.brand).
+      - name: Brand name in one place
+        run: pnpm exec design-tokens-brand-check
+
       # Skif is not a content site: it has a booking state machine, matching,
       # and access boundaries, and those are pinned by Vitest (one suite runs
       # the whole lifecycle against in-process PGlite, so it needs no service).

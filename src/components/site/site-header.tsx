@@ -13,6 +13,7 @@ import { useLocale } from "next-intl";
 import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { DEFAULT_LOCALE, isLocale, unlocalizedPath } from "@/i18n/locales";
+import { brand } from "@/config/brand";
 import { PHOTOS } from "@/config/photos";
 import { Account } from "@/components/account";
 import { siteText, type SiteText } from "@/config/site";
@@ -84,7 +85,7 @@ export function SiteHeader({ account }: { account?: { name: string } }) {
     <SiteMasthead
       appearance="application"
       menuStyle="panels"
-      chrome={{ name: "Skif", tagline: "", footerNote: "" }}
+      chrome={{ name: brand.name, tagline: "", footerNote: "" }}
       navItems={[]}
       navGroups={groups}
       currentPath={here}
@@ -98,7 +99,7 @@ export function SiteHeader({ account }: { account?: { name: string } }) {
         <>
           <SkifMark className="size-8 text-gold" />
           <span className="font-heading text-lg font-semibold tracking-display text-fg-primary">
-            Skif
+            {brand.name}
           </span>
           <span
             className={`${LABEL} hidden rounded-full border border-subtle px-2 py-0.5 sm:inline`}

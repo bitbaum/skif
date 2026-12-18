@@ -1,5 +1,6 @@
 import { SiteFooter, type LinkLike } from "@bitbaum/sitekit/react";
 import { Link } from "@/i18n/navigation";
+import { brand } from "@/config/brand";
 import { EMERGENCY_NUMBERS } from "@/config/emergency";
 import { PLACE, siteText } from "@/config/site";
 import type { Locale } from "@/i18n/locales";
@@ -74,7 +75,7 @@ export function PublicFooter({ locale }: { locale: Locale }) {
       <SiteFooter
         appearance="application"
         chrome={{
-          name: "Skif",
+          name: brand.name,
           tagline: FOOTER.tagline,
           footerNote: FOOTER.tagline,
         }}
@@ -84,7 +85,7 @@ export function PublicFooter({ locale }: { locale: Locale }) {
         brand={
           <>
             <SkifMark className="size-8 text-gold" />
-            Skif
+            {brand.name}
           </>
         }
         copyright={

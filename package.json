@@ -10,7 +10,7 @@
     "type-check": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "verify": "pnpm type-check && pnpm lint && pnpm test && pnpm build",
+    "verify": "pnpm type-check && pnpm lint && design-tokens-brand-check && pnpm test && pnpm build",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.mts",
     "db:local": "pglite-server --db=.data/pglite --port=5433"
@@ -20,7 +20,7 @@
     "@bitbaum/accountkit": "^0.35.1",
     "@bitbaum/ai-kit": "^1.31.0",
     "@bitbaum/chatkit": "^0.45.0",
-    "@bitbaum/design-tokens": "^1.7.1",
+    "@bitbaum/design-tokens": "^1.9.1",
     "@bitbaum/mail-kit": "^0.4.0",
     "@bitbaum/sitekit": "^0.13.1",
     "better-auth": "^1.7.15",
@@ -56,5 +56,11 @@
     "typescript": "^5",
     "vite": "^8.3.7",
     "vitest": "^5.0.1"
+  },
+  "bitbaum": {
+    "brand": {
+      "file": "src/config/brand.ts",
+      "baseline": 477
+    }
   }
 }
