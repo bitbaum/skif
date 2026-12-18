@@ -24,8 +24,10 @@ const PAGES = [
   ["act", "/act"],
 ];
 const WIDTHS = [320, 360, 390, 768, 1100, 1280, 1440];
+/** The bar's emergency button: sitekit's pinned slot, or the header row
+ * before sitekit. Not the Emergency entry inside a menu or panel. */
 const EMERGENCY =
-  'header a[href$="/emergency"], .sk-pinned a[href$="/emergency"]';
+  '.sk-pinned a[href$="/emergency"], header > div > a[href$="/emergency"]';
 /** The control that opens the menu: sitekit's phone menu or first section panel. */
 const OPENERS = [
   ".sk-grouped-menu > summary",

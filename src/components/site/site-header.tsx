@@ -34,11 +34,11 @@ function optimised(src: string): string {
 }
 
 /**
- * The public header: @bitbaum/sitekit's masthead with section panels. Above
- * 1280px each MENU section is a native disclosure opening a full-width panel
- * (blurb, its pages with one line each, a featured page with a photograph);
- * at 1280px and below (and whenever the row does not fit) the whole map is
- * one full-screen sheet. Escape, a click outside and navigating close it;
+ * The public header: @bitbaum/sitekit's masthead with section panels. While
+ * the row fits (sitekit measures it; never at 1100px and below) each MENU
+ * section is a native disclosure opening a full-width panel (blurb, its pages
+ * with one line each, a featured page with a photograph); otherwise the whole
+ * map is one full-screen sheet. Escape, a click outside and navigating close it;
  * the section owning the page carries aria-current (MENU[].covers). Every
  * link comes from MENU; this file is configuration.
  *
@@ -79,7 +79,6 @@ export function SiteHeader({ account }: { account?: { name: string } }) {
     <SiteMasthead
       appearance="application"
       menuStyle="panels"
-      collapseAt={1280}
       chrome={{ name: "Skif", tagline: "", footerNote: "" }}
       navItems={[]}
       navGroups={groups}
