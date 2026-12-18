@@ -31,11 +31,11 @@ const LocalLink: LinkLike = (props) => <Link {...props} />;
  * aria-current (MENU[].covers). Every link comes from MENU; this file is
  * configuration.
  *
- * The emergency button is in the bar at every width, 320px included. The
- * actions in `skif-pinned` stay in the bar; those in `skif-wide` sit in the
- * bar above 1100px and in the menu below. sitekit moves every action into the
- * menu at 380px and narrower, so globals.css keeps the pinned ones in the bar
- * (the `sitekit gap` block there).
+ * The emergency button (and a signed-in person's account menu) is `pinned`:
+ * in the bar at every width, 320px included, never moved into the menu. The
+ * language and account links are `actions`: in the bar above 1100px, in the
+ * phone sheet at 1100px and below (globals.css keeps them out of the narrow
+ * bar, where they do not fit beside the four controls in every language).
  *
  * Between 1100 and 1280px the bar holds the four sections and the account
  * actions in every language only without the stage pill, the emergency
@@ -93,33 +93,29 @@ export function SiteHeader({ account }: { account?: { name: string } }) {
           </span>
         </>
       }
-      actions={
-        <>
-          <span className="skif-pinned">
-            <Link
-              href={EMERGENCY_PAGE.href}
-              aria-current={here === EMERGENCY_PAGE.href ? "page" : undefined}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border-2 border-danger px-3 text-sm font-medium text-danger hover:bg-danger-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger"
-            >
-              <Siren aria-hidden className="size-4" />
-              <span className="sr-only sm:not-sr-only min-[1101px]:max-xl:sr-only">
-                {EMERGENCY_PAGE.label}
-              </span>
-            </Link>
-          </span>
-          <span className="skif-wide">
-            <LanguageSwitch
-              label={HEADER.language}
-              className="min-[1101px]:max-xl:hidden"
-            />
-            <AccountLinks who={who} t={t} />
-          </span>
-          {who ? (
-            <span className="skif-pinned">
-              <Account name={who.name} />
+      pinned={
+        <span className="flex items-center gap-2">
+          <Link
+            href={EMERGENCY_PAGE.href}
+            aria-current={here === EMERGENCY_PAGE.href ? "page" : undefined}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border-2 border-danger px-3 text-sm font-medium text-danger hover:bg-danger-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger"
+          >
+            <Siren aria-hidden className="size-4" />
+            <span className="sr-only sm:not-sr-only min-[1101px]:max-xl:sr-only">
+              {EMERGENCY_PAGE.label}
             </span>
-          ) : null}
-        </>
+          </Link>
+          {who ? <Account name={who.name} /> : null}
+        </span>
+      }
+      actions={
+        <span className="skif-actions">
+          <LanguageSwitch
+            label={HEADER.language}
+            className="min-[1101px]:max-xl:hidden"
+          />
+          <AccountLinks who={who} t={t} />
+        </span>
       }
     />
   );

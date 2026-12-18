@@ -5,6 +5,7 @@ import { PLACE, siteText } from "@/config/site";
 import type { Locale } from "@/i18n/locales";
 import { LanguageSwitch } from "./language-switch";
 import { LABEL, SHELL } from "./shell";
+import { SkifMark } from "./skif-mark";
 
 /** next-intl's Link, so every footer link keeps the reader's language. */
 const LocalLink: LinkLike = (props) => <Link {...props} />;
@@ -80,15 +81,18 @@ export function PublicFooter({ locale }: { locale: Locale }) {
         groups={groups}
         Link={LocalLink}
         label="Footer"
-        year={null}
-        extra={
+        brand={
           <>
-            <span className={LABEL}>
-              {PLACE} · {FOOTER.stage}
-            </span>
-            <LanguageSwitch label={HEADER.language} />
+            <SkifMark className="size-8 text-gold" />
+            Skif
           </>
         }
+        copyright={
+          <span className={LABEL}>
+            {PLACE} · {FOOTER.stage}
+          </span>
+        }
+        extra={<LanguageSwitch label={HEADER.language} />}
       />
     </>
   );

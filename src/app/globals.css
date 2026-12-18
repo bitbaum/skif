@@ -231,48 +231,25 @@ body {
   }
 }
 
-/* sitekit gap: an action that never moves into the menu. sitekit puts every
-   masthead action into the menu at 380px and narrower; Skif's emergency
-   button (and a signed-in person's account menu) must stay in the bar at
-   every width, and Sign in, Create account and the language live in the menu
-   at 1100px and below, as before. The header marks them `skif-pinned` and
-   `skif-wide` (src/components/site/site-header.tsx). */
-.sk-account-actions > .skif-pinned,
-.sk-account-actions > .skif-wide {
+/* The header's actions (language, Sign in, Create account or My Skif) are
+   wrapped in `skif-actions`, so sitekit's `.sk-account-actions > a` rule
+   leaves Skif's own buttons alone. At 1100px and below they live in the
+   phone sheet only: beside the brand, the pinned emergency button and Menu
+   they do not fit in every language (sitekit keeps them in the bar from
+   601px). */
+.sk-account-actions > .skif-actions {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
-.sk-grouped-actions > .skif-pinned {
-  display: none;
+.sk-grouped-actions > .skif-actions {
+  display: grid;
+  justify-content: stretch;
+  gap: 0.5rem;
 }
 @media (max-width: 1100px) {
-  .sk-account-actions > .skif-wide {
+  .sk-masthead .sk-masthead-row > .sk-account-actions {
     display: none;
-  }
-  /* Brand at the start, then the pinned actions and the menu button together
-     at the end, as before. sitekit gives the brand, the menu and the actions
-     each an auto margin, which floats the menu button mid-row. */
-  .sk-masthead .sk-grouped-menu {
-    order: 3;
-    margin-inline-start: 0;
-  }
-  .sk-masthead .sk-grouped-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    border-top: 1px solid var(--sk-line);
-    padding-top: 0.75rem;
-    margin-top: 0.75rem;
-  }
-  .sk-grouped-actions > .skif-wide {
-    display: grid;
-    gap: 0.5rem;
-  }
-}
-@media (max-width: 380px) {
-  .sk-masthead .sk-masthead-row:has(.sk-grouped-menu) > .sk-account-actions {
-    display: flex;
   }
 }
 
