@@ -6,6 +6,7 @@ import {
   type SiteNavLinkGroup,
 } from "@bitbaum/sitekit/react";
 import { Siren } from "lucide-react";
+import { getImageProps } from "next/image";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale } from "next-intl";
@@ -23,23 +24,28 @@ import { SkifMark } from "./skif-mark";
 const LocalLink: LinkLike = (props) => <Link {...props} />;
 
 /**
+ * The featured photo through Next's image optimiser, resized and re-encoded
+ * as the old next/image did, instead of the original JPEG (up to 700KB).
+ * sitekit takes one `src`, so this is the 828px candidate next/image picks
+ * for a panel a third of a wide screen on a 2x display.
+ */
+function optimised(src: string): string {
+  return getImageProps({ src, alt: "", width: 414, height: 276 }).props.src;
+}
+
+/**
  * The public header: @bitbaum/sitekit's masthead with section panels. Above
- * 1100px each MENU section is a native disclosure opening a full-width panel
+ * 1280px each MENU section is a native disclosure opening a full-width panel
  * (blurb, its pages with one line each, a featured page with a photograph);
- * at 1100px and below the whole map is one grouped menu. Escape, a click
- * outside and navigating close it; the section owning the page carries
- * aria-current (MENU[].covers). Every link comes from MENU; this file is
- * configuration.
+ * at 1280px and below (and whenever the row does not fit) the whole map is
+ * one full-screen sheet. Escape, a click outside and navigating close it;
+ * the section owning the page carries aria-current (MENU[].covers). Every
+ * link comes from MENU; this file is configuration.
  *
  * The emergency button (and a signed-in person's account menu) is `pinned`:
- * in the bar at every width, 320px included, never moved into the menu. The
- * language and account links are `actions`: in the bar above 1100px, in the
- * phone sheet at 1100px and below (globals.css keeps them out of the narrow
- * bar, where they do not fit beside the four controls in every language).
- *
- * Between 1100 and 1280px the bar holds the four sections and the account
- * actions in every language only without the stage pill, the emergency
- * label and the language switch (the footer has it on every page).
+ * in the bar at every width, 320px included, never moved into the menu, and
+ * in the sheet's Tab cycle. Language and account links are `actions`: in the
+ * bar while they fit, at the top of the sheet always.
  */
 export function SiteHeader({ account }: { account?: { name: string } }) {
   const pathname = usePathname();
@@ -65,7 +71,7 @@ export function SiteHeader({ account }: { account?: { name: string } }) {
     featured: {
       href: m.featured.href,
       label: m.featured.label,
-      image: { src: PHOTOS[m.featured.photo].src },
+      image: { src: optimised(PHOTOS[m.featured.photo].src) },
     },
   }));
 
@@ -73,6 +79,7 @@ export function SiteHeader({ account }: { account?: { name: string } }) {
     <SiteMasthead
       appearance="application"
       menuStyle="panels"
+      collapseAt={1280}
       chrome={{ name: "Skif", tagline: "", footerNote: "" }}
       navItems={[]}
       navGroups={groups}
@@ -80,6 +87,7 @@ export function SiteHeader({ account }: { account?: { name: string } }) {
       Link={LocalLink}
       navLabel={HEADER.main}
       menuLabel={HEADER.menu}
+      closeLabel={HEADER.close}
       brand={
         <>
           <SkifMark className="size-8 text-gold" />
@@ -87,7 +95,7 @@ export function SiteHeader({ account }: { account?: { name: string } }) {
             Skif
           </span>
           <span
-            className={`${LABEL} hidden rounded-full border border-subtle px-2 py-0.5 sm:inline min-[1101px]:max-xl:hidden`}
+            className={`${LABEL} hidden rounded-full border border-subtle px-2 py-0.5 sm:inline`}
           >
             {STAGE}
           </span>
@@ -101,7 +109,7 @@ export function SiteHeader({ account }: { account?: { name: string } }) {
             className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border-2 border-danger px-3 text-sm font-medium text-danger hover:bg-danger-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger"
           >
             <Siren aria-hidden className="size-4" />
-            <span className="sr-only sm:not-sr-only min-[1101px]:max-xl:sr-only">
+            <span className="sr-only sm:not-sr-only">
               {EMERGENCY_PAGE.label}
             </span>
           </Link>
@@ -110,10 +118,7 @@ export function SiteHeader({ account }: { account?: { name: string } }) {
       }
       actions={
         <span className="skif-actions">
-          <LanguageSwitch
-            label={HEADER.language}
-            className="min-[1101px]:max-xl:hidden"
-          />
+          <LanguageSwitch label={HEADER.language} className="skif-language" />
           <AccountLinks who={who} t={t} />
         </span>
       }

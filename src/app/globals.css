@@ -217,6 +217,9 @@ body {
   --sk-gutter: 1rem;
   --sk-header-height: 4rem;
   --sk-mobile-header-height: 4rem;
+  /* The bar as before: the page at 90%, blurred behind it. */
+  --sk-masthead-bg: hsl(var(--surface-page) / 0.9);
+  --sk-masthead-blur: blur(8px);
   /* The emergency numbers sit above the footer and carry the gap. */
   --sk-footer-gap: 0;
 }
@@ -233,10 +236,8 @@ body {
 
 /* The header's actions (language, Sign in, Create account or My Skif) are
    wrapped in `skif-actions`, so sitekit's `.sk-account-actions > a` rule
-   leaves Skif's own buttons alone. At 1100px and below they live in the
-   phone sheet only: beside the brand, the pinned emergency button and Menu
-   they do not fit in every language (sitekit keeps them in the bar from
-   601px). */
+   leaves Skif's own buttons alone. In the phone sheet the account links come
+   first and the language last, as in Skif's own menu before sitekit. */
 .sk-account-actions > .skif-actions {
   display: flex;
   align-items: center;
@@ -247,16 +248,16 @@ body {
   justify-content: stretch;
   gap: 0.5rem;
 }
-@media (max-width: 1100px) {
-  .sk-masthead .sk-masthead-row > .sk-account-actions {
-    display: none;
-  }
+.sk-grouped-actions > .skif-actions > .skif-language {
+  order: 1;
 }
 
 /* sitekit gap: a footer with five link groups. SiteFooter gives them one
    column each in half the row at every width above 600px, which leaves about
-   50px a column on a tablet; Skif's footer stacks below 1024px and gives the
-   map two thirds of the row above it, as before. */
+   50px a column on a tablet; 0.12's `brandColumn` makes it six columns of
+   about 100px at 768px, still half of what Skif had. Skif's footer stacks
+   below 1024px (three columns) and gives the map two thirds of the row above
+   it, as before. */
 @media (min-width: 64rem) {
   .sk-footer .sk-footer-top {
     grid-template-columns: 1fr 2fr;

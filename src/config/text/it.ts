@@ -54,6 +54,7 @@ export const IT: SiteWords = {
     home: "Skif, pagina iniziale",
     main: "Menu principale",
     menu: "Menu",
+    close: "Chiudi",
     signIn: "Accedi",
     createAccount: "Crea un account",
     language: "Lingua",

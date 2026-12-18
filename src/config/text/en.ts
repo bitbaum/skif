@@ -61,6 +61,7 @@ export const EN = {
     home: "Skif, home",
     main: "Main",
     menu: "Menu",
+    close: "Close",
     signIn: "Sign in",
     createAccount: "Create account",
     language: "Language",

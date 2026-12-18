@@ -26,7 +26,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -100,6 +100,34 @@ jobs:
       # config surfaces here and nowhere earlier.
       - name: Build
         run: pnpm run build
+
+      # The public header and footer in a real browser against this build:
+      # / and /act from 320 to 1440px, menu closed and open, and the footer.
+      # It fails if the emergency button is out of view, covered or not
+      # reachable by Tab, or if the footer does not start with the emergency
+      # numbers (scripts/ci/chrome-shots.mjs). The screenshots are kept, so a
+      # change to the chrome is compared with the page before it, not argued.
+      - name: Header and footer in a browser
+        env:
+          AUTH_SECRET: synthetic-skif-chrome-secret-at-least-32-chars
+          AUTH_URL: http://localhost:3000
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm exec next start -p 3000 > next.log 2>&1 &
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:3000/ && break; sleep 1; done
+          BASE_URL=http://localhost:3000 CHROME_OUT=chrome-shots node scripts/ci/chrome-shots.mjs
+
+      - name: Keep the header and footer screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: skif-chrome-shots
+          path: |
+            chrome-shots/
+            next.log
+          retention-days: 14
+          if-no-files-found: warn
 
   # A sweep merge uses GITHUB_TOKEN, and a push made with that token triggers
   # no workflows; the CI the sweep then re-arms is itself a dispatch, whose

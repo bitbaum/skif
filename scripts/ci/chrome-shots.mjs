@@ -1,0 +1,204 @@
+#!/usr/bin/env node
+/**
+ * The public header and footer, in a real Chromium against the production
+ * build (.github/workflows/ci.yml): / and /act at 320, 360, 390, 768, 1100,
+ * 1280 and 1440px, menu closed and open, and the footer. Screenshots and
+ * report.json go to CHROME_OUT, uploaded as an artifact so a change to the
+ * chrome can be compared with the page before it.
+ *
+ * It fails when the emergency button is not in view, covered, or not
+ * reachable by Tab, in any of those states, or when the footer does not
+ * start with the emergency numbers: Skif is a safety product, and those two
+ * hold at every width (src/components/site/site-header.tsx, public-footer.tsx).
+ *
+ *   BASE_URL=http://localhost:3000 node scripts/ci/chrome-shots.mjs
+ */
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { chromium } from "playwright";
+
+const BASE = process.env.BASE_URL ?? "http://localhost:3000";
+const OUT = process.env.CHROME_OUT ?? "chrome-shots";
+const PAGES = [
+  ["home", "/"],
+  ["act", "/act"],
+];
+const WIDTHS = [320, 360, 390, 768, 1100, 1280, 1440];
+const EMERGENCY =
+  'header a[href$="/emergency"], .sk-pinned a[href$="/emergency"]';
+/** The control that opens the menu: sitekit's phone menu or first section panel. */
+const OPENERS = [
+  ".sk-grouped-menu > summary",
+  ".sk-panel > summary",
+  // The header before sitekit, so the same script can shoot the page before a change.
+  'button[aria-controls="phone-menu"]',
+  "header nav button[aria-expanded]",
+];
+
+/** The first match that is on screen, or null. */
+async function firstVisible(page, selectors) {
+  for (const s of selectors) {
+    for (const el of await page.locator(s).all())
+      if (await el.isVisible()) return el;
+  }
+  return null;
+}
+
+/** Whether the emergency link is in view and on top (not under a sheet). */
+async function emergencyShown(page) {
+  return page.evaluate((sel) => {
+    for (const el of document.querySelectorAll(sel)) {
+      const r = el.getBoundingClientRect();
+      if (r.width < 24 || r.height < 24) continue;
+      if (
+        r.left < 0 ||
+        r.right > innerWidth ||
+        r.top < 0 ||
+        r.bottom > innerHeight
+      )
+        continue;
+      const hit = document.elementFromPoint(
+        r.left + r.width / 2,
+        r.top + r.height / 2,
+      );
+      if (hit && el.contains(hit))
+        return {
+          x: Math.round(r.left),
+          y: Math.round(r.top),
+          w: Math.round(r.width),
+          h: Math.round(r.height),
+        };
+    }
+    return null;
+  }, EMERGENCY);
+}
+
+/** Tab presses until the emergency link has focus, or null within 80. */
+async function tabsToEmergency(page) {
+  for (let i = 1; i <= 80; i++) {
+    await page.keyboard.press("Tab");
+    const here = await page.evaluate((sel) => {
+      const a = document.activeElement;
+      return Boolean(a && a.matches(sel));
+    }, EMERGENCY);
+    if (here) return i;
+  }
+  return null;
+}
+
+const browser = await chromium.launch();
+const report = [];
+const failures = [];
+await mkdir(OUT, { recursive: true });
+
+for (const [name, url] of PAGES) {
+  for (const width of WIDTHS) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    await page.goto(BASE + url, { waitUntil: "load" });
+    await page.waitForTimeout(800);
+    const row = { page: name, width };
+
+    row.closed = await emergencyShown(page);
+    row.closedTabs = await tabsToEmergency(page);
+    row.sideways = await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    );
+    await page.keyboard.press("Escape");
+    await page.evaluate(() =>
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement.blur()
+        : null,
+    );
+    await page.screenshot({
+      path: path.join(OUT, `${name}-${width}-closed.png`),
+    });
+
+    const opener = await firstVisible(page, OPENERS);
+    if (opener) {
+      await opener.click();
+      await page.waitForTimeout(400);
+      await page.screenshot({
+        path: path.join(OUT, `${name}-${width}-open.png`),
+      });
+      row.open = await emergencyShown(page);
+      row.openTabs = await tabsToEmergency(page);
+    } else {
+      row.open = "no menu";
+    }
+
+    if (!row.closed)
+      failures.push(
+        `${name} ${width}px: emergency button not in view (menu closed)`,
+      );
+    if (!row.closedTabs)
+      failures.push(
+        `${name} ${width}px: emergency button not reachable by Tab (menu closed)`,
+      );
+    if (opener && !row.open)
+      failures.push(
+        `${name} ${width}px: emergency button not in view (menu open)`,
+      );
+    if (opener && !row.openTabs)
+      failures.push(
+        `${name} ${width}px: emergency button not reachable by Tab (menu open)`,
+      );
+    if (row.sideways > 0)
+      failures.push(
+        `${name} ${width}px: scrolls sideways by ${row.sideways}px`,
+      );
+
+    if (name === "home") {
+      await page.goto(BASE + url, { waitUntil: "load" });
+      await page.waitForTimeout(800);
+      const box = await page.evaluate(() => {
+        const numbers = document.querySelector(
+          '[aria-labelledby="emergency-title"]',
+        );
+        const footer = document.querySelector("footer");
+        if (!numbers || !footer) return null;
+        const n = numbers.getBoundingClientRect();
+        const f = footer.getBoundingClientRect();
+        const firstTel = document.querySelector('a[href^="tel:"]');
+        const firstFooterLink = footer.querySelector('a:not([href^="tel:"])');
+        return {
+          top: n.top + scrollY,
+          bottom: Math.max(n.bottom, f.bottom) + scrollY,
+          numbersFirst:
+            Boolean(firstTel && numbers.contains(firstTel)) &&
+            (!firstFooterLink ||
+              n.top <= firstFooterLink.getBoundingClientRect().top),
+          numbers: [...numbers.querySelectorAll('a[href^="tel:"]')].map((a) =>
+            a.getAttribute("href"),
+          ),
+        };
+      });
+      row.footer = box && {
+        numbersFirst: box.numbersFirst,
+        numbers: box.numbers,
+      };
+      if (!box || !box.numbersFirst)
+        failures.push(
+          `footer ${width}px: does not start with the emergency numbers`,
+        );
+      if (box) {
+        await page.screenshot({
+          path: path.join(OUT, `footer-${width}.png`),
+          fullPage: true,
+          clip: { x: 0, y: box.top, width, height: box.bottom - box.top },
+        });
+      }
+    }
+    report.push(row);
+    await page.close();
+  }
+}
+await browser.close();
+await writeFile(
+  path.join(OUT, "report.json"),
+  JSON.stringify({ base: BASE, report, failures }, null, 2),
+);
+for (const row of report) console.log(JSON.stringify(row));
+if (failures.length) {
+  console.error(failures.join("\n"));
+  process.exit(1);
+}

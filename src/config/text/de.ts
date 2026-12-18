@@ -54,6 +54,7 @@ export const DE: SiteWords = {
     home: "Skif, Startseite",
     main: "Hauptmenü",
     menu: "Menü",
+    close: "Schliessen",
     signIn: "Anmelden",
     createAccount: "Konto erstellen",
     language: "Sprache",
