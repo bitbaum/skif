@@ -295,10 +295,34 @@ for (const [name, url] of PAGES) {
     await page.close();
   }
 }
+/** Each page's <head> as a share card or a search engine reads it, so a
+ * change to the root metadata is compared tag by tag with the page before. */
+const HEAD_PAGES = ["/", "/act", "/library", "/emergency", "/privacy", "/de", "/fr/act"];
+const heads = {};
+for (const url of HEAD_PAGES) {
+  const page = await browser.newPage();
+  await page.goto(BASE + url, { waitUntil: "domcontentloaded" });
+  heads[url] = await page.evaluate(() => {
+    const strip = (v) => v ?? "";
+    const tags = [`title=${document.title}`];
+    for (const m of document.head.querySelectorAll("meta[name], meta[property]")) {
+      const k = m.getAttribute("name") ?? m.getAttribute("property");
+      if (/^(description|application-name|og:|twitter:)/.test(k))
+        tags.push(`${k}=${strip(m.getAttribute("content"))}`);
+    }
+    for (const l of document.head.querySelectorAll("link[rel]")) {
+      const r = l.getAttribute("rel");
+      if (/canonical|icon|manifest|alternate/.test(r))
+        tags.push(`link ${r}${l.hreflang ? `[${l.hreflang}]` : ""}=${strip(l.getAttribute("href"))}`);
+    }
+    return tags;
+  });
+  await page.close();
+}
 await browser.close();
 await writeFile(
   path.join(OUT, "report.json"),
-  JSON.stringify({ base: BASE, report, failures }, null, 2),
+  JSON.stringify({ base: BASE, report, heads, failures }, null, 2),
 );
 for (const row of report) console.log(JSON.stringify(row));
 if (failures.length) {
