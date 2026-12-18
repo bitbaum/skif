@@ -60,8 +60,8 @@ export const EN = {
   header: {
     home: "Skif, home",
     main: "Main",
-    openMenu: "Open menu",
-    closeMenu: "Close menu",
+    menu: "Menu",
+    close: "Close",
     signIn: "Sign in",
     createAccount: "Create account",
     language: "Language",
