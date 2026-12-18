@@ -96,6 +96,9 @@ async function measureHeader(page) {
     const img = [...document.querySelectorAll("header img")].find(
       (i) => i.getBoundingClientRect().width > 0,
     );
+    const chevron = document.querySelector(
+      ".sk-panel > summary svg, header nav button[aria-expanded] svg",
+    );
     const entry = img?.currentSrc
       ? performance.getEntriesByName(img.currentSrc)[0]
       : null;
@@ -103,6 +106,13 @@ async function measureHeader(page) {
       header: box(header),
       stage: stage
         ? { text: stage.textContent, ...box(stage), clipped: stage.scrollWidth > stage.clientWidth }
+        : null,
+      chevron: chevron
+        ? {
+            ...box(chevron),
+            stroke: getComputedStyle(chevron).strokeWidth,
+            viewBox: chevron.getAttribute("viewBox"),
+          }
         : null,
       rowActions: Boolean(
         box(document.querySelector(".sk-masthead-row > .sk-account-actions")),

@@ -226,6 +226,7 @@ body {
   --sk-footer-heading-font: var(--font-mono);
   --sk-footer-heading-weight: 400;
   --sk-footer-heading-size: 0.75rem;
+  --sk-footer-heading-leading: 1rem;
   --sk-footer-heading-tracking: var(--tracking-caps);
   --sk-footer-heading-transform: uppercase;
 }
