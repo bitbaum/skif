@@ -93,6 +93,7 @@ export function SiteHeader({ account }: { account?: { name: string } }) {
       menuLabel={HEADER.menu}
       closeLabel={HEADER.close}
       sheetClose={false}
+      menuLabelStyle="text"
       brand={
         <>
           <SkifMark className="size-8 text-gold" />

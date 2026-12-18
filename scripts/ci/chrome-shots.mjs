@@ -99,6 +99,33 @@ async function measureHeader(page) {
     const chevron = document.querySelector(
       ".sk-panel > summary svg, header nav button[aria-expanded] svg",
     );
+    // The menu button's icon: sitekit's glyph (its inked size, measured on a
+    // canvas in the glyph's own font) or the header's svg before sitekit.
+    const menuIcon = (() => {
+      const glyph = [
+        ...document.querySelectorAll(
+          ".sk-grouped-menu > summary span[aria-hidden], .sk-grouped-menu > summary .sk-menu-closed span[aria-hidden]",
+        ),
+      ].find((el) => el.getBoundingClientRect().width > 0);
+      if (glyph) {
+        const c = getComputedStyle(glyph);
+        const ctx = document.createElement("canvas").getContext("2d");
+        ctx.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
+        const m = ctx.measureText(glyph.textContent ?? "");
+        return {
+          kind: "glyph",
+          text: glyph.textContent,
+          fontSize: c.fontSize,
+          inkW: +(m.actualBoundingBoxLeft + m.actualBoundingBoxRight).toFixed(1),
+          inkH: +(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent).toFixed(1),
+          button: box(glyph.closest("summary")),
+        };
+      }
+      const svg = [
+        ...document.querySelectorAll('button[aria-controls="phone-menu"] svg'),
+      ].find((el) => el.getBoundingClientRect().width > 0);
+      return svg ? { kind: "svg", ...box(svg), viewBox: svg.getAttribute("viewBox") } : null;
+    })();
     const entry = img?.currentSrc
       ? performance.getEntriesByName(img.currentSrc)[0]
       : null;
@@ -114,6 +141,7 @@ async function measureHeader(page) {
             viewBox: chevron.getAttribute("viewBox"),
           }
         : null,
+      menuIcon,
       rowActions: Boolean(
         box(document.querySelector(".sk-masthead-row > .sk-account-actions")),
       ),
