@@ -263,6 +263,12 @@ body {
 .sk-masthead[data-sk-collapsed] .sk-masthead-row > .sk-account-actions {
   display: none;
 }
+/* The sheet's own Close button repeats the menu button, which says Close in
+   the bar right above it while the sheet is open (and is in its Tab cycle),
+   and pushed the account links 60px down. To be raised in sitekit. */
+.sk-masthead .sk-sheet-close {
+  display: none;
+}
 /* On a wide screen the emergency button sits with the actions at the end of
    the row, as before, not halfway between them and the sections (sitekit
    gives the sections and the actions an auto margin each). */
