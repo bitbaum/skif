@@ -266,7 +266,7 @@ body {
 /* The sheet's own Close button repeats the menu button, which says Close in
    the bar right above it while the sheet is open (and is in its Tab cycle),
    and pushed the account links 60px down. To be raised in sitekit. */
-.sk-masthead .sk-sheet-close {
+.sk-masthead .sk-grouped-menu--narrow[data-sk-menu-js] .sk-sheet-close {
   display: none;
 }
 /* On a wide screen the emergency button sits with the actions at the end of
