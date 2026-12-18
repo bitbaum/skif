@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * The public header and footer, in a real Chromium against the production
- * build (.github/workflows/ci.yml): / and /act at 320, 360, 390, 768, 1100,
+ * build (.github/workflows/ci.yml): / and /act at 320, 360, 390, 768, 1024, 1100,
  * 1280 and 1440px, menu closed and open, and the footer. Screenshots and
  * report.json go to CHROME_OUT, uploaded as an artifact so a change to the
  * chrome can be compared with the page before it.
@@ -23,7 +23,7 @@ const PAGES = [
   ["home", "/"],
   ["act", "/act"],
 ];
-const WIDTHS = [320, 360, 390, 768, 1100, 1280, 1440];
+const WIDTHS = [320, 360, 390, 768, 1024, 1100, 1280, 1440];
 /** The bar's emergency button: sitekit's pinned slot, or the header row
  * before sitekit. Not the Emergency entry inside a menu or panel. */
 const EMERGENCY =
@@ -107,7 +107,7 @@ async function measureHeader(page) {
           ".sk-grouped-menu > summary span[aria-hidden], .sk-grouped-menu > summary .sk-menu-closed span[aria-hidden]",
         ),
       ].find((el) => el.getBoundingClientRect().width > 0);
-      if (glyph) {
+      if (glyph && !glyph.closest("summary")?.querySelector("svg")) {
         const c = getComputedStyle(glyph);
         const ctx = document.createElement("canvas").getContext("2d");
         ctx.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
@@ -122,9 +122,24 @@ async function measureHeader(page) {
         };
       }
       const svg = [
-        ...document.querySelectorAll('button[aria-controls="phone-menu"] svg'),
+        ...document.querySelectorAll(
+          '.sk-grouped-menu > summary svg, button[aria-controls="phone-menu"] svg',
+        ),
       ].find((el) => el.getBoundingClientRect().width > 0);
-      return svg ? { kind: "svg", ...box(svg), viewBox: svg.getAttribute("viewBox") } : null;
+      if (!svg) return null;
+      // The drawn lines: the geometry's box plus the stroke, in CSS px.
+      const vb = svg.viewBox.baseVal;
+      const scale = vb && vb.width ? svg.getBoundingClientRect().width / vb.width : 1;
+      const g = svg.getBBox();
+      const sw = parseFloat(getComputedStyle(svg.querySelector("path, line, rect") ?? svg).strokeWidth) || 0;
+      return {
+        kind: "svg",
+        ...box(svg),
+        viewBox: svg.getAttribute("viewBox"),
+        inkW: +((g.width + sw) * scale).toFixed(1),
+        inkH: +((g.height + sw) * scale).toFixed(1),
+        stroke: +(sw * scale).toFixed(2),
+      };
     })();
     const entry = img?.currentSrc
       ? performance.getEntriesByName(img.currentSrc)[0]
