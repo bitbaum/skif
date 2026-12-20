@@ -18,11 +18,11 @@ importers:
         specifier: ^0.35.1
         version: 0.35.1(e4fefd6b20a450bbb7aed31f1925b116)
       '@bitbaum/ai-kit':
-        specifier: ^1.37.1
-        version: 1.37.1(react@19.3.0)
+        specifier: ^1.38.0
+        version: 1.38.0(react@19.3.0)
       '@bitbaum/chatkit':
-        specifier: ^0.50.0
-        version: 0.50.0(react@19.3.0)
+        specifier: ^0.51.0
+        version: 0.51.0(react@19.3.0)
       '@bitbaum/design-tokens':
         specifier: ^1.9.1
         version: 1.9.1
@@ -309,8 +309,8 @@ packages:
       next:
         optional: true
 
-  '@bitbaum/ai-kit@1.37.1':
-    resolution: {integrity: sha512-7AG8FDPGmdn0xJvha7P+ViQSF5praZI2RLF4B0b3WYalI8wyI4n1ukocu/0BYVax2Z1ecaYO39Zo387+Kig/bg==}
+  '@bitbaum/ai-kit@1.38.0':
+    resolution: {integrity: sha512-udDI4L9P7Sl52/RAEVZlKN8vh0Dfz1fDiITvJDwDM00OtlDpsQnVVnt9cxYGjvujOD5t80RbLj+cMdcvV0S19w==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -319,8 +319,8 @@ packages:
       react:
         optional: true
 
-  '@bitbaum/chatkit@0.50.0':
-    resolution: {integrity: sha512-OM+ThPcvjcRykAdDpbOi9YIFSYS8FyXRh+pH0Z/ippF5s89eQQUc2P8f/TOmQqwcNG+Uvk6xasakSKHQOVzi3A==}
+  '@bitbaum/chatkit@0.51.0':
+    resolution: {integrity: sha512-M/A9X75X1+L7QNtDNpb846YmeRgn0HE8/xcgADGolCITnq6gIQz92LK8BNQ/9D+y32/25K5mNybfucT4pyhT9Q==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -4140,7 +4140,7 @@ snapshots:
       drizzle-orm: 0.45.4(@electric-sql/pglite@0.5.8)(@types/pg@8.23.1)(kysely@0.29.8)(pg@8.23.0)
       next: 16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@22.20.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
 
-  '@bitbaum/ai-kit@1.37.1(react@19.3.0)':
+  '@bitbaum/ai-kit@1.38.0(react@19.3.0)':
     dependencies:
       '@mozilla/readability': 0.6.0
       ai-forms: 0.1.3(react@19.3.0)
@@ -4150,7 +4150,7 @@ snapshots:
     transitivePeerDependencies:
       - canvas
 
-  '@bitbaum/chatkit@0.50.0(react@19.3.0)':
+  '@bitbaum/chatkit@0.51.0(react@19.3.0)':
     dependencies:
       '@bitbaum/threadkit': 0.1.3
       pdfjs-dist: 6.4.299
