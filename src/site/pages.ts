@@ -4,6 +4,7 @@
  * English one built from config.
  */
 import type { SitePage } from "@bitbaum/sitekit";
+import { fillBrand } from "@/config/brand-fill";
 import type { Locale } from "@/i18n/locales";
 import { businessPage } from "./business";
 import { PAGES_DE } from "./i18n/de";
@@ -31,5 +32,5 @@ export const PAGE_TRANSLATIONS: Readonly<Record<Exclude<Locale, "en">, Partial<R
 };
 
 export function pageIn(name: PageName, locale: Locale): SitePage {
-  return (locale === "en" ? undefined : PAGE_TRANSLATIONS[locale][name]) ?? ENGLISH_PAGES[name]();
+  return fillBrand((locale === "en" ? undefined : PAGE_TRANSLATIONS[locale][name]) ?? ENGLISH_PAGES[name]());
 }

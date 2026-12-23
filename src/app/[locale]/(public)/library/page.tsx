@@ -36,6 +36,11 @@ export default async function LibraryPage({ params }: { params: LocaleParams }) 
             {LIBRARY.researchTitle}
           </h2>
           <p className="mt-2 mb-6 max-w-prose text-fg-secondary">{LIBRARY.researchLede}</p>
+          <p className="mb-6">
+            <Link href="/research" className="text-sm text-fg-secondary underline-offset-4 hover:underline">
+              {LIBRARY.researchTitle}
+            </Link>
+          </p>
           <ul className="grid gap-3 md:grid-cols-2">
             {RESEARCH.map((en) => researchIn(en, locale)).map((r) => (
               <li key={r.slug}>

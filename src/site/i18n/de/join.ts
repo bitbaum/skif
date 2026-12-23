@@ -39,7 +39,7 @@ export const JOIN_DE: SitePage = {
       heading: "So läuft die Bewerbung",
       anchor: "apply",
       paragraphs: [
-        "Melde dich mit OrangeCat an und beschreib deine Erfahrung; Skif kann dir helfen, sie aus ein paar Sätzen auszufüllen. Der Betrieb prüft jede Bewerbung und jede Fähigkeit anhand ihres Nachweises.",
+        "Melde dich an und beschreib deine Erfahrung; Skif kann dir helfen, sie aus ein paar Sätzen auszufüllen. Der Betrieb prüft jede Bewerbung und jede Fähigkeit anhand ihres Nachweises.",
         "Sobald du angenommen bist, siehst du Einsätze, die dir zugeteilt wurden, mit dem Grund für die Zuteilung. Wo ihr euch trefft, siehst du erst, nachdem du angenommen hast, und darüber hinaus nie, wer die Person ist.",
       ],
     },

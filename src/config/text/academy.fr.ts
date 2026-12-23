@@ -7,7 +7,7 @@ export const ACADEMY_FR: AcademyWords = {
     PEOPLE: {
       title: "Jugement et relations humaines",
       intro:
-        "Le cœur du métier. La plupart des situations se gagnent ou se perdent dans la façon dont on lit une pièce et dont on parle à la personne en face.",
+        "Le cœur du métier. La plupart des situations se gagnent ou se perdent dans la façon dont on lit une pièce et dont on parle à la personne en face. Quand la police donne un ordre, obéissez immédiatement et contestez-le ensuite. Ne jamais bloquer, faire écran, s'interposer ni aider quelqu'un à partir. Rester présent seulement dans la mesure où la police le permet, à distance.",
     },
     MEDICAL: {
       title: "Premiers secours et urgences",
@@ -26,7 +26,7 @@ export const ACADEMY_FR: AcademyWords = {
     GRAPPLING: {
       title: "Arts de lutte",
       intro:
-        "Contrôler sans blesser : rester debout, se relever, et maintenir quelqu'un immobile. Là où la technique d'une personne plus petite l'emporte sur la force d'une plus grande.",
+        "Contrôler sans blesser : rester debout, se relever, et se dégager d'une prise. Là où la technique d'une personne plus petite l'emporte sur la force d'une plus grande.",
     },
     SELF_DEFENCE: {
       title: "Systèmes d'autodéfense",
@@ -118,7 +118,7 @@ export const ACADEMY_FR: AcademyWords = {
     RESTRAINT: {
       title: "Immobilisation et contrôle",
       outcome:
-        "Maintenir quelqu'un en sécurité jusqu'à l'arrivée des secours, avec les positions qui lui permettent de respirer et la loi qui vous fixe des limites.",
+        "Techniques de contrôle et de dégagement, les positions qui gênent la respiration et la loi qui limite tout usage de la force.",
     },
     SELF_DEFENCE: {
       title: "Les bases de l'autodéfense",

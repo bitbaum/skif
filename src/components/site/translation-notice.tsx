@@ -23,8 +23,13 @@ const TRANSLATED: readonly string[] = [
   "/business",
   "/join",
   "/privacy",
+  "/research",
   "/research/science-of-safety",
   "/research/protective-methods",
+  "/for-a-friend",
+  "/emergency/card",
+  "/act/after-a-theft/brochure",
+  "/credits",
 ];
 
 function isTranslated(path: string, locale: Locale): boolean {

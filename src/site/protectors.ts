@@ -45,6 +45,8 @@ export function protectorsPage(): SitePage {
           { term: "3 · A Protector accepts", detail: "They see where to meet, never who you are beyond what the job needs." },
           { term: "4 · On the day", detail: "They check in, stay with you, and file a report afterwards. In an emergency they call 117 or 144; Skif is not an emergency service." },
           { term: "5 · You rate it", detail: "Respect, discretion and how safe you felt, each on its own scale, not stars. A complaint is heard in confidence and decided by a person." },
+          { term: "Notes and recordings", detail: "Protectors take notes on a tablet, or record, never in a paper notebook. A recording needs everyone's consent first. You may ask to record, and your Protector must be asked." },
+          { term: "When police give an instruction", detail: "When police give an instruction, comply at once and challenge it afterwards. Never block or shield anyone, stand in between, or help someone leave. Be present only as far as police allow, at a distance." },
         ],
       },
       {

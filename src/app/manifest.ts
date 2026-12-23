@@ -17,6 +17,12 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#111111",
     theme_color: "#111111",
+    // Long-press on the installed app: each opens the written alert.
+    shortcuts: [
+      { name: "Stopped by police", url: "/emergency?alert=stopped" },
+      { name: "Detained", url: "/emergency?alert=detained" },
+      { name: "Robbed", url: "/emergency?alert=robbed" },
+    ],
     icons: [
       {
         src: "/app-icons/icon-192.png",

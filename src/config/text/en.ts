@@ -77,6 +77,8 @@ export const EN = {
     protector: "Protector",
     jobs: "My jobs",
     ops: "Operations",
+    opsDenied: "Operations is only for the people who run this service. Your Safety plan is the place to continue.",
+    opsDeniedBack: "Safety plan",
   },
   account: {
     pageTitle: "Create an account or sign in",
@@ -359,8 +361,30 @@ export const EN = {
     sources: (n: number) => `${n} sources`,
     library: "The Library",
     inThis: "In this article",
+    indexEyebrow: "Library · Research",
+    indexStatement: "What the evidence says, with every source.",
+    indexLead: "Longer reading with every source named: what the science of safety measures, and what protective professionals publish about their methods.",
+  },
+  records: {
+    changelogTitle: "Changelog",
+    changelogDescription: "What you can now do here, newest first.",
+    roadmapTitle: "Roadmap",
+    roadmapDescription: "What we are working towards next. Planned work is a direction, not a delivery promise.",
+    creditsTitle: "Photo credits",
+    creditsDescription: "Every photograph on this site, its photographer and its licence.",
+    creditsEyebrow: "Credits",
+    creditsStatement: "Photographs",
+    creditsLead: "Every photograph on this site, who took it, and the licence it is used under.",
   },
   notTranslated: "Parts of this page are still in English. The translation is on its way.",
+  missing: {
+    title: "Page not found",
+    statement: "This page is not here.",
+    lead: "The link may be old, or the address mistyped. Start from Act, or call the emergency numbers if you need help now.",
+    home: "Home",
+    act: "Act",
+    emergency: "Emergency",
+  },
 };
 
 export type SiteWords = typeof EN;

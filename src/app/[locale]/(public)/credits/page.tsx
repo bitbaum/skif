@@ -2,15 +2,20 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/site/page-hero";
 import { SHELL } from "@/components/site/shell";
 import { PHOTOS } from "@/config/photos";
+import { wordsFor } from "@/config/text";
 import { pageLocale, type LocaleParams } from "@/i18n/page";
+import { shareMetadata } from "@/site/share";
 
-export const metadata: Metadata = { title: "Photo credits", description: "Every photograph on Skif's site, its photographer and its licence." };
+export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
+  return shareMetadata("/credits", await pageLocale(params));
+}
 
 export default async function CreditsPage({ params }: { params: LocaleParams }) {
-  await pageLocale(params);
+  const locale = await pageLocale(params);
+  const r = wordsFor(locale).records;
   return (
     <>
-      <PageHero eyebrow="Credits" statement="Photographs" lead={["Every photograph on this site, who took it, and the licence it is used under."]} />
+      <PageHero eyebrow={r.creditsEyebrow} statement={r.creditsStatement} lead={[r.creditsLead]} />
       <div className={SHELL}>
         <ul className="divide-y divide-subtle border-y border-subtle">
           {Object.values(PHOTOS).map((p) => (

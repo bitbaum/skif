@@ -31,7 +31,7 @@ export const ACADEMY_AREAS = [
     slug: "people",
     title: "Judgment and people",
     intro:
-      "The core of the work. Most situations are won or lost in how someone reads a room and speaks to the person in front of them.",
+      "The core of the work. Most situations are won or lost in how someone reads a room and speaks to the person in front of them. When police give an instruction, comply at once and challenge it afterwards. Never block or shield anyone, stand in between, or help someone leave. Be present only as far as police allow, at a distance.",
   },
   {
     key: "MEDICAL",
@@ -58,7 +58,7 @@ export const ACADEMY_AREAS = [
     slug: "grappling",
     title: "Grappling arts",
     intro:
-      "Control without damage: staying on your feet, getting back up, and holding someone still. Where a smaller person's technique beats a larger person's strength.",
+      "Control without damage: staying on your feet, getting back up, and getting free of a grip. Where a smaller person's technique beats a larger person's strength.",
   },
   {
     key: "SELF_DEFENCE",
@@ -238,7 +238,7 @@ export const COURSES = [
     area: "GRAPPLING",
     title: "Restraint and control",
     outcome:
-      "Hold someone safely until help arrives, with the positions that keep them breathing and the law that limits you.",
+      "Control and release techniques, the positions that endanger breathing, and the law that limits any use of force.",
     builds: ["RESTRAINT_CONTROL"],
     delivery: "PARTNER",
   },

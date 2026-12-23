@@ -1,5 +1,7 @@
 # Skif
 
+Last modified: 2026-12-23. Summary: safety-1 public tools (alert, check-in, theft kit), research index, and language-correct page titles.
+
 Holistic safety for people and the places they live — Zürich first, without
 trading away privacy or freedom.
 
@@ -28,9 +30,17 @@ End to end, with everything persisted in Postgres:
 8. **Case files** (`/cases`) are for after a scam: the person records the
    timeline, what the scammers left behind (numbers, names, accounts,
    remote-access IDs) and ticks off the recovery steps for that kind of scam,
-   then prints the report for the police or copies it as text for BACS or the
-   bank. Owner-only: no Operations, Protector, AI or Loki-widget path reads it.
-   The public checklist `/act/someone-got-into-my-computer` leads into it.
+   then prints **your notes for the report** or copies them as text for BACS or
+   the bank. Owner-only: no Operations, Protector, AI or Loki-widget path reads
+   it. The public checklist `/act/someone-got-into-my-computer` leads into it.
+   Skif never files anything with the police.
+9. **Emergency** (`/emergency`) is not an emergency service: it shows the
+   numbers, a one-tap alert to contacts kept on the phone, a check-in timer,
+   and a wallet card (`/emergency/card`). A friend who gets an alert opens
+   `/for-a-friend`. After a theft, `/act/after-a-theft` holds the device card
+   and the notes; `/act/after-a-theft/brochure` is the printable page.
+10. **Research** (`/research`) lists the sourced articles that used to live
+    only under the Library.
 
 ## Layout
 

@@ -21,7 +21,7 @@ export function AcademyBrowser({ locale }: { locale: Locale }) {
   const courses = (COURSES as readonly Course[]).filter((c) => c.area === area);
   return (
     <div>
-      <div role="tablist" aria-label={w.areasLabel} className="scrollbar-hide -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+      <div role="tablist" aria-label={w.areasLabel} className="scrollbar-hide -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {ACADEMY_AREAS.map((a) => {
           const selected = a.key === area;
           return (

@@ -23,7 +23,7 @@ export const HARD_CONSTRAINTS = [
   {
     key: "NO_AUTO_POLICE_SHARING",
     label: "No automatic police sharing",
-    description: "Nothing is passed to the police unless I decide it, case by case.",
+    description: "Nothing is sent to the police unless I decide it, case by case, except where the law obliges us.",
   },
   {
     key: "LOCAL_ONLY_PROCESSING",

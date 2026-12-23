@@ -7,7 +7,15 @@ import type { PhotoKey } from "./photos";
  * the guide for the why. Progress is remembered on the reader's own device
  * only (src/components/site/checklist.tsx); nothing is sent anywhere.
  */
-export type ChecklistStep = { text: string; detail?: string };
+export type ChecklistSource = { label: string; href: string };
+export type ChecklistStep = {
+  text: string;
+  detail?: string;
+  /** Where the step comes from. Kept here only; translations do not repeat it. */
+  sources?: readonly ChecklistSource[];
+  /** An estimate of the time the step takes. */
+  minutes?: number;
+};
 
 export type Checklist = {
   slug: string;
@@ -226,6 +234,63 @@ export const CHECKLISTS = [
       { text: "Report it to the police and keep the case number." },
       { text: "Report it to BACS, the federal office for cyber security, at bacs.admin.ch." },
       { text: "Tell the people close to you.", detail: "If someone calls offering to get your money back, it is the same scam. Hang up." },
+    ],
+  },
+  {
+    slug: "after-a-theft",
+    title: "After a theft: the first 30 minutes",
+    when: "Your phone, wallet or bag was just taken.",
+    minutes: 5,
+    fields: ["FINANCIAL", "PHYSICAL"],
+    steps: [
+      {
+        text: "Lock the phone or switch on lost mode.",
+        detail: "From another phone or computer: Apple Find My or Google Find Hub.",
+        sources: [
+          { label: "Apple Find My", href: "https://www.icloud.com/find" },
+          { label: "Google Find Hub", href: "https://www.google.com/android/find" },
+        ],
+        minutes: 1,
+      },
+      {
+        text: "Block your SIM with your mobile provider.",
+        detail: "Note your IMEI for the police, and ask your provider whether they can block the device. Your device card below holds both numbers, if you filled it in.",
+        sources: [{ label: "Swisscom: block your SIM", href: "https://www.swisscom.ch/en/residential/help/mobile/block-replace-sim.html" }],
+        minutes: 1,
+      },
+      {
+        text: "Ask the venue to keep the camera footage, today.",
+        detail: "Private video recordings are usually stored for about 24 hours. A short request to copy is below.",
+        sources: [{ label: "Federal Data Protection Commissioner: video surveillance", href: "https://www.edoeb.admin.ch/en/video-surveillance-by-private-individuals" }],
+        minutes: 1,
+      },
+      {
+        text: "Write down what happened while it is fresh.",
+        detail: "Speak or type it below. Anyone may report an offence to the police, orally or in writing, and may ask for confirmation.",
+        sources: [{ label: "Criminal Procedure Code, art. 301", href: "https://solon.orangecat.ch/law/46d2d1e8-76b6-4f17-a9e6-c4a8a119e646?at=art_301" }],
+        minutes: 1,
+      },
+      // PROVISIONAL: pending Causius verification
+      {
+        text: "File it yourself with the police.",
+        detail: "First: was there a camera or a witness, any lead, or visible break-in traces? If so, or if you are not sure, go to a police post or book a video call. The online form may fit only if none of these apply and it happened in Switzerland. Check with the police.",
+        sources: [
+          { label: "Suisse ePolice", href: "https://www.suisse-epolice.ch/" },
+          { label: "City of Zurich", href: "https://www.stadt-zuerich.ch/de/stadtleben/sicherheit/online-polizeiposten.html" },
+          { label: "Canton of Zurich", href: "https://www.zh.ch/de/sicherheit-justiz/epolice.html" },
+        ],
+        minutes: 1,
+      },
+      // PROVISIONAL: pending Causius verification
+      {
+        text: "If what was taken is of minor value, you may need to file a formal complaint within three months.",
+        detail: "Theft is generally prosecuted by the authorities on their own. For minor value (about CHF 300 or less) it may need your complaint. Check with the police.",
+        sources: [
+          { label: "Criminal Code, art. 139", href: "https://solon.orangecat.ch/law/f9827706-2002-4c43-9e2c-ff0dd2df9e4e?at=art_139" },
+          { label: "art. 172ter", href: "https://solon.orangecat.ch/law/f9827706-2002-4c43-9e2c-ff0dd2df9e4e?at=art_172_ter" },
+          { label: "art. 31", href: "https://solon.orangecat.ch/law/f9827706-2002-4c43-9e2c-ff0dd2df9e4e?at=art_31" },
+        ],
+      },
     ],
   },
 ] as const satisfies readonly Checklist[];

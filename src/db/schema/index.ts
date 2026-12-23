@@ -8,6 +8,7 @@ export * from "./academy";
 export * from "./assessments";
 export * from "./audit";
 export * from "./cases";
+export * from "./checkins";
 export * from "./bookings";
 export * from "./complaints";
 export * from "./mail";

@@ -7,7 +7,7 @@ export const ACADEMY_IT: AcademyWords = {
     PEOPLE: {
       title: "Giudizio e persone",
       intro:
-        "Il cuore del lavoro. La maggior parte delle situazioni si vince o si perde nel modo in cui qualcuno legge un ambiente e parla alla persona che ha davanti.",
+        "Il cuore del lavoro. La maggior parte delle situazioni si vince o si perde nel modo in cui qualcuno legge un ambiente e parla alla persona che ha davanti. Quando la polizia dà un'istruzione, eseguila subito e contestala dopo. Mai bloccare, fare da scudo, mettersi in mezzo o aiutare qualcuno ad andarsene. Resta presente solo fin dove la polizia lo consente, a distanza.",
     },
     MEDICAL: {
       title: "Primo soccorso ed emergenze",
@@ -26,7 +26,7 @@ export const ACADEMY_IT: AcademyWords = {
     GRAPPLING: {
       title: "Arti di lotta",
       intro:
-        "Controllo senza danni: restare in piedi, rialzarsi e tenere fermo qualcuno. Dove la tecnica di una persona più piccola batte la forza di una più grande.",
+        "Controllo senza danni: restare in piedi, rialzarsi e liberarsi da una presa. Dove la tecnica di una persona più piccola batte la forza di una più grande.",
     },
     SELF_DEFENCE: {
       title: "Sistemi di autodifesa",
@@ -118,7 +118,7 @@ export const ACADEMY_IT: AcademyWords = {
     RESTRAINT: {
       title: "Immobilizzazione e controllo",
       outcome:
-        "Tenere qualcuno in sicurezza finché arrivano i soccorsi, con le posizioni che lo lasciano respirare e la legge che ti pone dei limiti.",
+        "Tecniche di controllo e di liberazione, le posizioni che mettono a rischio il respiro e la legge che limita ogni uso della forza.",
     },
     SELF_DEFENCE: {
       title: "Basi dell'autodifesa",
