@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
 import "@bitbaum/design-tokens/tokens.css";
 import "@bitbaum/accountkit/styles.css";
+import "@bitbaum/sitekit/styles.css";
 import "@/app/globals.css";
+import { brand } from "@/config/brand";
 import { PUBLIC_ORIGIN } from "@/config/site";
 
-/** What every page shares in its <head>; each root layout exports it. */
+/** What every page shares in its <head>; each root layout exports it. Not
+ * design-tokens' `brandMetadata(brand)`: it would title the home "Skif: …",
+ * add a twitter title and drop the share image, so the <head> would change.
+ * Only the name is read from the brand. */
 export const ROOT_METADATA: Metadata = {
   metadataBase: new URL(PUBLIC_ORIGIN),
-  title: { default: "Skif", template: "%s · Skif" },
+  title: { default: brand.name, template: `%s · ${brand.name}` },
   description:
     "Holistic safety for people and the places they live, Zürich first — without trading away privacy or freedom.",
   // Pages without a card of their own (src/site/share.ts) share the home one.
-  openGraph: { siteName: "Skif", type: "website", images: [{ url: "/og/home", width: 1200, height: 630 }] },
+  openGraph: { siteName: brand.name, type: "website", images: [{ url: "/og/home", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", images: ["/og/home"] },
 };
 

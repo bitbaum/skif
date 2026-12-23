@@ -195,3 +195,99 @@ body {
   min-height: 2.75rem;
   align-items: center;
 }
+
+/* The public header and footer are @bitbaum/sitekit's application chrome
+   (styles.css, imported before this file). Its --sk-* variables are mapped
+   onto Skif's tokens here, once, so it draws in Skif's colours, flips with
+   `.dark`, and lines up with SHELL (same width, same gutters). */
+:root {
+  --sk-bg: hsl(var(--surface-page));
+  --sk-raised: hsl(var(--surface-raised));
+  --sk-surface: hsl(var(--surface-raised));
+  --sk-fg: hsl(var(--text-primary));
+  --sk-muted: hsl(var(--text-secondary));
+  --sk-line: hsl(var(--border-subtle));
+  --sk-line-strong: hsl(var(--border-strong));
+  --sk-focus: var(--accent);
+  --sk-negative: var(--danger);
+  --sk-font: var(--font-sans);
+  --sk-mono: var(--font-mono);
+  --sk-radius: var(--radius-control);
+  --sk-width: var(--shell-max);
+  --sk-gutter: 1rem;
+  --sk-header-height: 4rem;
+  --sk-mobile-header-height: 4rem;
+  /* The bar as before: the page at 90%, blurred behind it. */
+  --sk-masthead-bg: hsl(var(--surface-page) / 0.9);
+  --sk-masthead-blur: blur(8px);
+  /* The emergency numbers sit above the footer and carry the gap. */
+  --sk-footer-gap: 0;
+  /* Footer headings in Skif's LABEL style: mono caps, tracked, tertiary. */
+  --sk-footer-heading-font: var(--font-mono);
+  --sk-footer-heading-weight: 400;
+  --sk-footer-heading-size: 0.75rem;
+  --sk-footer-heading-leading: 1rem;
+  --sk-footer-heading-tracking: var(--tracking-caps);
+  --sk-footer-heading-transform: uppercase;
+}
+@media (min-width: 40rem) {
+  :root {
+    --sk-gutter: 1.5rem;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --sk-gutter: 2rem;
+  }
+}
+
+/* The header's actions (language, Sign in, Create account or My Skif) are
+   wrapped in `skif-actions`, so sitekit's `.sk-account-actions > a` rule
+   leaves Skif's own buttons alone. In the phone sheet the account links come
+   first and the language last, as in Skif's own menu before sitekit. */
+.sk-account-actions > .skif-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sk-grouped-actions > .skif-actions {
+  display: grid;
+  justify-content: stretch;
+  gap: 0.5rem;
+}
+.sk-grouped-actions > .skif-actions > .skif-language {
+  order: 1;
+}
+/* sitekit gives the footer headings --sk-fg; Skif's LABEL is the tertiary
+   text, as the live footer. */
+.sk-footer-group h2 {
+  --sk-fg: hsl(var(--text-tertiary));
+}
+/* On a wide screen the emergency button sits with the actions at the end of
+   the row, as before, not halfway between them and the sections (sitekit
+   gives the sections and the actions an auto margin each). */
+.sk-masthead .sk-masthead-row > .sk-account-actions {
+  margin-inline-start: 0;
+}
+
+/* sitekit gap: a footer with five link groups. SiteFooter gives them one
+   column each in half the row at every width above 600px, which leaves about
+   50px a column on a tablet; 0.12's `brandColumn` makes it six columns of
+   about 100px at 768px, still half of what Skif had. Skif's footer stacks
+   below 1024px (three columns) and gives the map two thirds of the row above
+   it, as before. */
+@media (min-width: 64rem) {
+  .sk-footer .sk-footer-top {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+@media (max-width: 63.999rem) {
+  .sk-footer .sk-footer-top {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 37.56rem) and (max-width: 63.999rem) {
+  .sk-footer nav.sk-footer-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
