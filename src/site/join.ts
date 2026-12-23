@@ -53,7 +53,7 @@ export function joinPage(): SitePage {
         heading: "How applying works",
         anchor: "apply",
         paragraphs: [
-          "Sign in with OrangeCat and describe your experience; Skif can help you fill it in from a few sentences. Operations reviews every application and verifies each capability against its evidence.",
+          "Sign in and describe your experience; Skif can help you fill it in from a few sentences. Operations reviews every application and verifies each capability against its evidence.",
           "Once approved, you see jobs matched to you with the reason you were matched. You see where to meet only after you accept, and never who the person is beyond that.",
         ],
       },

@@ -22,7 +22,7 @@ export function GuideBrowser({ guides, filters }: { guides: readonly GuideCard[]
     }`;
   return (
     <div>
-      <div role="group" aria-label="Filter guides by field" className="scrollbar-hide -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+      <div role="group" aria-label="Filter guides by field" className="scrollbar-hide -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         <button type="button" aria-pressed={field === null} onClick={() => setField(null)} className={chip(field === null)}>
           All {guides.length}
         </button>

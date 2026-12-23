@@ -1,6 +1,7 @@
 /**
- * After a theft, on the phone: the device card, the police report draft and
- * the complaint date. Pure; nothing here reads storage or talks to a server.
+ * After a theft, on the phone: the device card, the person's notes for the
+ * report, and the complaint date. Pure; nothing here reads storage or talks
+ * to a server.
  */
 import { INCIDENT_DAYS } from "@/config/alert";
 

@@ -39,7 +39,7 @@ export const JOIN_IT: SitePage = {
       heading: "Come funziona la candidatura",
       anchor: "apply",
       paragraphs: [
-        "Accedi con OrangeCat e descrivi la tua esperienza; Skif può aiutarti a compilarla partendo da poche frasi. Le Operazioni esaminano ogni candidatura e verificano ogni competenza sulla base delle prove.",
+        "Accedi e descrivi la tua esperienza; Skif può aiutarti a compilarla partendo da poche frasi. Le Operazioni esaminano ogni candidatura e verificano ogni competenza sulla base delle prove.",
         "Una volta approvato, vedi gli incarichi abbinati a te con il motivo dell'abbinamento. Vedi dove incontrarti solo dopo aver accettato, e mai chi è la persona oltre a questo.",
       ],
     },

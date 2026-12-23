@@ -2,24 +2,24 @@ import type { SitePage } from "@bitbaum/sitekit";
 
 export const PRIVACY_IT: SitePage = {
   path: "privacy",
-  title: "Cosa conserva Skif",
-  intro: "Ogni dato che Skif conserva su di te, e ciò che non raccoglie mai.",
+  title: "Cosa conserva {brand}",
+  intro: "Ogni dato che {brand} conserva su di te, e ciò che non raccoglie mai.",
   sections: [
     {
       kind: "hero",
       eyebrow: "Privacy",
-      statement: "Cosa conserva Skif, e cosa non raccoglie mai.",
+      statement: "Cosa conserva {brand}, e cosa non raccoglie mai.",
       lead: [
-        "Una sicurezza che costa la tua privacy è uno scambio, quindi ecco il nostro per intero: ogni tipo di dato che Skif conserva, perché, e chi può vederlo. È scritto a partire dalla banca dati stessa, non da un modello di informativa.",
+        "Una sicurezza che costa la tua privacy è uno scambio, quindi ecco il nostro per intero: ogni tipo di dato che {brand} conserva, perché, e chi può vederlo. È scritto a partire dalla banca dati stessa, non da un modello di informativa.",
       ],
     },
     {
       kind: "table",
-      heading: "Cosa viene conservato quando usi Skif",
+      heading: "Cosa viene conservato quando usi {brand}",
       anchor: "stored",
       columns: ["Dato", "Cosa contiene", "Chi lo vede"],
       rows: [
-        ["Il tuo account", "Il tuo indirizzo e-mail e come accedi: una password (conservata solo come hash), e passkey o un secondo fattore se li aggiungi. Se accedi tramite un altro servizio di account, al posto di un indirizzo viene conservato il suo identificativo.", "I sistemi di Skif"],
+        ["Il tuo account", "Il tuo indirizzo e-mail e come accedi: una password (conservata solo come hash), e passkey o un secondo fattore se li aggiungi. Se accedi tramite un altro servizio di account, al posto di un indirizzo viene conservato il suo identificativo.", "I sistemi di {brand}"],
         ["Il tuo profilo", "Il nome con cui un Protector deve chiamarti, se ne indichi uno.", "Il Protector della tua prenotazione, una volta che accetta"],
         [
           "Le tue preferenze",
@@ -42,13 +42,13 @@ export const PRIVACY_IT: SitePage = {
           "Quale persona delle Operazioni ha aperto un dato sensibile, e quando.",
           "Le Operazioni",
         ],
-          ["Avviso di mancata risposta (solo se attivi il server di Skif)", "La scadenza, le iscrizioni alle notifiche dei tuoi contatti e, solo se lo scegli, il tuo ultimo luogo noto. Nessun account, nome o messaggio. Eliminato quando ti fai vivo, o 24 ore dopo l'avviso.", "I sistemi di Skif; i tuoi contatti ricevono l'avviso e il luogo"],
+          ["Avviso di mancata risposta (solo se attivi il server di {brand})", "La scadenza, le iscrizioni alle notifiche dei tuoi contatti e, solo se lo scegli, il tuo ultimo luogo noto. Nessun account, nome o messaggio. Eliminato quando ti fai vivo, o 24 ore dopo l'avviso.", "I sistemi di {brand}; i tuoi contatti ricevono l'avviso e il luogo"],
           ["Passaggi di consegna", "Se per una prenotazione è stato consegnato un dispositivo in prestito o fatto un accompagnamento, da chi e quando.", "La gestione"],
       ],
     },
     {
       kind: "definitions",
-      heading: "Cosa Skif non raccoglie",
+      heading: "Cosa {brand} non raccoglie",
       anchor: "not",
       items: [
         {
@@ -58,7 +58,7 @@ export const PRIVACY_IT: SitePage = {
         { term: "La tua fotocamera", detail: "Mai richiesta." },
         {
           term: "Il tuo controllo rapido e le tue liste",
-          detail: "Elaborati e memorizzati solo nel tuo browser. Nulla di ciò che spunti lì arriva a Skif.",
+          detail: "Elaborati e memorizzati solo nel tuo browser. Nulla di ciò che spunti lì arriva a {brand}.",
         },
         {
           term: "Statistiche e pubblicità",
@@ -71,7 +71,7 @@ export const PRIVACY_IT: SitePage = {
       heading: "Cosa resta sul tuo telefono",
       anchor: "device",
       paragraphs: [
-        "I contatti per l'allarme, il registro dei tuoi avvisi, la scheda del dispositivo, gli appunti per la denuncia, il numero dell'incarto, il luogo scelto e le registrazioni restano nel browser del tuo dispositivo. Skif non li riceve. Nulla viene inviato alla polizia se non lo decidi tu, salvo quando la legge ci obbliga. Una posizione lascia il telefono solo in un messaggio che invii tu alle persone che scegli, o in un controllo tramite server che attivi tu.",
+        "I contatti per l'allarme, il registro dei tuoi avvisi, la scheda del dispositivo, gli appunti per la segnalazione, il numero dell'incarto, il luogo scelto e le registrazioni restano nel browser del tuo dispositivo. {brand} non li riceve. Nulla viene inviato alla polizia se non lo decidi tu, salvo quando la legge ci obbliga. Una posizione lascia il telefono solo in un messaggio che invii tu alle persone che scegli, o in un controllo tramite server che attivi tu.",
         "I registri degli avvisi e gli appunti vengono eliminati dopo 30 giorni; questi e tutto il resto puoi eliminarli in qualsiasi momento.",
       ],
     },
@@ -80,7 +80,7 @@ export const PRIVACY_IT: SitePage = {
       heading: "Registrare una conversazione",
       anchor: "recording",
       paragraphs: [
-        "La registrazione inizia solo dopo che confermi che tutti i partecipanti hanno acconsentito. Si registra solo l'audio, un segnale resta sullo schermo finché non fermi, e la registrazione resta sul tuo dispositivo: non viene caricata, trascritta né inviata a Skif o al tuo Protector. Puoi ascoltarla, salvarla, eliminarla o eliminare tutto.",
+        "La registrazione inizia solo dopo che confermi che tutti i partecipanti hanno acconsentito. Si registra solo l'audio, un segnale resta sullo schermo finché non fermi, e la registrazione resta sul tuo dispositivo: non viene caricata, trascritta né inviata a {brand} o al tuo Protector. Puoi ascoltarla, salvarla, eliminarla o eliminare tutto.",
       ],
     },
     {
@@ -88,7 +88,7 @@ export const PRIVACY_IT: SitePage = {
       heading: "Se scegli di parlare",
       anchor: "microphone",
       paragraphs: [
-        "Skif chiede il tuo microfono solo se lo tocchi per dettare, nella candidatura come Protector e, dopo un furto, per i tuoi appunti per la denuncia. Prima te lo chiede il browser. La registrazione passa dal server di Skif a Groq, un servizio di riconoscimento vocale, che la trasforma in testo; Skif non conserva l'audio. Rileggi il testo e lo modifichi prima di inviarlo, e solo quel testo viene conservato.",
+        "{brand} chiede il tuo microfono solo se lo tocchi per dettare, nella candidatura come Protector e, dopo un furto, per i tuoi appunti per la segnalazione. Prima te lo chiede il browser. La registrazione passa dal server di {brand} a Groq, un servizio di riconoscimento vocale, che la trasforma in testo; {brand} non conserva l'audio. Rileggi il testo e lo modifichi prima di inviarlo, e solo quel testo viene conservato.",
       ],
     },
     {
@@ -96,7 +96,7 @@ export const PRIVACY_IT: SitePage = {
       heading: "Dove si trovano, e come cancellarli",
       anchor: "where",
       paragraphs: [
-        "Ciò che Skif conserva si trova nella sua banca dati, su un server che gestisce in Germania, mai presso un'azienda di telecamere, di allarmi o di pubblicità.",
+        "Ciò che {brand} conserva si trova nella sua banca dati, su un server che gestisce in Germania, mai presso un'azienda di telecamere, di allarmi o di pubblicità.",
         "Puoi cancellare il tuo account, e con esso come accedi, in «Il tuo account». Cancellare da solo i dati che contiene non è ancora possibile. Finché non lo sarà, scrivi a cato@orangecat.ch e una persona li cancella.",
       ],
     },

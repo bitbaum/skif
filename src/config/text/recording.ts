@@ -1,4 +1,5 @@
 /** The words of recording on request, in the four languages. */
+import { fillBrand } from "@/config/brand-fill";
 import type { Locale } from "@/i18n/locales";
 
 export type RecordingWords = {
@@ -35,7 +36,7 @@ const WORDS: Record<Locale, RecordingWords> = {
     elsewhere: "Recording rules differ by place. Ask everyone first.",
     // PROVISIONAL: pending Causius verification
     video: "This is about sound. Filming without sound, from a distance in a public place, is a different matter and is generally allowed.",
-    kept: "Recordings stay on this device. Skif and your Protector never receive them.",
+    kept: "Recordings stay on this device. {brand} and your Protector never receive them.",
     export: "Save a copy",
     remove: "Delete",
     deleteAll: "Delete all",
@@ -55,7 +56,7 @@ const WORDS: Record<Locale, RecordingWords> = {
     elsewhere: "Die Regeln für Aufnahmen sind je nach Ort verschieden. Frag zuerst alle.",
     // PROVISIONAL: pending Causius verification
     video: "Das betrifft den Ton. Ohne Ton aus Distanz im öffentlichen Raum zu filmen, ist etwas anderes und in der Regel erlaubt.",
-    kept: "Aufnahmen bleiben auf diesem Gerät. Skif und dein Protector bekommen sie nie.",
+    kept: "Aufnahmen bleiben auf diesem Gerät. {brand} und dein Protector bekommen sie nie.",
     export: "Kopie speichern",
     remove: "Löschen",
     deleteAll: "Alles löschen",
@@ -75,7 +76,7 @@ const WORDS: Record<Locale, RecordingWords> = {
     elsewhere: "Les règles d'enregistrement varient selon le lieu. Demandez d'abord à chacun.",
     // PROVISIONAL: pending Causius verification
     video: "Cela concerne le son. Filmer sans le son, à distance, dans un lieu public, est une autre question et est en général permis.",
-    kept: "Les enregistrements restent sur cet appareil. Ni Skif ni votre Protector ne les reçoivent.",
+    kept: "Les enregistrements restent sur cet appareil. Ni {brand} ni votre Protector ne les reçoivent.",
     export: "Enregistrer une copie",
     remove: "Supprimer",
     deleteAll: "Tout supprimer",
@@ -95,7 +96,7 @@ const WORDS: Record<Locale, RecordingWords> = {
     elsewhere: "Le regole sulle registrazioni cambiano da luogo a luogo. Chiedi prima a tutti.",
     // PROVISIONAL: pending Causius verification
     video: "Questo riguarda l'audio. Filmare senza audio, a distanza, in un luogo pubblico, è un'altra cosa ed è in genere consentito.",
-    kept: "Le registrazioni restano su questo dispositivo. Né Skif né il tuo Protector le ricevono.",
+    kept: "Le registrazioni restano su questo dispositivo. Né {brand} né il tuo Protector le ricevono.",
     export: "Salva una copia",
     remove: "Elimina",
     deleteAll: "Elimina tutto",
@@ -104,5 +105,5 @@ const WORDS: Record<Locale, RecordingWords> = {
   },
 };
 
-export const RECORDING_WORDS = WORDS;
-export const recordingWords = (locale: Locale): RecordingWords => WORDS[locale];
+export const RECORDING_WORDS = fillBrand(WORDS);
+export const recordingWords = (locale: Locale): RecordingWords => RECORDING_WORDS[locale];

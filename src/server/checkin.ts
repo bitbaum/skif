@@ -5,6 +5,7 @@ import { z } from "zod";
 import { CHECKIN_KEEP_AFTER_FIRE_MS, CHECKIN_MAX_AHEAD_MS, CHECKIN_MAX_CONTACTS, CHECKIN_RETRY_MS } from "@/config/checkin";
 import { checkins, checkinSubscriptions } from "@/db/schema";
 import type { Db } from "@/db/types";
+import { brand } from "@/config/brand";
 import { osmLink } from "@/lib/alert/compose";
 import { isPushEndpoint, type Sent, type Subscription } from "./push";
 
@@ -94,7 +95,7 @@ export async function runCheckins(db: Db, send: Send, now: Date): Promise<void> 
     .where(and(isNull(checkins.firedAt), lte(checkins.deadline, now)));
   for (const row of due) {
     const place = row.placeLat !== null && row.placeLon !== null ? osmLink({ lat: row.placeLat, lon: row.placeLon }) : null;
-    const payload = JSON.stringify({ title: "Skif check-in", body: place ? `${WARNING}\n${place}` : WARNING, url: place ?? "/for-a-friend" });
+    const payload = JSON.stringify({ title: `${brand.name} check-in`, body: place ? `${WARNING}\n${place}` : WARNING, url: place ?? "/for-a-friend" });
     const subscriptions = await subscriptionsOf(db, row.id);
     let delivered = 0;
     let failed = 0;

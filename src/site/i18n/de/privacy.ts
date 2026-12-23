@@ -2,24 +2,24 @@ import type { SitePage } from "@bitbaum/sitekit";
 
 export const PRIVACY_DE: SitePage = {
   path: "privacy",
-  title: "Was Skif speichert",
-  intro: "Jede Art von Eintrag, den Skif über dich speichert, und was es nie sammelt.",
+  title: "Was {brand} speichert",
+  intro: "Jede Art von Eintrag, den {brand} über dich speichert, und was es nie sammelt.",
   sections: [
     {
       kind: "hero",
       eyebrow: "Privatsphäre",
-      statement: "Was Skif speichert, und was es nie sammelt.",
+      statement: "Was {brand} speichert, und was es nie sammelt.",
       lead: [
-        "Sicherheit, die dich Privatsphäre kostet, ist ein Tausch, deshalb legen wir unseren vollständig offen: jede Art von Eintrag, den Skif speichert, warum, und wer ihn sehen kann. Geschrieben aus der Datenbank selbst, nicht aus einer Vorlage für Datenschutzerklärungen.",
+        "Sicherheit, die dich Privatsphäre kostet, ist ein Tausch, deshalb legen wir unseren vollständig offen: jede Art von Eintrag, den {brand} speichert, warum, und wer ihn sehen kann. Geschrieben aus der Datenbank selbst, nicht aus einer Vorlage für Datenschutzerklärungen.",
       ],
     },
     {
       kind: "table",
-      heading: "Was gespeichert wird, wenn du Skif nutzt",
+      heading: "Was gespeichert wird, wenn du {brand} nutzt",
       anchor: "stored",
       columns: ["Eintrag", "Was er enthält", "Wer ihn sieht"],
       rows: [
-        ["Dein Konto", "Deine E-Mail-Adresse und wie du dich anmeldest: ein Passwort (nur als Hash gespeichert) und Passkeys oder ein zweiter Faktor, wenn du sie hinzufügst. Meldest du dich über einen anderen Kontodienst an, wird statt einer Adresse dessen Kennung gespeichert.", "Skifs Systeme"],
+        ["Dein Konto", "Deine E-Mail-Adresse und wie du dich anmeldest: ein Passwort (nur als Hash gespeichert) und Passkeys oder ein zweiter Faktor, wenn du sie hinzufügst. Meldest du dich über einen anderen Kontodienst an, wird statt einer Adresse dessen Kennung gespeichert.", "{brand}s Systeme"],
         ["Dein Profil", "Der Name, mit dem dich ein Protector ansprechen soll, wenn du einen angibst.", "Der Protector deiner Buchung, sobald er annimmt"],
         ["Deine Einstellungen", "Deine festen Grenzen, deine Neigungen bei Abwägungen, deine bevorzugte Auftrittsart und deine Sprachen.", "Du; genutzt, um Schritte zu reihen und Protectors zuzuteilen"],
         [
@@ -34,20 +34,20 @@ export const PRIVACY_DE: SitePage = {
         ],
         ["Beschwerden", "Was du vorbringst, die Antwort und der Entscheid.", "Du, der Betrieb und der betroffene Protector"],
         ["Zugriffsprotokoll", "Welche Person im Betrieb einen heiklen Eintrag geöffnet hat, und wann.", "Der Betrieb"],
-          ["Rückmelde-Warnung (nur wenn du dafür den Server von Skif einschaltest)", "Die Frist, die Push-Abos deiner Kontakte und nur auf deinen Wunsch dein letzter bekannter Ort. Kein Konto, kein Name, keine Nachricht. Gelöscht, wenn du dich zurückmeldest, oder 24 Stunden nach der Warnung.", "Skifs Systeme; deine Kontakte bekommen die Warnung und den Ort"],
+          ["Rückmelde-Warnung (nur wenn du dafür den Server von {brand} einschaltest)", "Die Frist, die Push-Abos deiner Kontakte und nur auf deinen Wunsch dein letzter bekannter Ort. Kein Konto, kein Name, keine Nachricht. Gelöscht, wenn du dich zurückmeldest, oder 24 Stunden nach der Warnung.", "{brand}s Systeme; deine Kontakte bekommen die Warnung und den Ort"],
           ["Übergabe-Schritte", "Ob zu einer Buchung ein Leihgerät übergeben wurde oder eine Begleitung stattfand, durch wen und wann.", "Der Betrieb"],
       ],
     },
     {
       kind: "definitions",
-      heading: "Was Skif nicht sammelt",
+      heading: "Was {brand} nicht sammelt",
       anchor: "not",
       items: [
         { term: "Deinen Standort", detail: "Kein Tracking, niemals. Eine Buchung enthält den Treffpunkt, den du eintippst, und eine Rückmeldung über den Server nur dann deinen letzten bekannten Ort, wenn du ihn mitgeben willst." },
         { term: "Deine Kamera", detail: "Wird nie angefragt." },
         {
           term: "Deinen Schnellcheck und deine Checklisten",
-          detail: "Werden nur in deinem Browser ausgewertet und gespeichert. Nichts, was du dort ankreuzt, erreicht Skif.",
+          detail: "Werden nur in deinem Browser ausgewertet und gespeichert. Nichts, was du dort ankreuzt, erreicht {brand}.",
         },
         {
           term: "Analyse und Werbung",
@@ -60,8 +60,8 @@ export const PRIVACY_DE: SitePage = {
       heading: "Was auf deinem Telefon bleibt",
       anchor: "device",
       paragraphs: [
-        "Deine Alarm-Kontakte, das Protokoll deiner Alarme, deine Gerätekarte, deine Notizen für die Anzeige, deine Fallnummer, der gewählte Ort und deine Aufnahmen liegen in deinem Browser auf deinem Gerät. Skif bekommt sie nicht. Nichts geht an die Polizei, ausser du entscheidest es oder das Gesetz verpflichtet uns dazu. Ein Standort verlässt dein Telefon nur in einer Nachricht, die du selbst an Personen deiner Wahl schickst, oder bei einer Rückmeldung über den Server, die du einschaltest.",
-        "Alarm-Protokolle und Notizen für die Anzeige werden nach 30 Tagen gelöscht; diese und alles andere kannst du jederzeit selbst löschen.",
+        "Deine Alarm-Kontakte, das Protokoll deiner Alarme, deine Gerätekarte, deine Notizen für die Meldung, deine Fallnummer, der gewählte Ort und deine Aufnahmen liegen in deinem Browser auf deinem Gerät. {brand} bekommt sie nicht. Nichts geht an die Polizei, ausser du entscheidest es oder das Gesetz verpflichtet uns dazu. Ein Standort verlässt dein Telefon nur in einer Nachricht, die du selbst an Personen deiner Wahl schickst, oder bei einer Rückmeldung über den Server, die du einschaltest.",
+        "Alarm-Protokolle und Notizen für die Meldung werden nach 30 Tagen gelöscht; diese und alles andere kannst du jederzeit selbst löschen.",
       ],
     },
     {
@@ -69,7 +69,7 @@ export const PRIVACY_DE: SitePage = {
       heading: "Ein Gespräch aufnehmen",
       anchor: "recording",
       paragraphs: [
-        "Die Aufnahme beginnt erst, wenn du bestätigst, dass alle Beteiligten zugestimmt haben. Aufgenommen wird nur der Ton, ein Zeichen bleibt auf dem Bildschirm, bis du stoppst, und die Aufnahme bleibt auf deinem Gerät: Sie wird nicht hochgeladen, nicht abgeschrieben und weder an Skif noch an deinen Protector geschickt. Du kannst sie abspielen, speichern, löschen oder alles löschen.",
+        "Die Aufnahme beginnt erst, wenn du bestätigst, dass alle Beteiligten zugestimmt haben. Aufgenommen wird nur der Ton, ein Zeichen bleibt auf dem Bildschirm, bis du stoppst, und die Aufnahme bleibt auf deinem Gerät: Sie wird nicht hochgeladen, nicht abgeschrieben und weder an {brand} noch an deinen Protector geschickt. Du kannst sie abspielen, speichern, löschen oder alles löschen.",
       ],
     },
     {
@@ -77,7 +77,7 @@ export const PRIVACY_DE: SitePage = {
       heading: "Wenn du sprechen willst",
       anchor: "microphone",
       paragraphs: [
-        "Skif fragt nur dann nach deinem Mikrofon, wenn du es zum Diktieren antippst, bei der Bewerbung als Protector und, nach einem Diebstahl, für deine Notizen für die Anzeige. Dein Browser fragt dich zuerst. Die Aufnahme geht über den Server von Skif zu Groq, einem Dienst für Spracherkennung, der daraus Text macht; Skif behält die Aufnahme nicht. Du liest den Text und änderst ihn, bevor du ihn abschickst, und nur dieser Text wird gespeichert.",
+        "{brand} fragt nur dann nach deinem Mikrofon, wenn du es zum Diktieren antippst, bei der Bewerbung als Protector und, nach einem Diebstahl, für deine Notizen für die Meldung. Dein Browser fragt dich zuerst. Die Aufnahme geht über den Server von {brand} zu Groq, einem Dienst für Spracherkennung, der daraus Text macht; {brand} behält die Aufnahme nicht. Du liest den Text und änderst ihn, bevor du ihn abschickst, und nur dieser Text wird gespeichert.",
       ],
     },
     {
@@ -85,7 +85,7 @@ export const PRIVACY_DE: SitePage = {
       heading: "Wo es liegt, und wie es gelöscht wird",
       anchor: "where",
       paragraphs: [
-        "Was Skif speichert, liegt in seiner eigenen Datenbank auf einem Server, den Skif in Deutschland betreibt, nie bei einer Kamera-, Alarm- oder Werbefirma.",
+        "Was {brand} speichert, liegt in seiner eigenen Datenbank auf einem Server, den {brand} in Deutschland betreibt, nie bei einer Kamera-, Alarm- oder Werbefirma.",
         "Dein Konto, und damit wie du dich anmeldest, löschst du unter «Dein Konto». Die Einträge darin selbst zu löschen, ist noch nicht gebaut. Bis es so weit ist, schreib an cato@orangecat.ch, und ein Mensch löscht sie.",
       ],
     },

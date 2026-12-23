@@ -36,7 +36,7 @@ export const JOIN_FR: SitePage = {
       heading: "Comment postuler",
       anchor: "apply",
       paragraphs: [
-        "Connectez-vous avec OrangeCat et décrivez votre expérience ; Skif peut vous aider à remplir le formulaire à partir de quelques phrases. Les opérations examinent chaque candidature et vérifient chaque compétence au regard de sa preuve.",
+        "Connectez-vous et décrivez votre expérience ; Skif peut vous aider à remplir le formulaire à partir de quelques phrases. Les opérations examinent chaque candidature et vérifient chaque compétence au regard de sa preuve.",
         "Une fois accepté, vous voyez les missions qui vous correspondent, avec la raison pour laquelle elles vous ont été attribuées. Vous ne voyez le lieu de rendez-vous qu'après avoir accepté, et jamais qui est la personne au-delà de cela.",
       ],
     },

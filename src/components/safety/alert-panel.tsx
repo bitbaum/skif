@@ -33,6 +33,7 @@ export function AlertPanel({ locale, initial, handoff }: { locale: Locale; initi
   const [busy, setBusy] = useState(false);
   const [draft, setDraft] = useState<Draft | null>(null);
   const text = draft ? composeAlert({ preset: draft.preset, lang, at: draft.at, located: draft.located }) : "";
+  const draftBox = useRef<HTMLDivElement>(null);
 
   const start = async (preset: Preset) => {
     setBusy(true);
@@ -62,6 +63,10 @@ export function AlertPanel({ locale, initial, handoff }: { locale: Locale; initi
       share(composeAlert({ preset, lang: sendLang, at, located }), () => recordEvent(id, { what: "alert_sent" }));
     }
   };
+
+  useEffect(() => {
+    if (draft) draftBox.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [draft]);
 
   // A home-screen shortcut (/emergency?alert=stopped) opens the written message.
   const opened = useRef(false);
@@ -107,7 +112,7 @@ export function AlertPanel({ locale, initial, handoff }: { locale: Locale; initi
           {busy ? <p className="text-fg-secondary">{w.alert.composing}</p> : null}
         </div>
         {draft ? (
-          <div className="mt-2 space-y-3">
+          <div ref={draftBox} className="mt-2 space-y-3">
             <h3 className="font-heading text-lg font-semibold text-fg-primary">{w.alert.ready}</h3>
             <p className="whitespace-pre-line rounded-lg bg-surface-raised p-4 text-sm leading-relaxed text-fg-primary wrap-anywhere">{text}</p>
             <SendActions w={w.alert} text={text} contacts={contacts} onSent={(who) => recordEvent(draft.id, { what: "alert_sent", ...(who ? { who } : {}) })} />

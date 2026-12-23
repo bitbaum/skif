@@ -53,6 +53,10 @@ export const PUBLIC_DEVELOPMENT: DevelopmentProfile = {
   ],
   changelog: [
     {
+      date: "2026-12-23",
+      done: "On Emergency you can send a one-tap alert to people you chose, keep a check-in timer on the phone, and print a wallet card. After a theft, a kit on the same phone holds your device card and your notes for the report; nothing is filed with the police for you. A friend who gets an alert has a page that says what to do. Recording a conversation starts only after everyone agreed, and stays on the device.",
+    },
+    {
       date: "2026-12-02",
       done: "Corrected the privacy page: it said the microphone is never requested. It is asked for only if you choose to speak your answer on the Protector application; the audio is turned into text and not kept.",
     },

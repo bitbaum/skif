@@ -16,6 +16,10 @@ export default defineConfig({
     // against this tree, so they fail or double-count. Not this suite.
     exclude: [...configDefaults.exclude, ".claude/**"],
     testTimeout: 30_000,
+    // Several files boot PGlite (WASM Postgres). Parallel workers exhausted
+    // memory on this machine and in CI; one fork at a time is the budget.
+    maxWorkers: 1,
+    pool: "forks",
     // Setup hooks boot an in-process Postgres (PGlite, WASM) and apply the
     // migration once per test. That is seconds when the machine is quiet and
     // more than the 10s default under load: measured 2026-09-24 at load ~23,

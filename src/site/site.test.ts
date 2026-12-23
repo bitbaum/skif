@@ -23,7 +23,8 @@ import { businessPage } from "./business";
 import { privacyPage } from "./privacy";
 import { protectorsPage } from "./protectors";
 import { citations, researchPage } from "./research";
-import { SHARE_CARDS, shareCard } from "./share";
+import { siteText } from "@/config/site";
+import { SHARE_CARDS, shareCard, shareMetadata } from "./share";
 
 const APP = join(__dirname, "..", "app");
 const PUBLIC = join(__dirname, "..", "..", "public");
@@ -38,6 +39,7 @@ function pageExists(href: string): boolean {
   const [first, second] = path.split("/");
   if (second && first === "safety") return Boolean(familyBySlug(second));
   if (second && first === "guides") return GUIDES.some((g) => g.slug === second);
+  if (first === "research" && !second) return existsSync(join(APP, "[locale]", "(public)", "research", "page.tsx"));
   if (second && first === "research") return RESEARCH.some((r) => r.slug === second);
   if (second && first === "act") return CHECKLISTS.some((c) => c.slug === second);
   if (second && first === "blog") return Boolean(postBySlug(second));
@@ -134,6 +136,13 @@ describe("public site", () => {
       expect(cited, g.slug).toEqual((g.sources ?? []).map((_, i) => i + 1));
       if (g.sources) expect(g.checked, g.slug).toBeTruthy();
     }
+  });
+
+  it("titles the home page in the reader's language", () => {
+    expect(shareCard("/", "de")?.headline).toBe(siteText("de").HOME.statement);
+    expect(shareMetadata("/", "de").title).toEqual({ absolute: `Skif · ${siteText("de").HOME.statement}` });
+    expect(shareMetadata("/privacy", "fr").title).toBe(shareCard("/privacy", "fr")?.title);
+    expect(shareCard("/privacy", "fr")?.title).not.toBe(shareCard("/privacy", "en")?.title);
   });
 
   it("gives every shared link a picture of a page that exists, and every menu page one", () => {

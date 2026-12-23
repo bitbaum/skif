@@ -107,7 +107,7 @@ export const METHOD_IT: SitePage = {
         { term: "Nessun video nel cloud", detail: "Il video, se c'è, non lascia mai i locali." },
         {
           term: "Nessuna condivisione automatica con la polizia",
-          detail: "Niente viene trasmesso alla polizia se non lo decido io, caso per caso, salvo quando la legge obbliga Skif.",
+          detail: "Niente viene trasmesso alla polizia se non lo decido io, caso per caso, salvo quando la legge ci obbliga.",
         },
         {
           term: "Solo elaborazione locale",

@@ -33,7 +33,7 @@ describe("the after-a-theft kit", () => {
   it("never calls what Skif produces a police report or a criminal charge", () => {
     for (const w of Object.values(SAFETY_WORDS)) {
       const own = [w.theft.reportTitle, w.theft.reportLead, w.theft.copyReport, w.theft.deleteReport, w.theft.fill, w.theft.said].join(" ");
-      expect(own).not.toMatch(/police report|report draft|Strafanzeige|rapport de police|verbale/i);
+      expect(own).not.toMatch(/police report|report draft|Strafanzeige|\bAnzeige\b|rapport de police|\bplainte\b|\bdenuncia\b|verbale/i);
     }
   });
 

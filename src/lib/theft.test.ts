@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { complaintBy, mergeReport, NO_REPORT, parseReport, reportText, structureReport } from "./theft";
 
-describe("the police report draft", () => {
+describe("the notes for the report", () => {
   it("picks out the time, place, items and IMEI", () => {
     const draft = structureReport("Yesterday at 22:15 at Langstrasse 10 someone took my phone and wallet. IMEI 35 123456 789012 3");
     expect(draft).toMatchObject({ when: "Yesterday, 22:15", where: "Langstrasse 10", items: "phone, wallet", serial: "351234567890123" });

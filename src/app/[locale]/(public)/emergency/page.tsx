@@ -40,9 +40,9 @@ export default async function EmergencyPage({
         <h1 className="font-heading text-4xl font-semibold tracking-display text-fg-primary sm:text-5xl">{EMERGENCY_PAGE.statement}</h1>
         <p className="max-w-2xl text-lg leading-relaxed text-fg-secondary">{EMERGENCY_PAGE.lead}</p>
       </header>
+      <EmergencyPanel locale={locale} />
       <AlertPanel locale={locale} initial={isPreset(alert) ? alert : null} handoff={handoff} />
       <CheckIn locale={locale} pushKey={pushPublicKey()} />
-      <EmergencyPanel locale={locale} />
       <Recorder locale={locale} />
     </div>
   );
