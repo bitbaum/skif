@@ -35,7 +35,7 @@ export function AssessmentFields({ environment, given }: { environment: Environm
             key={f.key}
             title={f.label}
             hint={f.description}
-            open={f.concerns.some((c) => given?.concerns.includes(c.key))}
+            open={given?.concerns.some((key) => f.concerns.some((c) => c.key === key))}
           >
             <CheckboxGroup
               legend={f.label}
