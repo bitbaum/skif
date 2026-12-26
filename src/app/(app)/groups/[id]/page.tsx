@@ -7,6 +7,7 @@ import { InviteSend } from "@/components/groups";
 import { PrintButton } from "@/components/print-button";
 import { FindingsByFamily, PlanSteps, PlanSummary } from "@/components/safety-plan";
 import { Badge, buttonClass, ButtonLink, Card, Empty, FoldCard, PageHeader } from "@/components/ui";
+import { brand } from "@/config/brand";
 import { constraintLabel, type HardConstraintKey } from "@/config/constraints";
 import { LIMITS_FOR_EVERYONE, LIMITS_OF_ONE_PERSON } from "@/config/groups";
 import { DISPLAY_LOCALE, TIME_ZONE } from "@/config/locale";
@@ -127,7 +128,7 @@ function People({ group }: { group: GroupView }) {
             </p>
             <InviteSend
               path={signInTo(`/groups/join/${i.token}`)}
-              text={`Let's share one safety plan for “${group.name}” on Skif. This link is for you alone, until ${formatDay(i.expiresAt)}:`}
+              text={`Let's share one safety plan for “${group.name}” on ${brand.name}. This link is for you alone, until ${formatDay(i.expiresAt)}:`}
             />
             <form action={withdrawInviteAction}>
               <input type="hidden" name="groupId" value={group.id} />
