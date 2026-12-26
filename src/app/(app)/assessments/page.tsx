@@ -32,6 +32,7 @@ import { listAssessments } from "@/server/assessments";
 import { listCustomerBookings } from "@/server/bookings";
 import { outcomesOf } from "@/server/step-outcomes";
 import { listEnvironments } from "@/server/environments";
+import { listGroups } from "@/server/groups";
 import { getPreferences } from "@/server/preferences";
 import { requireViewer } from "@/server/viewer";
 import { assessLifeAction, createEnvironmentAction } from "./actions";
@@ -48,11 +49,12 @@ export default async function AssessmentsPage() {
   const db = getDb();
   const prefs = await getPreferences(db, viewer.sub);
   if (!prefs) redirect("/preferences?next=/assessments");
-  const [past, environments, outcomes, bookings] = await Promise.all([
+  const [past, environments, outcomes, bookings, shared] = await Promise.all([
     listAssessments(db, viewer.sub),
     listEnvironments(db, viewer.sub),
     outcomesOf(db, viewer.sub),
     listCustomerBookings(db, viewer.sub),
+    listGroups(db, viewer.sub),
   ]);
   const places = environments.filter((e) => e.type !== "PERSON");
   const latest = past[0];
@@ -139,6 +141,34 @@ export default async function AssessmentsPage() {
                 ))}
               </ul>
             )}
+          </Card>
+          <Card title="Plans you share">
+            <p className="text-sm">
+              One plan for the people you live with. Everyone keeps their own
+              limits, and nobody sees who said what.
+            </p>
+            {shared.length > 0 && (
+              <ul className="mt-3 divide-y divide-line">
+                {shared.map((g) => (
+                  <li
+                    key={g.id}
+                    className="flex flex-wrap items-center gap-3 py-3 text-sm"
+                  >
+                    <span className="font-medium">{g.name}</span>
+                    <span className="ml-auto">
+                      <ButtonLink href={`/groups/${g.id}`} variant="secondary">
+                        Open
+                      </ButtonLink>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="mt-4">
+              <ButtonLink href="/groups/new" variant="secondary">
+                Start one for your household
+              </ButtonLink>
+            </p>
           </Card>
           <Card title="Past plans">
             {past.length === 0 ? (

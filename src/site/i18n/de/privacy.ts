@@ -28,6 +28,11 @@ export const PRIVACY_DE: SitePage = {
           "Du",
         ],
         [
+          "Pläne, die du teilst",
+          "Der Name des Haushalts, dein Name darin und was du dafür angibst. Offene Einladungen bleiben gespeichert, bis sie benutzt oder zurückgezogen werden, und gelten höchstens sieben Tage. Gehst du, wird dein Teil sofort gelöscht.",
+          "Die anderen sehen den Plan und die Grenzen, die er einhält, nie, von wem eine Antwort oder Grenze stammt. In einem kleinen Haushalt lässt es sich oft erraten.",
+        ],
+        [
           "Buchungen",
           "Der Dienst, die Zeit, das Quartier und der Treffpunkt, deine Notizen, die Nachrichten zur Buchung, der Bericht und deine Bewertung.",
           "Du, der Betrieb und der Protector — den Treffpunkt erst, nachdem er angenommen hat",
@@ -86,7 +91,7 @@ export const PRIVACY_DE: SitePage = {
       anchor: "where",
       paragraphs: [
         "Was {brand} speichert, liegt in seiner eigenen Datenbank auf einem Server, den {brand} in Deutschland betreibt, nie bei einer Kamera-, Alarm- oder Werbefirma.",
-        "Dein Konto, und damit wie du dich anmeldest, löschst du unter «Dein Konto». Die Einträge darin selbst zu löschen, ist noch nicht gebaut. Bis es so weit ist, schreib an cato@orangecat.ch, und ein Mensch löscht sie.",
+        "Dein Konto, und damit wie du dich anmeldest, löschst du unter «Dein Konto». Was du in einen geteilten Plan gegeben hast, wird gelöscht, wenn du den Plan verlässt; verlass ihn also zuerst. Die übrigen Einträge selbst zu löschen, ist noch nicht gebaut. Bis es so weit ist, schreib an cato@orangecat.ch, und ein Mensch löscht sie.",
       ],
     },
   ],

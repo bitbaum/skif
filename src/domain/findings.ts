@@ -29,6 +29,9 @@ export type FindingInput = {
   threats: readonly ThreatKey[];
   /** An occasion coming up, in the person's words; empty for none. */
   upcoming: string;
+  /** Who gave the answers: the reader (the default), or a group sharing one
+   * plan, where a reason never says who it came from. */
+  voice?: "YOU" | "GROUP";
 };
 
 /** "A specific person…" reads as "a specific person…" mid-sentence; "I…" stays. */
@@ -59,13 +62,14 @@ export function deriveFindings(input: FindingInput): Finding[] {
   }
   if (input.upcoming.trim()) entry("UPCOMING_EVENT").stated = true;
 
+  const group = input.voice === "GROUP";
   const findings: Finding[] = [];
   for (const [concern, e] of byConcern) {
     const because = [
-      ...(concern === "UPCOMING_EVENT" ? [`You mentioned: “${input.upcoming.trim()}”`] : []),
-      ...(e.stated && concern !== "UPCOMING_EVENT" ? ["You said this worries you"] : []),
-      ...e.threats.map((t) => `Known threat: ${midSentence(t)}`),
-      ...e.exposures.map((x) => `Exposure: ${midSentence(x)}`),
+      ...(concern === "UPCOMING_EVENT" ? [`${group ? "Coming up" : "You mentioned"}: “${input.upcoming.trim()}”`] : []),
+      ...(e.stated && concern !== "UPCOMING_EVENT" ? [group ? "This worries someone here" : "You said this worries you"] : []),
+      ...e.threats.map((t) => group ? `Known threat, in the words of someone here: “${t}”` : `Known threat: ${midSentence(t)}`),
+      ...e.exposures.map((x) => group ? `Someone here says: “${x}”` : `Exposure: ${midSentence(x)}`),
     ];
     const priority: Priority =
       e.threats.length > 0 ? "HIGH" : e.stated || e.exposures.length >= EXPOSURES_FOR_MEDIUM ? "MEDIUM" : "LOW";

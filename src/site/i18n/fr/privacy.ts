@@ -23,6 +23,7 @@ export const PRIVACY_FR: SitePage = {
         ["Votre profil", "Le nom par lequel un Protector doit vous appeler, si vous en donnez un.", "Le Protector de votre réservation, une fois qu'il a accepté"],
         ["Vos préférences", "Vos limites strictes, vos préférences entre les compromis, votre style de présence et vos langues.", "Vous ; elles servent à classer les mesures et à attribuer les Protectors"],
         ["Évaluations", "Les lieux que vous décrivez (un nom que vous choisissez et un quartier), ce qui vous inquiète, une occasion dans vos propres mots, votre budget, et le plan.", "Vous"],
+        ["Plans que vous partagez", "Le nom du ménage, le nom que vous y portez et ce que vous y indiquez. Les invitations ouvertes sont conservées jusqu'à ce qu'elles soient utilisées ou retirées, et valent sept jours au plus. Si vous partez, votre part est supprimée aussitôt.", "Les autres voient le plan et les limites qu'il respecte, jamais de qui vient une réponse ou une limite. Dans un petit ménage, on peut souvent le deviner."],
         ["Réservations", "Le service, l'heure, le quartier et le lieu de rendez-vous, vos remarques, les messages de la réservation, le rapport et votre évaluation.", "Vous, les opérations et le Protector — le lieu de rendez-vous seulement après qu'il a accepté"],
         ["Plaintes", "Ce que vous soulevez, la réponse et la décision.", "Vous, les opérations et le Protector concerné"],
         ["Journal des accès", "Quelle personne des opérations a ouvert une donnée sensible, et quand.", "Les opérations"],
@@ -72,7 +73,7 @@ export const PRIVACY_FR: SitePage = {
       anchor: "where",
       paragraphs: [
         "Ce que {brand} enregistre se trouve dans sa propre base de données, sur un serveur qu'il exploite en Allemagne, jamais chez une entreprise de caméras, d'alarmes ou de publicité.",
-        "Vous pouvez supprimer votre compte, et avec lui votre façon de vous connecter, sous « Votre compte ». La suppression par vous-même des données qu'il contient n'est pas encore disponible. D'ici là, écrivez à cato@orangecat.ch et une personne les supprime.",
+        "Vous pouvez supprimer votre compte, et avec lui votre façon de vous connecter, sous « Votre compte ». Ce que vous avez mis dans un plan partagé est supprimé quand vous quittez ce plan ; quittez-le donc d'abord. La suppression par vous-même des autres données n'est pas encore disponible. D'ici là, écrivez à cato@orangecat.ch et une personne les supprime.",
       ],
     },
   ],

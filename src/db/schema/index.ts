@@ -11,6 +11,7 @@ export * from "./cases";
 export * from "./checkins";
 export * from "./bookings";
 export * from "./complaints";
+export * from "./groups";
 export * from "./mail";
 export * from "./outcomes";
 export * from "./people";

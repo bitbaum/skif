@@ -1,7 +1,7 @@
 import { budgetLabel, concernFamily, concernLabel, costLabel } from "@/config/assessment";
 import { HARM_FAMILIES } from "@/config/harm-families";
 import { providerLabel } from "@/config/providers";
-import { constraintLabel } from "@/config/constraints";
+import { constraintLabel, type HardConstraintKey } from "@/config/constraints";
 import {
   autonomyLabel,
   basisLabel,
@@ -118,7 +118,16 @@ function KeyList({
   );
 }
 
-export function FindingSection({ finding, shownAbove = false }: { finding: FindingPlan; shownAbove?: boolean }) {
+export function FindingSection({
+  finding,
+  shownAbove = false,
+  limitNote = constraintLabel,
+}: {
+  finding: FindingPlan;
+  shownAbove?: boolean;
+  /** What to call a limit that ruled a step out; a shared plan has its own words for some. */
+  limitNote?: (key: HardConstraintKey) => string;
+}) {
   return (
     <Card title={concernLabel(finding.concern)}>
       <div className="space-y-4">
@@ -167,7 +176,7 @@ export function FindingSection({ finding, shownAbove = false }: { finding: Findi
           title="Ruled out by your limits"
           keys={finding.excluded.map((e) => e.key)}
           mark="✕"
-          note={(k) => (finding.excluded.find((e) => e.key === k)?.constraints ?? []).map(constraintLabel).join(", ")}
+          note={(k) => (finding.excluded.find((e) => e.key === k)?.constraints ?? []).map(limitNote).join(", ")}
         />
       </div>
     </Card>
@@ -209,7 +218,15 @@ export function PlanSummary({ plan }: { plan: SafetyPlan }) {
 
 /** Findings under their harm family, in the doctrine's order; for a whole-life
  * assessment, the families nothing was raised in are named too. */
-export function FindingsByFamily({ plan, wholeLife }: { plan: SafetyPlan; wholeLife: boolean }) {
+export function FindingsByFamily({
+  plan,
+  wholeLife,
+  limitNote,
+}: {
+  plan: SafetyPlan;
+  wholeLife: boolean;
+  limitNote?: (key: HardConstraintKey) => string;
+}) {
   const groups = HARM_FAMILIES.map((f) => ({
     ...f,
     findings: plan.findings.filter((x) => concernFamily(x.concern) === f.key),
@@ -235,7 +252,7 @@ export function FindingsByFamily({ plan, wholeLife }: { plan: SafetyPlan; wholeL
           <section key={g.key} className="space-y-4">
             <h2 className="text-xl font-semibold">{g.label}</h2>
             {g.findings.map((f) => (
-              <FindingSection key={f.concern} finding={f} shownAbove={shownAbove.get(f.concern)} />
+              <FindingSection key={f.concern} finding={f} shownAbove={shownAbove.get(f.concern)} limitNote={limitNote} />
             ))}
           </section>
         ))}
