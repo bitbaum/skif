@@ -44,14 +44,21 @@ export const PUBLIC_DEVELOPMENT: DevelopmentProfile = {
       ],
     },
     {
-      title: "Homes, buildings and neighbourhoods",
+      title: "Buildings and neighbourhoods",
       status: "Later",
       progress: null,
       targetDate: null,
-      milestones: ["Assessments a whole building, workplace or neighbourhood association can share, with the same limits on data."],
+      milestones: [
+        "People who live together can already share one plan.",
+        "Later: the same for a building, a workplace or a neighbourhood association, with the same limits on data.",
+      ],
     },
   ],
   changelog: [
+    {
+      date: "2026-12-26",
+      done: "One safety plan for a household. Invite the people you live with; everyone adds what worries them and keeps their own limits, and you get one plan that breaks none of them. The others see the plan, never who said what, and nothing from anyone's own plans. Face recognition is ruled out in every shared plan, whatever the group wants. Whoever leaves takes their part along, and it is gone from the plan at once.",
+    },
     {
       date: "2026-12-23",
       done: "On Emergency you can send a one-tap alert to people you chose, keep a check-in timer on the phone, and print a wallet card. After a theft, a kit on the same phone holds your device card and your notes for the report; nothing is filed with the police for you. A friend who gets an alert has a page that says what to do. Recording a conversation starts only after everyone agreed, and stays on the device.",

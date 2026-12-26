@@ -31,6 +31,7 @@ export function privacyPage(): SitePage {
           ["Your profile", "The name a Protector should call you, if you give one.", "The Protector on your booking, once they accept"],
           ["Your preferences", "Your hard limits, trade-off leanings, presence style and languages.", "You; used to rank steps and match Protectors"],
           ["Assessments", "The places you describe (a name you choose and a district), what worries you, an occasion in your words, your budget, and the plan.", "You"],
+          ["Plans you share", "The name of the household, the name you use in it, and what you put in for it. Open invitations are kept until they are used, withdrawn or run out, and stop working after seven days. Leaving deletes your part at once.", "The other members see the plan and the limits it keeps, never whose answer or limit it is. In a small household they can often guess."],
           ["Bookings", "The service, time, district and meeting point, your notes, the booking's messages, the report and your rating.", "You, Operations, and the Protector — the meeting point only after they accept"],
           ["Complaints", "What you raise, the answer, and the decision.", "You, Operations, and the Protector concerned"],
           ["Access log", "Which Operations person opened a sensitive record, and when.", "Operations"],
@@ -80,7 +81,7 @@ export function privacyPage(): SitePage {
         anchor: "where",
         paragraphs: [
           "What {brand} stores is in its own database on a server it runs in Germany, never with a camera, alarm or advertising company.",
-          `You can delete your account, and with it how you sign in, under Your account. Deleting the records it holds yourself is not built yet. Until it is, write to ${CONTACT_EMAIL} and a person deletes them.`,
+          `You can delete your account, and with it how you sign in, under Your account. What you put into a shared plan goes when you leave that plan, so leave it first. Deleting the other records yourself is not built yet. Until it is, write to ${CONTACT_EMAIL} and a person deletes them.`,
         ],
       },
     ],

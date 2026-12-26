@@ -148,9 +148,20 @@ export function toOptions(list: readonly (string | Option)[]): Option[] {
 
 /** A titled part of a long form that opens on tap: every option stays one
  * tap away while the form reads as a list of its parts. */
-export function FormFold({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
+export function FormFold({
+  title,
+  hint,
+  open = false,
+  children,
+}: {
+  title: string;
+  hint?: string;
+  /** Start open: something inside is already filled in. */
+  open?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <details className="group rounded-lg border border-line bg-surface">
+    <details open={open} className="group rounded-lg border border-line bg-surface">
       <summary className="flex min-h-11 cursor-pointer list-none flex-col justify-center px-3 py-2 [&::-webkit-details-marker]:hidden">
         <span className="flex items-center justify-between gap-3 text-sm font-medium">
           {title}

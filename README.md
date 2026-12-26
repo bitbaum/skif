@@ -1,6 +1,6 @@
 # Skif
 
-Last modified: 2026-12-23. Summary: safety-1 public tools (alert, check-in, theft kit), research index, and language-correct page titles.
+Last modified: 2026-12-26. Summary: a safety plan a household shares.
 
 Holistic safety for people and the places they live — Zürich first, without
 trading away privacy or freedom.
@@ -27,6 +27,11 @@ End to end, with everything persisted in Postgres:
    proportionate step per concern within the person's hard limits, the
    trade-offs, what's excluded and why — and says **"you don't need to buy
    anything"** when that's the answer.
+   **Shared plans** (`/groups`): the people of a household share one plan. It is
+   never stored but worked out from the members of the moment, so a changed
+   limit holds at once and whoever leaves is out of it completely. `getGroup`
+   is the only way out of `src/server/groups.ts` and carries no one else's
+   answers, limits by person, or id. Any group size is a `GROUP_KINDS` entry.
 8. **Case files** (`/cases`) are for after a scam: the person records the
    timeline, what the scammers left behind (numbers, names, accounts,
    remote-access IDs) and ticks off the recovery steps for that kind of scam,

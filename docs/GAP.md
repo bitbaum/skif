@@ -15,7 +15,9 @@ Status markers: `[ ]` open · `[x]` closed (with the PR that closed it).
 - [x] The catalogue has no non-physical providers: cyber, privacy cleanup, reputation response, preparedness, legal referral (DOCTRINE "The Safety Graph and the marketplace"). — PR #20
 - [x] "Your current measures are adequate" is not an answer the plan can give; only "nothing to buy" is (DOCTRINE principle 3). — PR #20
 - [x] Options over budget or ruled out by a limit show no benefit, privacy or freedom cost; every recommendation must (DOCTRINE "The Safety Graph"). — PR #20
-- [ ] Assessments are per person; households and organisations (Person → Home → … → City) come with P4.
+- [x] Assessments are per person; a household cannot share one plan (DOCTRINE "The root entity", Person → Home). — `src/config/groups.ts`, `src/domain/groups.ts`
+- [ ] Groups larger than a household. The model holds them (`GROUP_KINDS`, tested with a village), but none is open: a building or association needs a contract, several places, and a way for people who are present without being members to complain.
+- [ ] A shared plan has no "we did this" / "did it help?" under its steps; only a person's own plan does.
 - [ ] Named, vetted providers and listings scored on evidence and fit are the marketplace (P2 below).
 
 ## P0 — Real commercial loop

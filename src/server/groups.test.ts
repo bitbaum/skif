@@ -1,0 +1,197 @@
+import { eq } from "drizzle-orm";
+import { describe, expect, it } from "vitest";
+import type { HardConstraintKey } from "@/config/constraints";
+import { findIntervention } from "@/config/interventions";
+import { assessments, groupInvites, groupMembers, groups } from "@/db/schema";
+import type { Db } from "@/db/types";
+import type { GroupAnswers } from "@/domain/groups";
+import { createTestDb } from "@/test/db";
+import { answers, customerWithPreferences } from "@/test/fixtures";
+import { createAssessment, getAssessment } from "./assessments";
+import { createEnvironment } from "./environments";
+import {
+  createGroup,
+  getGroup,
+  inviteToGroup,
+  joinGroup,
+  leaveGroup,
+  listGroups,
+  readInvite,
+  saveGroupAnswers,
+  withdrawInvite,
+} from "./groups";
+
+const said = (overrides: Partial<GroupAnswers> = {}): GroupAnswers => ({
+  concerns: [],
+  exposures: [],
+  threats: [],
+  measures: [],
+  budget: "HIGH",
+  upcoming: "",
+  ...overrides,
+});
+
+const must = <T>(r: { success: true; data: T } | { success: false; error: string }): T => {
+  if (!r.success) throw new Error(r.error);
+  return r.data;
+};
+
+/** Anna, Ben and Cleo live together, each with a different limit. */
+async function household(db: Db) {
+  const limits: Record<string, HardConstraintKey[]> = {
+    anna: ["NO_INTERIOR_CAMERAS"],
+    ben: ["NO_CLOUD_VIDEO"],
+    cleo: ["NO_AUTO_POLICE_SHARING"],
+  };
+  for (const [sub, hardConstraints] of Object.entries(limits)) await customerWithPreferences(db, sub, { hardConstraints });
+  const { id } = must(await createGroup(db, "anna", { kind: "HOUSEHOLD", name: "Our flat", memberName: "Anna" }));
+  for (const [sub, name] of [["ben", "Ben"], ["cleo", "Cleo"]] as const) {
+    must(await joinGroup(db, sub, must(await inviteToGroup(db, "anna", id)), name));
+  }
+  return id;
+}
+
+describe("a household's shared plan", () => {
+  it("is one plan for three people with different limits, and breaks none of them", async () => {
+    const db = await createTestDb();
+    const id = await household(db);
+    must(await saveGroupAnswers(db, "ben", id, said({ concerns: ["BURGLARY", "UNWANTED_VISITORS"], threats: ["PAST_INCIDENT"] })));
+
+    const view = (await getGroup(db, "anna", id))!;
+    expect(view.limits).toEqual(["NO_INTERIOR_CAMERAS", "NO_CLOUD_VIDEO", "NO_AUTO_POLICE_SHARING"]);
+    const refused = new Set<string>([...view.limits, "NO_FACIAL_RECOGNITION"]);
+    const offered = view.plan!.findings.flatMap((f) => [f.recommended?.key ?? [], f.alternatives, f.overBudget].flat());
+    expect(offered.length).toBeGreaterThan(0);
+    for (const key of offered) {
+      expect(findIntervention(key)!.conflictsWith.filter((c) => refused.has(c)), key).toEqual([]);
+    }
+    // The same plan for each of them.
+    expect((await getGroup(db, "ben", id))!.plan).toEqual(view.plan);
+    expect((await getGroup(db, "cleo", id))!.plan).toEqual(view.plan);
+  });
+
+  it("follows a limit the moment someone changes it", async () => {
+    const db = await createTestDb();
+    const id = await household(db);
+    must(await saveGroupAnswers(db, "ben", id, said({ concerns: ["BURGLARY"] })));
+    await customerWithPreferences(db, "cleo", { hardConstraints: ["NO_EXTERIOR_CAMERAS"] });
+    const { limits, plan } = (await getGroup(db, "anna", id))!;
+    expect(limits).toContain("NO_EXTERIOR_CAMERAS");
+    expect(limits).not.toContain("NO_AUTO_POLICE_SHARING");
+    expect(plan!.findings[0]!.excluded.map((e) => e.key)).toContain("LOCAL_DOORBELL_CAMERA");
+  });
+
+  it("never shows a member another's answers, whose limit it is, or anything from their own plans", async () => {
+    const db = await createTestDb();
+    const id = await household(db);
+    const own = await createEnvironment(db, "ben", { type: "HOME", name: "Bens Geheimnis", area: null });
+    must(await createAssessment(db, "ben", answers(own.id, { concerns: ["COERCION"], threats: ["SPECIFIC_PERSON"], upcoming: "ausziehen" })));
+    must(await saveGroupAnswers(db, "ben", id, said({ concerns: ["HAZARD"] })));
+    must(await saveGroupAnswers(db, "cleo", id, said({ exposures: ["LATE_ALONE"] })));
+
+    const view = (await getGroup(db, "anna", id))!;
+    expect(view.me).toEqual({ name: "Anna", answers: null });
+    expect(view.members).toEqual([
+      { name: "Anna", me: true, answered: false },
+      { name: "Ben", me: false, answered: true },
+      { name: "Cleo", me: false, answered: true },
+    ]);
+    const seen = JSON.stringify(view);
+    for (const secret of ["COERCION", "Geheimnis", "ausziehen", "specific person", '"ben"', '"cleo"']) {
+      expect(seen, secret).not.toContain(secret);
+    }
+    // The plan itself names nobody: reasons carry no member's name.
+    expect(JSON.stringify(view.plan)).not.toMatch(/Anna|Ben|Cleo/);
+    expect(view.plan!.findings.map((f) => f.concern).sort()).toEqual(["ARRIVING_AT_NIGHT", "HAZARD"]);
+  });
+
+  it("opens to its members only", async () => {
+    const db = await createTestDb();
+    const id = await household(db);
+    await customerWithPreferences(db, "eve");
+    expect(await getGroup(db, "eve", id)).toBeNull();
+    expect(await listGroups(db, "eve")).toEqual([]);
+    expect((await saveGroupAnswers(db, "eve", id, said())).success).toBe(false);
+    expect((await inviteToGroup(db, "eve", id)).success).toBe(false);
+    const token = must(await inviteToGroup(db, "anna", id));
+    expect((await withdrawInvite(db, "eve", id, token)).success).toBe(false);
+    expect((await leaveGroup(db, "eve", id, true)).success).toBe(false);
+    expect((await listGroups(db, "ben")).map((g) => g.name)).toEqual(["Our flat"]);
+  });
+});
+
+describe("an invitation", () => {
+  it("lets one person in, once, and not after it is withdrawn or has run out", async () => {
+    const db = await createTestDb();
+    const id = await household(db);
+    for (const sub of ["dan", "eve"]) await customerWithPreferences(db, sub);
+
+    const used = must(await inviteToGroup(db, "ben", id));
+    expect(await readInvite(db, "dan", used)).toMatchObject({ group: "Our flat", invitedBy: "Ben", member: false });
+    // Someone already in opens it: it stays good for the person it is for.
+    must(await joinGroup(db, "cleo", used, "Cleo"));
+    must(await joinGroup(db, "dan", used, "Dan"));
+    expect((await joinGroup(db, "eve", used, "Eve")).success).toBe(false);
+
+    const withdrawn = must(await inviteToGroup(db, "ben", id));
+    must(await withdrawInvite(db, "anna", id, withdrawn));
+    expect((await joinGroup(db, "eve", withdrawn, "Eve")).success).toBe(false);
+
+    const old = must(await inviteToGroup(db, "ben", id));
+    await db.update(groupInvites).set({ expiresAt: new Date(Date.now() - 1000) }).where(eq(groupInvites.token, old));
+    expect(await readInvite(db, "eve", old)).toBeNull();
+    expect((await joinGroup(db, "eve", old, "Eve")).success).toBe(false);
+    expect((await getGroup(db, "anna", id))!.members.map((m) => m.name)).toEqual(["Anna", "Ben", "Cleo", "Dan"]);
+  });
+
+  it("asks for the person's limits before they can join", async () => {
+    const db = await createTestDb();
+    const id = await household(db);
+    const token = must(await inviteToGroup(db, "anna", id));
+    expect(await joinGroup(db, "new", token, "New")).toEqual({ success: false, error: "Set your safety preferences first" });
+    await customerWithPreferences(db, "new");
+    must(await joinGroup(db, "new", token, "New"));
+  });
+
+  it("stops at the size a household can have, open invitations included", async () => {
+    const db = await createTestDb();
+    const id = await household(db);
+    for (let i = 0; i < 9; i++) must(await inviteToGroup(db, "anna", id));
+    expect((await inviteToGroup(db, "anna", id)).success).toBe(false);
+  });
+});
+
+describe("leaving", () => {
+  it("takes the person's part out of the plan, and along as a plan of their own", async () => {
+    const db = await createTestDb();
+    const id = await household(db);
+    must(await saveGroupAnswers(db, "anna", id, said({ concerns: ["HAZARD"] })));
+    must(await saveGroupAnswers(db, "ben", id, said({ concerns: ["BURGLARY"] })));
+    const invite = must(await inviteToGroup(db, "ben", id));
+
+    const kept = must(await leaveGroup(db, "ben", id, true));
+    const own = (await getAssessment(db, "ben", kept!))!;
+    expect(own).toMatchObject({ concerns: ["BURGLARY"], environment: { name: "Our flat", type: "HOME" } });
+    expect(JSON.stringify(own)).not.toContain("HAZARD");
+    expect(own.plan.constraints).toEqual(["NO_CLOUD_VIDEO"]);
+
+    const left = (await getGroup(db, "anna", id))!;
+    expect(left.members.map((m) => m.name)).toEqual(["Anna", "Cleo"]);
+    expect(left.plan!.findings.map((f) => f.concern)).toEqual(["HAZARD"]);
+    expect(left.limits).not.toContain("NO_CLOUD_VIDEO");
+    expect(await getGroup(db, "ben", id)).toBeNull();
+    expect(await db.select().from(groupMembers).where(eq(groupMembers.sub, "ben"))).toEqual([]);
+    // Nobody can still come in on the word of someone who has left.
+    expect((await joinGroup(db, "ben", invite, "Ben")).success).toBe(false);
+  });
+
+  it("keeps nothing when asked to, and the last one out ends the group", async () => {
+    const db = await createTestDb();
+    const id = await household(db);
+    must(await saveGroupAnswers(db, "ben", id, said({ concerns: ["BURGLARY"] })));
+    for (const sub of ["ben", "cleo", "anna"]) expect(must(await leaveGroup(db, sub, id, false))).toBeNull();
+    expect(await db.select().from(assessments)).toEqual([]);
+    expect(await db.select().from(groups)).toEqual([]);
+    expect(await db.select().from(groupInvites)).toEqual([]);
+  });
+});

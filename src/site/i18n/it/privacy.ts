@@ -32,6 +32,11 @@ export const PRIVACY_IT: SitePage = {
           "Tu",
         ],
         [
+          "Piani che condividi",
+          "Il nome della famiglia, il nome che usi al suo interno e ciò che vi indichi. Gli inviti aperti restano finché non vengono usati o ritirati, e valgono al massimo sette giorni. Se esci, la tua parte viene cancellata subito.",
+          "Gli altri vedono il piano e i limiti che rispetta, mai di chi è una risposta o un limite. In una famiglia piccola spesso si può indovinare.",
+        ],
+        [
           "Prenotazioni",
           "Il servizio, l'ora, il quartiere e il punto d'incontro, le tue note, i messaggi della prenotazione, il rapporto e la tua valutazione.",
           "Tu, le Operazioni e il Protector; il punto d'incontro solo dopo che ha accettato",
@@ -97,7 +102,7 @@ export const PRIVACY_IT: SitePage = {
       anchor: "where",
       paragraphs: [
         "Ciò che {brand} conserva si trova nella sua banca dati, su un server che gestisce in Germania, mai presso un'azienda di telecamere, di allarmi o di pubblicità.",
-        "Puoi cancellare il tuo account, e con esso come accedi, in «Il tuo account». Cancellare da solo i dati che contiene non è ancora possibile. Finché non lo sarà, scrivi a cato@orangecat.ch e una persona li cancella.",
+        "Puoi cancellare il tuo account, e con esso come accedi, in «Il tuo account». Ciò che hai messo in un piano condiviso viene cancellato quando esci da quel piano, quindi esci prima. Cancellare da solo gli altri dati non è ancora possibile. Finché non lo sarà, scrivi a cato@orangecat.ch e una persona li cancella.",
       ],
     },
   ],

@@ -13,6 +13,7 @@ import {
   THREAT_KEYS,
 } from "@/config/assessment";
 import { ENVIRONMENT_LIMITS, PLACE_TYPE_KEYS } from "@/config/environments";
+import { GROUP_LIMITS, OPEN_GROUP_KIND_KEYS } from "@/config/groups";
 import {
   AXIS_KEYS,
   AXIS_LEANS,
@@ -219,6 +220,23 @@ export const assessmentInput = z.object({
 });
 export type AssessmentInput = z.infer<typeof assessmentInput>;
 
+/** What a member puts in for a group they share a plan with: the same
+ * questions, about the group's place. */
+export const groupAnswersInput = assessmentInput.omit({
+  environmentId: true,
+  protecting: true,
+});
+
+/** The name the others in a group see. */
+export const groupMemberName = required(GROUP_LIMITS.memberNameMax);
+
+export const groupInput = z.object({
+  kind: z.enum(OPEN_GROUP_KIND_KEYS),
+  name: required(GROUP_LIMITS.nameMax),
+  memberName: groupMemberName,
+});
+export type GroupInput = z.infer<typeof groupInput>;
+
 export const idInput = z.uuid();
 
 export const threadMessageInput = z.object({
@@ -325,6 +343,7 @@ export const FIELD_LABELS: Record<string, string> = {
   notes: "Notes",
   preferredName: "Name to use",
   displayName: "Name shown to customers",
+  memberName: "Your name here",
   bio: "About you",
   experienceYears: "Years of relevant experience",
   languages: "Languages",
