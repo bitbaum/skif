@@ -11,6 +11,7 @@ import { PAGES_FR } from "./i18n/fr";
 import { PAGES_IT } from "./i18n/it";
 import { joinPage } from "./join";
 import { methodPage } from "./method";
+import { withPlaceMethod } from "./place-method";
 import { privacyPage } from "./privacy";
 import { protectorsPage } from "./protectors";
 
@@ -30,5 +31,6 @@ export const PAGE_TRANSLATIONS: Readonly<Record<Exclude<Locale, "en">, Partial<R
 };
 
 export function pageIn(name: PageName, locale: Locale): SitePage {
-  return fillBrand((locale === "en" ? undefined : PAGE_TRANSLATIONS[locale][name]) ?? ENGLISH_PAGES[name]());
+  const page = (locale === "en" ? undefined : PAGE_TRANSLATIONS[locale][name]) ?? ENGLISH_PAGES[name]();
+  return fillBrand(name === "method" ? withPlaceMethod(page, locale) : page);
 }

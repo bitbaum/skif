@@ -48,7 +48,7 @@ type Choice = Partial<Record<PlaceMeasureKey, "today" | "wanted">>;
  * travels with the request and nothing is asked twice.
  */
 export function PlaceCheck({ words, message }: { words: PlaceCheckWords; message: ReactNode }) {
-  const [kind, setKind] = useState<PlaceKind>("ward");
+  const [kind, setKind] = useState<PlaceKind>("night");
   const [choice, setChoice] = useState<Choice>({});
   const [often, setOften] = useState<HowOften>("weekly");
   const [showAll, setShowAll] = useState(false);

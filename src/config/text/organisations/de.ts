@@ -2,10 +2,10 @@ import type { OrganisationWords } from "./types";
 
 export const DE: OrganisationWords = {
   name: "Für Organisationen",
-  description: "Notaufnahmen, Clubs, Anlässe, Läden, Heime, Wohnhäuser: sieh, was deine Massnahmen bewirken und was sie den Leuten nehmen, und frag nach einem kostenlosen Pilotversuch.",
+  description: "Clubs, Anlässe, Unterkünfte, Spitäler, Heime, Läden, Wohnhäuser: sieh, was deine Massnahmen bewirken und was sie den Leuten nehmen, und frag nach einem kostenlosen Pilotversuch.",
   hero: {
-    statement: "Weniger Verletzte. So wenig Freiheitsverlust wie möglich. Gezählt.",
-    lead: "Eine Sicherheitsfirma verkauft Stunden, eine Kamerafirma verkauft Kameras. {brand} beginnt bei dem, was ihr heute macht, vereinbart mit euch, welche Zahlen wichtig sind, und sagt vorher, was jeder Schritt verändern wird. Dann zählt jemand, und wir vergleichen.",
+    statement: "Weniger Verletzte. Weniger, die wegbleiben. Gezählt.",
+    lead: "Gäste, die nicht mehr kommen, und Personal, das keine Nachtschicht mehr macht: Auch das ist ein Schaden. Eine Sicherheitsfirma verkauft Stunden, eine Kamerafirma verkauft Kameras. {brand} beginnt bei dem, was ihr heute macht, sagt vorher, was jeder Schritt verändern wird und was er den Leuten nimmt, und dann zählt jemand.",
     check: "Deinen Ort prüfen",
     ask: "Kostenlosen Pilotversuch anfragen",
   },
@@ -14,6 +14,7 @@ export const DE: OrganisationWords = {
     night: { name: "Club oder Bar", moment: "Zwei Uhr nachts, ein Schubser an der Bar, und die Tür muss in einer Sekunde entscheiden.", own: "wie viele Gäste verletzt wurden, von anderen Gästen oder von der Tür." },
     event: { name: "Anlass", moment: "Zehntausend Leute, ein Ausgang, den alle kennen, und es fängt an zu regnen.", own: "wie lange es dauert, bis Hilfe bei jemandem ist." },
     shop: { name: "Laden oder Schalter", moment: "Ladenschluss, eine Person allein an der Kasse, und jemand, der nicht gehen will.", own: "wie viele von eurem Personal Angst vor einer Schicht haben." },
+    shelter: { name: "Gemeinschafts\u00ADunterkunft", moment: "Vierzig Leute, zwei Küchen, eine Nachtwache, und die Post bringt schlechte Nachrichten.", own: "wie viele sich im eigenen Zimmer sicher fühlen." },
     care: { name: "Heim", moment: "Eine Bewohnerin hat nachts Angst und schlägt nach der Person, die ihr hilft.", own: "wie oft jemand festgebunden, eingeschlossen oder mit Medikamenten ruhiggestellt wird." },
     housing: { name: "Wohnhaus und Quartier", moment: "Die Lampe bei den Velos ist seit Monaten kaputt, also machen die Leute einen Umweg.", own: "welche Orte die Leute nach dem Eindunkeln meiden." },
   },
@@ -53,7 +54,7 @@ export const DE: OrganisationWords = {
   howOften: { daily: "Jeden Tag", weekly: "Jede Woche", monthly: "Jeden Monat", rarely: "Seltener" },
   numbers: {
     hurt: { name: "Verletzte", how: "Wie viele Behandlung brauchten. Nicht, wie viele Meldungen geschrieben wurden: Ein Team, das seinen Meldungen vertraut, schreibt mehr davon." },
-    feltSafe: { name: "Wer sich sicher fühlt", how: "Gäste, Patienten und Personal werden gefragt, immer mit derselben Frage." },
+    feltSafe: { name: "Wer sich sicher fühlt", how: "Gäste, Patienten und Personal werden gefragt, immer dieselben zwei Fragen: Fühlst du dich hier sicher, und was meidest du, weil du es nicht tust?" },
     givenUp: { name: "Genommene Freiheit", how: "Wie oft jemand durchsucht, weggeschickt, festgehalten oder eingeschlossen wurde." },
     // \u00AD: where a narrow phone may break the word.
     watched: { name: "Aufge\u00ADnommene Stunden", how: "Stunden, in denen man Menschen auf einer Aufnahme erkennen kann." },
@@ -184,7 +185,7 @@ export const DE: OrganisationWords = {
     title: "Safety oder Security?",
     body: "Auf Deutsch gibt es dafür nur ein Wort: Sicherheit. Das passt uns gut. Menschen werden von jemandem verletzt, der es will, aber auch durch einen Sturz, durch Panik, durch eine Krankheit, und manchmal durch den Schutz selbst. Wir zählen alles.",
   },
-  now: { title: "Was ihr heute schon kostenlos nutzen könnt", plan: "Ein Sicherheitsplan für euren Ort", protest: "Eine Demonstration kommt vorbei: die Checkliste", courses: "Kurse für euer Team" },
+  now: { title: "Was ihr heute schon kostenlos nutzen könnt", zurich: "Zürich in Zahlen: wo Menschen verletzt werden und was sie meiden", plan: "Ein Sicherheitsplan für euren Ort", protest: "Eine Demonstration kommt vorbei: die Checkliste", courses: "Kurse für euer Team" },
   form: {
     eyebrow: "Der Pilotversuch",
     title: "Nach einem kostenlosen Pilotversuch fragen",

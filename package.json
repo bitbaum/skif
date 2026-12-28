@@ -13,7 +13,8 @@
     "verify": "pnpm type-check && pnpm lint && design-tokens-brand-check && pnpm test && pnpm build",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.mts",
-    "db:local": "pglite-server --db=.data/pglite --port=5433"
+    "db:local": "pglite-server --db=.data/pglite --port=5433",
+    "figures:zurich": "tsx scripts/zurich-figures.mts"
   },
   "dependencies": {
     "@better-auth/passkey": "^1.7.15",
@@ -65,7 +66,7 @@
   "bitbaum": {
     "brand": {
       "file": "src/config/brand.ts",
-      "baseline": 391
+      "baseline": 386
     }
   }
 }

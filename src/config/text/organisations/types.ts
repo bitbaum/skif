@@ -54,7 +54,7 @@ export type OrganisationWords = {
   ownLead: string;
   steps: { title: string; items: readonly { term: string; detail: string }[] };
   word: { title: string; body: string };
-  now: { title: string; plan: string; protest: string; courses: string };
+  now: { title: string; zurich: string; plan: string; protest: string; courses: string };
   form: {
     eyebrow: string;
     title: string;

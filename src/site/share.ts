@@ -24,6 +24,7 @@ import { complainWords } from "@/config/text/complain";
 import { checklistWords } from "@/config/text/checklists";
 import { fieldWords } from "@/config/text/fields";
 import { organisationWords } from "@/config/text/organisations";
+import { zurichWords } from "@/config/text/zurich";
 import { safetyWords } from "@/config/text/safety";
 import { DEFAULT_LOCALE, LOCALE_TAGS, LOCALES, localizedPath, type Locale } from "@/i18n/locales";
 import { BLOG_POSTS } from "./blog";
@@ -85,6 +86,7 @@ export function shareCards(locale: Locale = DEFAULT_LOCALE): ShareCard[] {
     },
     fromSitePage("/protectors", pageIn("protectors", locale), words.menu.protectors.blurb, "doorway"),
     { path: "/business", title: organisationWords(locale).name, description: organisationWords(locale).description, eyebrow: organisationWords(locale).name, headline: organisationWords(locale).hero.statement, photo: "tramStop" },
+    { path: "/zurich", title: zurichWords(locale).name, description: zurichWords(locale).description, eyebrow: words.menu.library.label, headline: zurichWords(locale).hero.statement, photo: "zurichTram" },
     fromSitePage("/join", pageIn("join", locale), words.menu.academy.teach.note, "parkour"),
     fromSitePage("/method", pageIn("method", locale), words.menu.library.method.note),
     fromSitePage("/privacy", pageIn("privacy", locale), words.footer.privacy),

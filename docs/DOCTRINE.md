@@ -144,6 +144,49 @@ The booking app is easy to copy. What is not:
   reliability, feeling of safety measured separately, weighted with context, so
   one angry, legitimately-removed guest cannot end a career.
 
+## First principles: what safety is for
+
+Decided 2026-12-28.
+
+**The question Skif asks everybody: "What would you do if it were safe?"** A
+person, a family, a club, a hospital, a street. The answer is what safety is
+for, and it is never "nothing".
+
+**Harm alone is the wrong number.** It also falls when people stop living. In
+England in 1971, 80 % of children of seven and eight went to school without an
+adult; in 1990, 9 % did. The main reason parents gave was traffic
+([Hillman and Adams](https://journals.uc.edu/index.php/cye/article/view/7506)).
+A cell has no traffic at all.
+
+**"Feels safe" alone is the wrong number too.** Of all countries asked in 2025,
+the United Arab Emirates and Singapore came first
+([Gallup](https://news.gallup.com/poll/716918/global-safety-people-feel-secure-despite-national-concerns)).
+People can feel safe where much is forbidden and watched.
+
+**What counts: people do more, and fewer get hurt.** Seen that way safety and
+freedom pull in the same direction, and staying at home is a cost, not a
+success. So we always ask what people avoid, beside whether they feel safe.
+
+**Where harm comes from.** It needs a danger, somebody within its reach, and
+nothing and nobody in between in time. So there are five kinds of help, and
+the order matters:
+
+1. Less danger at the source.
+2. Something in between: light, knowledge, skill, a plan.
+3. Somebody who comes.
+4. Somebody who stays afterwards, until it is put right.
+5. Staying away. It costs whoever sells it nothing and the person everything,
+   so it is the last answer and never a silent one.
+
+**Why this is badly served today.** Guards are paid by the hour and cameras by
+the piece, whether or not anybody is safer. Whoever decides is often not the
+one who gives up the freedom. Nobody says beforehand what a measure will do,
+so nobody can be wrong. Skif's answer to each: a fixed price, the price in
+freedom written beside every measure, and a forecast that is compared.
+
+**Nobody pays for somebody else's safety with their own.** A measure that only
+moves the danger next door has failed, also when the customer is satisfied.
+
 ## A place: six numbers, said beforehand, counted afterwards
 
 Decided 2026-12-28. How Skif works for an organisation, a building or a

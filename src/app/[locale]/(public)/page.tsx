@@ -26,6 +26,27 @@ export default async function Home({ params }: { params: LocaleParams }) {
     <>
       <PageHero eyebrow={HOME.eyebrow} statement={HOME.statement} lead={HOME.lead} actions={HOME.actions} photo={PHOTOS.nightStreet} />
 
+      <section id="start" aria-labelledby="start-title" className="scroll-mt-20 border-b border-subtle bg-surface-raised">
+        <div className={`${SHELL} grid gap-8 py-16 lg:grid-cols-12 lg:gap-16`}>
+          <h2 id="start-title" className="font-heading text-3xl font-semibold tracking-display text-fg-primary sm:text-4xl lg:col-span-4">
+            {HOME.wishesTitle}
+          </h2>
+          <ul className="grid sm:grid-cols-2 sm:gap-x-10 lg:col-span-8">
+            {HOME.wishes.map((wish) => (
+              <li key={wish.href} className="border-t border-subtle">
+                <Link
+                  href={wish.href}
+                  className="flex h-full min-h-14 items-center justify-between gap-4 py-4 text-lg text-fg-primary hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {wish.label}
+                  <span aria-hidden>→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section id="check" aria-labelledby="check-title" className={`${SHELL} scroll-mt-20 py-20`}>
         <SectionIntro id="check-title" eyebrow={QUICK_CHECK.eyebrow} title={QUICK_CHECK.title} lede={QUICK_CHECK.lede} />
         <QuickCheck />

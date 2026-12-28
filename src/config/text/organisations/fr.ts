@@ -2,10 +2,10 @@ import type { OrganisationWords } from "./types";
 
 export const FR: OrganisationWords = {
   name: "Pour les organisations",
-  description: "Urgences, clubs, événements, magasins, foyers, immeubles : voyez ce que font vos mesures, ce qu'elles prennent aux gens, et demandez un essai gratuit.",
+  description: "Clubs, événements, hébergements, hôpitaux, foyers, magasins, immeubles : voyez ce que font vos mesures, ce qu'elles prennent aux gens, et demandez un essai gratuit.",
   hero: {
-    statement: "Moins de blessés. Le moins de liberté perdue. Et compté.",
-    lead: "Une société de gardiennage vend des heures, un fabricant de caméras vend des caméras. {brand} part de ce que vous faites aujourd'hui, convient avec vous des chiffres qui comptent, et dit à l'avance ce que chaque mesure changera. Puis quelqu'un compte, et nous comparons.",
+    statement: "Moins de blessés. Moins de gens qui renoncent à venir. Et compté.",
+    lead: "Des clients qui ne viennent plus, des employés qui refusent le service de nuit : c'est aussi un dommage. Une société de gardiennage vend des heures, un fabricant de caméras vend des caméras. {brand} part de ce que vous faites aujourd'hui, dit à l'avance ce que chaque mesure changera et ce qu'elle prend aux gens, puis quelqu'un compte.",
     check: "Examiner votre lieu",
     ask: "Demander un essai gratuit",
   },
@@ -14,6 +14,7 @@ export const FR: OrganisationWords = {
     night: { name: "Club ou bar", moment: "Deux heures du matin, une bousculade au bar, et la porte doit décider en une seconde.", own: "combien de clients ont été blessés, par d'autres clients ou par la porte." },
     event: { name: "Événement", moment: "Dix mille personnes, une seule sortie que tout le monde connaît, et il commence à pleuvoir.", own: "le temps qu'il faut pour que de l'aide arrive auprès de quelqu'un." },
     shop: { name: "Magasin ou guichet", moment: "L'heure de fermer, une personne seule à la caisse, et quelqu'un qui ne veut pas partir.", own: "combien de vos employés ont peur d'un service." },
+    shelter: { name: "Hébergement collectif", moment: "Quarante personnes, deux cuisines, un veilleur de nuit, et le courrier apporte une mauvaise nouvelle.", own: "combien de personnes se sentent en sécurité dans leur propre chambre." },
     care: { name: "Foyer ou EMS", moment: "Une résidente a peur la nuit et frappe la personne qui l'aide.", own: "combien de fois quelqu'un est attaché, enfermé ou calmé par des médicaments." },
     housing: { name: "Immeuble et quartier", moment: "La lampe près des vélos est cassée depuis des mois, alors les gens font un détour.", own: "les endroits que les gens évitent la nuit." },
   },
@@ -53,7 +54,7 @@ export const FR: OrganisationWords = {
   howOften: { daily: "Chaque jour", weekly: "Chaque semaine", monthly: "Chaque mois", rarely: "Plus rarement" },
   numbers: {
     hurt: { name: "Personnes blessées", how: "Combien ont eu besoin de soins. Pas combien de rapports ont été écrits : une équipe qui a confiance en écrit davantage." },
-    feltSafe: { name: "Se sentir en sécurité", how: "On demande aux clients, aux patients et au personnel, toujours avec la même question." },
+    feltSafe: { name: "Se sentir en sécurité", how: "On demande aux clients, aux patients et au personnel, toujours les deux mêmes questions : vous sentez-vous en sécurité ici, et qu'évitez-vous parce que ce n'est pas le cas ?" },
     givenUp: { name: "Liberté prise", how: "Combien de fois quelqu'un a été fouillé, renvoyé, maintenu ou enfermé." },
     watched: { name: "Heures enregistrées", how: "Les heures où l'on peut reconnaître les gens sur un enregistrement." },
     putRight: { name: "Réparé", how: "Parmi les personnes blessées, combien disent que cela a été réparé." },
@@ -183,7 +184,7 @@ export const FR: OrganisationWords = {
     title: "Sûreté ou sécurité ?",
     body: "La sûreté protège de quelqu'un qui veut faire du mal. Mais on est aussi blessé par une chute, par la panique, par une maladie, et parfois par la protection elle-même. Nous utilisons donc un seul mot, sécurité, et nous comptons tout.",
   },
-  now: { title: "Ce que vous pouvez utiliser dès aujourd'hui, gratuitement", plan: "Un plan de sécurité pour votre lieu", protest: "Une manifestation passe : la liste", courses: "Des cours pour votre équipe" },
+  now: { title: "Ce que vous pouvez utiliser dès aujourd'hui, gratuitement", zurich: "Zurich en chiffres : où des gens sont blessés, et ce qu'ils évitent", plan: "Un plan de sécurité pour votre lieu", protest: "Une manifestation passe : la liste", courses: "Des cours pour votre équipe" },
   form: {
     eyebrow: "L'essai",
     title: "Demander un essai gratuit",

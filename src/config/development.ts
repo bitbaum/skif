@@ -49,7 +49,8 @@ export const PUBLIC_DEVELOPMENT: DevelopmentProfile = {
       progress: null,
       targetDate: null,
       milestones: [
-        "An emergency ward and a club first, because there it shows soonest whether something helps.",
+        "A few clubs and bars close to each other first: together they learn soonest whether something helps.",
+        "Then events, shared accommodation and a hospital emergency department.",
         "Every result is published on the page for organisations, the bad ones too.",
       ],
     },
@@ -67,7 +68,15 @@ export const PUBLIC_DEVELOPMENT: DevelopmentProfile = {
   changelog: [
     {
       date: "2026-12-28",
-      done: "A new page for organisations: emergency wards, clubs, events, shops, care homes, housing. Tick what you do today and what you would try, and see what research says it does to six numbers, from people hurt to freedom taken. Cameras, for example, have not been shown to reduce violence. You can ask for a free pilot from the same page: we write down what each step should change before it starts, and compare afterwards.",
+      done: "Zürich in numbers, a new page: where people get hurt, which places they avoid at night, and what the numbers leave out. It uses the city's and the canton's own data. Nearly half the residents avoid certain streets or places at night, more than in 2019. Two of the twelve districts have four in ten cases of violence, and most of the places open after midnight.",
+    },
+    {
+      date: "2026-12-28",
+      done: "The front page now begins with a different question: what would you do if it were safe? Pick it there, from walking home at midnight to letting your child go alone, and start with the smallest step that helps. The page on the method now also explains how a place is measured.",
+    },
+    {
+      date: "2026-12-28",
+      done: "A new page for organisations: hospital emergency departments, clubs, events, shops, care homes, housing. Tick what you do today and what you would try, and see what research says it does to six numbers, from people hurt to freedom taken. Cameras, for example, have not been shown to reduce violence. You can ask for a free pilot from the same page: we write down what each step should change before it starts, and compare afterwards.",
     },
     {
       date: "2026-12-28",

@@ -9,6 +9,8 @@
  * never retyped here.
  */
 
+import { brand } from "@/config/brand";
+import { fillBrand } from "@/config/brand-fill";
 import type { Locale } from "@/i18n/locales";
 import { wordsFor } from "./text";
 
@@ -68,13 +70,14 @@ export function siteText(locale: Locale) {
       key: "LIBRARY",
       label: m.library.label,
       href: "/library",
-      covers: ["library", "safety", "guides", "research", "method"],
+      covers: ["library", "safety", "guides", "research", "zurich", "method"],
       blurb: m.library.blurb,
       links: [
         { href: "/library", ...m.library.fields },
         { href: "/guides", ...m.library.guides },
         { href: "/research/science-of-safety", ...m.library.science },
         { href: "/research/protective-methods", ...m.library.methods },
+        { href: "/zurich", ...m.library.zurich },
         { href: "/method", ...m.library.method },
       ],
       featured: { href: "/guides/self-defence-ladder", label: m.library.featured, photo: "parkour" },
@@ -135,12 +138,24 @@ export function siteText(locale: Locale) {
     ACCOUNT: w.account,
     ACADEMY_HERO: w.academyHero,
     HOME: {
-      eyebrow: `Skif · ${PLACE} · ${w.stage}`,
+      eyebrow: `${brand.name} · ${PLACE} · ${w.stage}`,
       statement: w.home.statement,
-      lead: [w.home.lead],
+      lead: [fillBrand(w.home.lead)],
       actions: [
         { href: "/act", label: w.home.act },
         { href: "/library", label: w.home.understand },
+      ],
+      /** What people would do if it were safe, each with where to begin. */
+      wishesTitle: w.home.wishesTitle,
+      wishes: [
+        { href: "/act/night-out", label: w.home.wishes.night },
+        { href: "/guides/childrens-safety", label: w.home.wishes.child },
+        { href: "/act/party-or-festival", label: w.home.wishes.festival },
+        { href: "/act/before-a-swim", label: w.home.wishes.swim },
+        { href: "/act/before-you-travel", label: w.home.wishes.travel },
+        { href: "/act/is-this-a-scam", label: w.home.wishes.message },
+        { href: "/act/protest-near-my-shop", label: w.home.wishes.shop },
+        { href: "/business", label: w.home.wishes.bar },
       ],
       business: w.home.business,
       pathsLabel: w.home.pathsLabel,
