@@ -176,7 +176,7 @@ export const EN: OrganisationWords = {
       { term: "We agree on what counts", detail: "The six numbers, and the one that matters most at your place. Your staff and the people you serve have a say." },
       { term: "We say it beforehand", detail: "For each measure, in writing: what it should change, by how much, and what it takes from people." },
       { term: "Somebody counts", detail: "You, or somebody independent. Counts only, never who was hurt or by whom." },
-      { term: "We compare", detail: "What we said against what happened. What does not work goes." },
+      { term: "We compare", detail: "What we said against what happened. A place that asks after its worst months often gets better by itself, so we also look at places that changed nothing. What does not work goes." },
     ],
   },
   word: {

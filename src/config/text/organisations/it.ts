@@ -176,7 +176,7 @@ export const IT: OrganisationWords = {
       { term: "Concordiamo che cosa conta", detail: "I sei numeri, e quello che da voi conta di più. Il vostro personale e le persone per cui ci siete dicono la loro." },
       { term: "Lo diciamo prima", detail: "Per ogni misura, per iscritto: che cosa deve cambiare, di quanto, e che cosa toglie alle persone." },
       { term: "Qualcuno conta", detail: "Voi, o qualcuno di indipendente. Solo numeri, mai chi è stato ferito o da chi." },
-      { term: "Confrontiamo", detail: "Ciò che abbiamo detto con ciò che è successo. Quello che non funziona se ne va." },
+      { term: "Confrontiamo", detail: "Ciò che abbiamo detto con ciò che è successo. Un luogo che chiede dopo i suoi mesi peggiori spesso migliora da solo, perciò guardiamo anche luoghi che non hanno cambiato nulla. Quello che non funziona se ne va." },
     ],
   },
   word: {

@@ -176,7 +176,7 @@ export const FR: OrganisationWords = {
       { term: "Nous convenons de ce qui compte", detail: "Les six chiffres, et celui qui compte le plus chez vous. Votre personnel et les gens pour qui vous êtes là ont leur mot à dire." },
       { term: "Nous le disons à l'avance", detail: "Pour chaque mesure, par écrit : ce qu'elle doit changer, de combien, et ce qu'elle prend aux gens." },
       { term: "Quelqu'un compte", detail: "Vous, ou quelqu'un d'indépendant. Des nombres seulement, jamais qui a été blessé ni par qui." },
-      { term: "Nous comparons", detail: "Ce que nous avons dit et ce qui s'est passé. Ce qui ne marche pas s'en va." },
+      { term: "Nous comparons", detail: "Ce que nous avons dit et ce qui s'est passé. Un lieu qui demande après ses pires mois va souvent mieux tout seul, alors nous regardons aussi des lieux qui n'ont rien changé. Ce qui ne marche pas s'en va." },
     ],
   },
   word: {

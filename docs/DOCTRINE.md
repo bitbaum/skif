@@ -173,6 +173,9 @@ cameras gets them, with what they take from people written beside them.
    was hurt or by whom.
 6. **Compare.** Kept, better, missed, or too early to say. A few cases more or
    less are chance, and the comparison says so (`src/domain/forecast.ts`).
+   Chance is not the only trap: a place asks after its worst months and then
+   gets better by itself. So a year before is counted where records exist, and
+   places that changed nothing are looked at beside it.
 
 **People hurt are counted, never reports.** A team that trusts its reports
 writes more of them; paying for fewer reports pays for silence.

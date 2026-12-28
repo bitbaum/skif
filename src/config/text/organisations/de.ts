@@ -176,7 +176,7 @@ export const DE: OrganisationWords = {
       { term: "Wir vereinbaren, was zählt", detail: "Die sechs Zahlen, und die eine, die bei euch am wichtigsten ist. Euer Personal und die Leute, für die ihr da seid, reden mit." },
       { term: "Wir sagen es vorher", detail: "Für jede Massnahme schriftlich: was sie verändern soll, wie stark, und was sie den Leuten nimmt." },
       { term: "Jemand zählt", detail: "Ihr, oder jemand Unabhängiges. Nur Zahlen, nie wer verletzt wurde oder von wem." },
-      { term: "Wir vergleichen", detail: "Was wir gesagt haben mit dem, was geschah. Was nicht wirkt, geht weg." },
+      { term: "Wir vergleichen", detail: "Was wir gesagt haben mit dem, was geschah. Wer nach seinen schlimmsten Monaten fragt, bei dem wird es oft von selbst besser. Darum schauen wir auch auf Orte, die nichts geändert haben. Was nicht wirkt, geht weg." },
     ],
   },
   word: {
