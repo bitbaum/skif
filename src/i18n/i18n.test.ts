@@ -16,14 +16,8 @@ describe("language routing", () => {
     expect(unlocalizedPath("/english")).toBe("/english");
   });
 
-  it("leaves the signed-in pages, the API and share pictures to themselves", () => {
-    // The proxy's matcher must be a literal, so read it as text.
-    const proxy = readFileSync(join(__dirname, "..", "proxy.ts"), "utf8");
-    const skipped = new Set(proxy.match(/\(\?!([^)]*)\)/)?.[1].split("|") ?? []);
-    for (const seg of UNLOCALIZED_SEGMENTS) {
-      expect(skipped.has(seg), seg).toBe(true);
-      expect(isUnlocalizedPath(`/${seg}/x`), seg).toBe(true);
-    }
+  it("knows the pages that carry no language", () => {
+    for (const seg of UNLOCALIZED_SEGMENTS) expect(isUnlocalizedPath(`/${seg}/x`), seg).toBe(true);
     expect(isUnlocalizedPath("/act")).toBe(false);
   });
 

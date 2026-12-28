@@ -57,6 +57,10 @@ export const PUBLIC_DEVELOPMENT: DevelopmentProfile = {
   changelog: [
     {
       date: "2026-12-28",
+      done: "Open a link while signed out, and signing in now brings you back to that page: an invitation, a booking, your plan. Before, everyone landed on the same start page. The emails about your account have a proper design too.",
+    },
+    {
+      date: "2026-12-28",
       done: "A household can now take someone out of its shared plan, for example after they have moved out. Everyone else has to agree. Whoever is taken out is told, and keeps their answers as a plan of their own.",
     },
     {

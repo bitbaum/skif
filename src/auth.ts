@@ -22,8 +22,9 @@ import { createAuthMailer } from "@bitbaum/accountkit/auth/mail";
 import { isDeliverable } from "@bitbaum/accountkit/auth";
 import { getDb } from "@/db/client";
 import { authSite, skifAuthOptions } from "@/config/auth";
+import { renderAccountMail } from "@/domain/account-mail";
 
-export const authMail = createAuthMailer({ site: authSite() });
+export const authMail = createAuthMailer({ site: authSite(), render: renderAccountMail, codes: true });
 /** Whether account mail can be sent: recovery and sign-in links are offered only then. */
 export const mailConfigured = () => authMail.configured;
 
@@ -31,7 +32,7 @@ export const { GET, POST, getSession, sessionFor, authStatus, getAuth } = create
   skifAuthOptions({ mail: authMail, getDatabase: () => getDb() }),
 );
 
-export type SkifSession = { user: { id: string; name: string | null } };
+export type SkifSession = { user: { id: string; accountId: string; name: string | null; role: string } };
 
 /** The signed-in person as the rest of Skif reads them, or null. */
 export async function auth(): Promise<SkifSession | null> {
@@ -39,8 +40,10 @@ export async function auth(): Promise<SkifSession | null> {
   if (!session) return null;
   // A new account has no name until the person gives one; the address stands
   // in, unless it is the placeholder an OrangeCat sign-in carries.
-  const { name, email } = session.user;
-  return { user: { id: session.user.actorId, name: name || (isDeliverable(email) ? email : null) } };
+  const { id: accountId, name, email, role } = session.user;
+  return {
+    user: { id: session.user.actorId, accountId, name: name || (isDeliverable(email) ? email : null), role: role ?? "customer" },
+  };
 }
 
 /** End the session and go where the caller asked. */

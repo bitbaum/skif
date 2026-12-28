@@ -1,5 +1,7 @@
+import { renderMail } from "@bitbaum/mail-kit";
 import { z } from "zod";
-import { OPS_ALERT_COPY, OPS_ALERT_FOOTER } from "@/config/ops-alerts";
+import { MAIL_LOOK } from "@/config/mail-look";
+import { OPS_ALERT_COPY, OPS_ALERT_NOTE, OPS_ALERT_REASON } from "@/config/ops-alerts";
 
 /**
  * Operations alerts, composed without side effects. The only inputs are ids
@@ -99,22 +101,23 @@ export function opsLink(event: OpsAlertEvent, origin: string): string {
   return new URL(path, new URL(origin).origin).href;
 }
 
-const escapeHtml = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
 export function composeOpsAlert(
   event: OpsAlertEvent,
   { recipients, origin }: { recipients: string[]; origin: string },
 ): OpsAlert {
   const copy = OPS_ALERT_COPY[event.kind];
   const ref = alertReference(event);
-  const link = opsLink(event, origin);
-  const text = [copy.headline, "", `${copy.refLabel}: ${ref}`, `${copy.action}: ${link}`, "", OPS_ALERT_FOOTER].join("\n");
-  const html = [
-    `<p>${escapeHtml(copy.headline)}</p>`,
-    `<p>${escapeHtml(copy.refLabel)}: <strong>${escapeHtml(ref)}</strong></p>`,
-    `<p><a href="${escapeHtml(link)}">${escapeHtml(copy.action)}</a></p>`,
-    `<p><small>${escapeHtml(OPS_ALERT_FOOTER)}</small></p>`,
-  ].join("\n");
+  const { html, text } = renderMail(MAIL_LOOK, {
+    lang: "en",
+    preheader: copy.headline,
+    heading: copy.heading,
+    blocks: [
+      { type: "paragraph", text: copy.headline },
+      { type: "paragraph", text: `${copy.refLabel}: **${ref}**` },
+      { type: "button", label: copy.action, url: opsLink(event, origin) },
+      { type: "note", text: OPS_ALERT_NOTE },
+    ],
+    footer: { reason: OPS_ALERT_REASON, unsubscribe: null },
+  });
   return { to: recipients, subject: copy.subject(ref), text, html, idempotencyKey: opsAlertKey(event) };
 }

@@ -18,33 +18,76 @@ export const PUBLIC_ORIGIN_DEFAULT = PUBLIC_ORIGIN;
 
 export const OPS_ALERT_COPY: Record<
   OpsAlertKind,
-  { subject: (ref: string) => string; headline: string; action: string; refLabel: string }
+  { subject: (ref: string) => string; heading: string; headline: string; action: string; refLabel: string }
 > = {
   BOOKING_NEEDS_ASSIGNING: {
     subject: (ref) => `Skif: booking ${ref} needs a Protector`,
-    headline: "A customer has requested a booking that needs a Protector assigned.",
+    heading: "A booking needs a Protector",
+    headline: "A customer has asked for a booking, and nobody is assigned to it yet.",
     action: "Assign a Protector",
     refLabel: "Booking",
   },
   INCIDENT_FILED: {
     subject: (ref) => `Skif: incident filed on booking ${ref}`,
-    headline: "A Protector has filed an incident report that needs review.",
+    heading: "An incident was reported",
+    headline: "A Protector filed an incident report. It is waiting for your review.",
     action: "Review the incident",
     refLabel: "Booking",
   },
   PROTECTOR_APPLIED: {
     subject: (ref) => `Skif: Protector application ${ref}`,
-    headline: "Someone has applied to be a Protector, and the application is waiting for Operations.",
+    heading: "Someone wants to be a Protector",
+    headline: "Their application is waiting for your answer.",
     action: "Review the application",
     refLabel: "Application",
   },
   COMPLAINT_FILED: {
     subject: (ref) => `${brand.name}: complaint ${ref}`,
-    headline: "Someone has complained, and the complaint is waiting for Operations.",
+    heading: "Someone has complained",
+    headline: "They are waiting for an answer. Read what they wrote, then reply from the same page.",
     action: "Read the complaint",
     refLabel: "Complaint",
   },
 };
 
-export const OPS_ALERT_FOOTER =
-  "This alert deliberately carries no names, places or report text. Sign in to Skif to see the details.";
+/** Why the mail says so little. */
+export const OPS_ALERT_NOTE =
+  "No names, places or report text in this email, on purpose. You see them after signing in.";
+
+/** Why it arrived, and why there is no unsubscribe: the address is a setting of the service. */
+export const OPS_ALERT_REASON = `You get this because ${brand.name} sends its Operations alerts to this address.`;
+
+/** The mail that gives an account Operations (src/server/ops-access.ts). */
+export const OPS_ACCESS_MAIL = {
+  subject: `${brand.name}: open Operations for your account`,
+  heading: "Open Operations for your account",
+  lead: `Someone signed in to ${brand.name} asked to open Operations, where bookings, incidents and complaints are handled. If that was you, open this link in the browser where you are signed in.`,
+  action: "Open Operations",
+  note: "The link works for 20 minutes, and only for the account that asked. If it wasn't you, do nothing.",
+  reason: `You get this because ${brand.name} sends its Operations alerts to this address.`,
+} as const;
+
+/** The same step on the screen. */
+export const OPS_ACCESS_PAGE = {
+  ask: {
+    title: "Do you run this service?",
+    body: "We send a link to the address that gets the Operations alerts. Open it in this browser, and this account can open Operations from then on.",
+    action: "Email me the link",
+  },
+  sent: {
+    title: "Check your inbox",
+    body: "The link is on its way to the address that gets the Operations alerts. Open it in this browser within 20 minutes.",
+  },
+  confirm: {
+    title: "Open Operations for this account",
+    body: "This account will see other people's bookings, incidents and complaints, from now on and on every device where it is signed in.",
+    account: "You are signed in as",
+    action: "Open Operations",
+  },
+  invalid: {
+    title: "This link does not work here",
+    body: "It is older than 20 minutes, or another account asked for it. Ask for a new one from the account you want to use.",
+    action: "Go to Operations",
+  },
+  notSent: "The email could not be sent. Try again in a few minutes.",
+} as const;
