@@ -1,12 +1,20 @@
 import "server-only";
-import { randomBytes } from "node:crypto";
-import { and, asc, count, eq, gt } from "drizzle-orm";
+import { createHash, randomBytes } from "node:crypto";
+import { and, asc, count, desc, eq, gt } from "drizzle-orm";
 import { HARD_CONSTRAINT_KEYS, type HardConstraintKey } from "@/config/constraints";
 import { GROUP_LIMITS, groupKind, type GroupKind } from "@/config/groups";
 import { findIntervention } from "@/config/interventions";
-import { groupInvites, groupMembers, groups, groupStepOutcomes, preferenceProfiles } from "@/db/schema";
+import {
+  groupFarewells,
+  groupInvites,
+  groupMembers,
+  groupRemovals,
+  groups,
+  groupStepOutcomes,
+  preferenceProfiles,
+} from "@/db/schema";
 import type { Db } from "@/db/types";
-import { buildGroupPlan, sharedLimits, type GroupAnswers } from "@/domain/groups";
+import { agreementsToRemove, buildGroupPlan, sharedLimits, type GroupAnswers } from "@/domain/groups";
 import type { GroupInput } from "@/domain/inputs";
 import { leansOf } from "@/domain/preference-fit";
 import { fail, ok, type Result } from "@/domain/result";
@@ -32,7 +40,16 @@ export type GroupView = {
   kind: GroupKind;
   name: string;
   me: { name: string; answers: GroupAnswers | null };
-  members: { name: string; me: boolean; answered: boolean }[];
+  members: {
+    /** Stands for this member in this group only, and is not their id. */
+    ref: string;
+    name: string;
+    me: boolean;
+    answered: boolean;
+    /** Others agreeing to take them out; never who. Null while nobody asks,
+     * and always null on one's own row. */
+    removal: { agreed: number; needed: number; byMe: boolean } | null;
+  }[];
   /** Limits members chose that hold here, without whose they are. */
   limits: HardConstraintKey[];
   plan: SafetyPlan | null;
@@ -40,6 +57,9 @@ export type GroupView = {
   outcomes: ReadonlyMap<string, StepOutcome>;
   invites: { token: string; expiresAt: Date }[];
 };
+
+const memberRef = (groupId: string, sub: string) =>
+  createHash("sha256").update(`${groupId}:${sub}`).digest("base64url").slice(0, 16);
 
 const membership = (groupId: string, sub: string) =>
   and(eq(groupMembers.groupId, groupId), eq(groupMembers.sub, sub));
@@ -98,6 +118,16 @@ export async function getGroup(db: Db, sub: string, groupId: string): Promise<Gr
   }));
   const said = await db.select().from(groupStepOutcomes).where(eq(groupStepOutcomes.groupId, groupId));
   const outcomes = new Map(said.map((s) => [s.interventionKey, { status: s.status, helped: s.helped }]));
+  const removals = await db.select().from(groupRemovals).where(eq(groupRemovals.groupId, groupId));
+  const removalOf = (of: string) => {
+    const agreed = removals.filter((r) => r.sub === of);
+    if (of === sub || agreed.length === 0) return null;
+    return {
+      agreed: agreed.length,
+      needed: agreementsToRemove(group.kind, rows.length),
+      byMe: agreed.some((r) => r.agreedBy === sub),
+    };
+  };
   const me = rows.find((r) => r.member.sub === sub)!.member;
   return {
     id: group.id,
@@ -105,6 +135,8 @@ export async function getGroup(db: Db, sub: string, groupId: string): Promise<Gr
     name: group.name,
     me: { name: me.name, answers: me.answers },
     members: rows.map(({ member }) => ({
+      ref: memberRef(groupId, member.sub),
+      removal: removalOf(member.sub),
       name: member.name,
       me: member.sub === sub,
       answered: member.answers !== null,
@@ -207,31 +239,99 @@ export async function joinGroup(db: Db, sub: string, token: string, name: string
 }
 
 /**
- * Leave, and take what is yours along. The member's row and their open
- * invitations go, so the others' plan no longer holds anything of theirs. With
- * `keep`, their answers become a plan of their own first (its id is returned).
- * The last one out takes the group with them.
+ * Take one member out, and give them what is theirs. The member's row and
+ * their open invitations go, so the others' plan no longer holds anything of
+ * theirs. With `keep`, their answers become a plan of their own first (its id
+ * is returned). The last one out takes the group with them. The caller holds
+ * the group's row.
  */
+async function takeOut(tx: Db, group: Group, sub: string, keep: boolean): Promise<Result<string | null>> {
+  const [member] = await tx.select().from(groupMembers).where(membership(group.id, sub));
+  if (!member) return fail(NOT_FOUND);
+  let kept: string | null = null;
+  if (keep && member.answers) {
+    const place = await createEnvironment(tx, sub, {
+      type: groupKind(group.kind).environment,
+      name: group.name,
+      area: null,
+    });
+    const own = await createAssessment(tx, sub, { ...member.answers, environmentId: place.id, protecting: [] });
+    if (!own.success) return own;
+    kept = own.data.id;
+  }
+  await tx.delete(groupInvites).where(and(eq(groupInvites.groupId, group.id), eq(groupInvites.invitedBy, sub)));
+  await tx.delete(groupMembers).where(membership(group.id, sub));
+  if ((await memberCount(tx, group.id)) === 0) await tx.delete(groups).where(eq(groups.id, group.id));
+  return ok(kept);
+}
+
+/** The group's row, held until the transaction ends: two people leaving or
+ * agreeing at once are counted one after the other. */
+async function hold(tx: Db, groupId: string): Promise<Group | undefined> {
+  const [group] = await tx.select().from(groups).where(eq(groups.id, groupId)).for("update");
+  return group;
+}
+
+/** Take this member out if enough of the others have agreed. */
+async function settleRemoval(tx: Db, group: Group, sub: string): Promise<Result> {
+  const [agreed] = await tx
+    .select({ n: count() })
+    .from(groupRemovals)
+    .where(and(eq(groupRemovals.groupId, group.id), eq(groupRemovals.sub, sub)));
+  if ((agreed?.n ?? 0) < agreementsToRemove(group.kind, await memberCount(tx, group.id))) return ok(undefined);
+  const out = await takeOut(tx, group, sub, true);
+  if (!out.success) return out;
+  // They could read the open invitations, and one would let them back in.
+  await tx.delete(groupInvites).where(eq(groupInvites.groupId, group.id));
+  await tx.insert(groupFarewells).values({ sub, groupName: group.name });
+  return ok(undefined);
+}
+
 export async function leaveGroup(db: Db, sub: string, groupId: string, keep: boolean): Promise<Result<string | null>> {
   return db.transaction(async (tx) => {
-    // Held until the end, so two people leaving at once cannot leave an empty group behind.
-    const [group] = await tx.select().from(groups).where(eq(groups.id, groupId)).for("update");
-    const [me] = await tx.select().from(groupMembers).where(membership(groupId, sub));
-    if (!group || !me) return fail(NOT_FOUND);
-    let kept: string | null = null;
-    if (keep && me.answers) {
-      const place = await createEnvironment(tx, sub, {
-        type: groupKind(group.kind).environment,
-        name: group.name,
-        area: null,
-      });
-      const own = await createAssessment(tx, sub, { ...me.answers, environmentId: place.id, protecting: [] });
-      if (!own.success) return own;
-      kept = own.data.id;
-    }
-    await tx.delete(groupInvites).where(and(eq(groupInvites.groupId, groupId), eq(groupInvites.invitedBy, sub)));
-    await tx.delete(groupMembers).where(membership(groupId, sub));
-    if ((await memberCount(tx, groupId)) === 0) await tx.delete(groups).where(eq(groups.id, groupId));
-    return ok(kept);
+    const group = await hold(tx, groupId);
+    if (!group) return fail(NOT_FOUND);
+    const out = await takeOut(tx, group, sub, keep);
+    // What the others agreed on was about the people who were here. With fewer
+    // of them, an earlier yes must not become enough by itself.
+    if (out.success) await tx.delete(groupRemovals).where(eq(groupRemovals.groupId, groupId));
+    return out;
   });
+}
+
+/**
+ * Agree that another member should no longer be in the group, or take that
+ * back. Once everybody it needs has agreed, they are out: their answers become
+ * a plan of their own, and they are told. Until then they are not, because the
+ * one who asks may be afraid of them.
+ */
+export async function agreeToRemove(db: Db, sub: string, groupId: string, ref: string, agree: boolean): Promise<Result> {
+  return db.transaction(async (tx) => {
+    const group = await hold(tx, groupId);
+    if (!group || !(await memberOf(tx, sub, groupId))) return fail(NOT_FOUND);
+    const members = await tx.select({ sub: groupMembers.sub }).from(groupMembers).where(eq(groupMembers.groupId, groupId));
+    const other = members.find((m) => m.sub !== sub && memberRef(groupId, m.sub) === ref);
+    if (!other) return fail("They are not in this plan any more");
+    if (!agree) {
+      await tx
+        .delete(groupRemovals)
+        .where(and(eq(groupRemovals.groupId, groupId), eq(groupRemovals.sub, other.sub), eq(groupRemovals.agreedBy, sub)));
+      return ok(undefined);
+    }
+    await tx.insert(groupRemovals).values({ groupId, sub: other.sub, agreedBy: sub }).onConflictDoNothing();
+    return settleRemoval(tx, group, other.sub);
+  });
+}
+
+/** The groups this person was taken out of and has not yet read about. */
+export async function listFarewells(db: Db, sub: string): Promise<{ id: string; groupName: string; createdAt: Date }[]> {
+  return db
+    .select({ id: groupFarewells.id, groupName: groupFarewells.groupName, createdAt: groupFarewells.createdAt })
+    .from(groupFarewells)
+    .where(eq(groupFarewells.sub, sub))
+    .orderBy(desc(groupFarewells.createdAt));
+}
+
+export async function readFarewell(db: Db, sub: string, id: string): Promise<void> {
+  await db.delete(groupFarewells).where(and(eq(groupFarewells.id, id), eq(groupFarewells.sub, sub)));
 }

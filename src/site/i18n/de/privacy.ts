@@ -29,7 +29,7 @@ export const PRIVACY_DE: SitePage = {
         ],
         [
           "Pläne, die du teilst",
-          "Der Name des Haushalts, dein Name darin, was du dafür angibst und was die Gruppe über ihre Schritte gesagt hat, ohne wer es war. Offene Einladungen bleiben gespeichert, bis sie benutzt oder zurückgezogen werden, und gelten höchstens sieben Tage. Gehst du, wird dein Teil sofort gelöscht.",
+          "Der Name des Haushalts, dein Name darin, was du dafür angibst und was die Gruppe über ihre Schritte gesagt hat, ohne wer es war. Offene Einladungen bleiben gespeichert, bis sie benutzt oder zurückgezogen werden, und gelten höchstens sieben Tage. Sind Mitglieder dafür, jemanden aus dem Plan zu nehmen, bleibt gespeichert, wer zugestimmt hat, bis es erledigt oder zurückgenommen ist. Gehst du, wird dein Teil sofort gelöscht. Wer herausgenommen wurde, findet eine Notiz darüber, bis er oder sie sie gelesen hat.",
           "Die anderen sehen den Plan und die Grenzen, die er einhält, nie, von wem eine Antwort oder Grenze stammt. In einem kleinen Haushalt lässt es sich oft erraten.",
         ],
         [

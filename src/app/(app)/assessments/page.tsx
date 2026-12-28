@@ -32,9 +32,10 @@ import { listAssessments } from "@/server/assessments";
 import { listCustomerBookings } from "@/server/bookings";
 import { outcomesOf } from "@/server/step-outcomes";
 import { listEnvironments } from "@/server/environments";
-import { listGroups } from "@/server/groups";
+import { listFarewells, listGroups } from "@/server/groups";
 import { getPreferences } from "@/server/preferences";
 import { requireViewer } from "@/server/viewer";
+import { readFarewellAction } from "../groups/actions";
 import { assessLifeAction, createEnvironmentAction } from "./actions";
 
 export const metadata: Metadata = { title: "Safety assessment" };
@@ -49,12 +50,13 @@ export default async function AssessmentsPage() {
   const db = getDb();
   const prefs = await getPreferences(db, viewer.sub);
   if (!prefs) redirect("/preferences?next=/assessments");
-  const [past, environments, outcomes, bookings, shared] = await Promise.all([
+  const [past, environments, outcomes, bookings, shared, farewells] = await Promise.all([
     listAssessments(db, viewer.sub),
     listEnvironments(db, viewer.sub),
     outcomesOf(db, viewer.sub),
     listCustomerBookings(db, viewer.sub),
     listGroups(db, viewer.sub),
+    listFarewells(db, viewer.sub),
   ]);
   const places = environments.filter((e) => e.type !== "PERSON");
   const latest = past[0];
@@ -147,6 +149,23 @@ export default async function AssessmentsPage() {
               One plan for the people you live with. Everyone keeps their own
               limits, and nobody sees who said what.
             </p>
+            {farewells.map((f) => (
+              <form
+                key={f.id}
+                action={readFarewellAction}
+                className="mt-3 space-y-1 rounded-lg border border-line p-3 text-sm"
+              >
+                <input type="hidden" name="id" value={f.id} />
+                <p>
+                  The others took you out of “{f.groupName}” on{" "}
+                  {formatWhen(f.createdAt)}. Your part is gone from their plan.
+                  If you had answered, your answers are now a plan of your own.
+                </p>
+                <button type="submit" className={buttonClass.link}>
+                  I have read this
+                </button>
+              </form>
+            ))}
             {shared.length > 0 && (
               <ul className="mt-3 divide-y divide-line">
                 {shared.map((g) => (

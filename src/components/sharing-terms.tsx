@@ -11,6 +11,7 @@ export function SharingTerms() {
         <ul className="list-disc space-y-1 pl-5 text-sm">
           <li>The name you give here, and whether you have answered.</li>
           <li>The plan: every worry in it and every limit it keeps, never whose they are.</li>
+          <li>Nothing after you leave. They can take you out only if all of them agree, and then you are told.</li>
         </ul>
       </section>
       <section>

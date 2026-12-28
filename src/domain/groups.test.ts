@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { HardConstraintKey } from "@/config/constraints";
 import { GROUP_KINDS } from "@/config/groups";
-import { buildGroupPlan, sharedBudget, sharedLeans, sharedLimits, type GroupAnswers, type GroupMemberInput } from "./groups";
+import { agreementsToRemove, buildGroupPlan, sharedBudget, sharedLeans, sharedLimits, type GroupAnswers, type GroupMemberInput } from "./groups";
 
 const member = (limits: HardConstraintKey[] = [], answers: Partial<GroupAnswers> | null = null): GroupMemberInput => ({
   limits,
@@ -65,5 +65,10 @@ describe("a group's plan", () => {
     const reasons = plan.findings.flatMap((f) => f.because);
     expect(reasons).toContain("Coming up: “Away in July; New lodger”");
     for (const r of reasons) expect(r).not.toMatch(/^You|^Exposure|^Known threat: /);
+  });
+
+  it("needs everybody else to take someone out of a household, and most of them in a village", () => {
+    expect([2, 3, 5].map((n) => agreementsToRemove("HOUSEHOLD", n))).toEqual([1, 2, 4]);
+    expect([4, 5, 101].map((n) => agreementsToRemove("VILLAGE", n))).toEqual([2, 3, 51]);
   });
 });

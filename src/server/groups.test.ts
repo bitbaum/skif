@@ -11,12 +11,15 @@ import { answers, customerWithPreferences } from "@/test/fixtures";
 import { createAssessment, getAssessment } from "./assessments";
 import { createEnvironment } from "./environments";
 import {
+  agreeToRemove,
   createGroup,
   getGroup,
   inviteToGroup,
   joinGroup,
   leaveGroup,
+  listFarewells,
   listGroups,
+  readFarewell,
   readInvite,
   saveGroupAnswers,
   setGroupStep,
@@ -94,9 +97,9 @@ describe("a household's shared plan", () => {
     const view = (await getGroup(db, "anna", id))!;
     expect(view.me).toEqual({ name: "Anna", answers: null });
     expect(view.members).toEqual([
-      { name: "Anna", me: true, answered: false },
-      { name: "Ben", me: false, answered: true },
-      { name: "Cleo", me: false, answered: true },
+      { ref: expect.any(String), removal: null, name: "Anna", me: true, answered: false },
+      { ref: expect.any(String), removal: null, name: "Ben", me: false, answered: true },
+      { ref: expect.any(String), removal: null, name: "Cleo", me: false, answered: true },
     ]);
     const seen = JSON.stringify(view);
     for (const secret of ["COERCION", "Geheimnis", "ausziehen", "specific person", '"ben"', '"cleo"']) {
@@ -226,5 +229,66 @@ describe("leaving", () => {
     expect((await setGroupStep(db, "stranger", id, step, { status: "DONE" })).success).toBe(false);
     expect((await setGroupStep(db, "anna", id, "NO_SUCH_STEP", { status: "DONE" })).success).toBe(false);
     expect(await db.select().from(groupStepOutcomes)).toEqual([]);
+  });
+
+  const refOf = async (db: Db, viewer: string, id: string, name: string) =>
+    (await getGroup(db, viewer, id))!.members.find((m) => m.name === name)!.ref;
+
+  it("takes someone out only once all the others agree, tells them, and gives them their part", async () => {
+    const db = await createTestDb();
+    const id = await household(db);
+    must(await saveGroupAnswers(db, "ben", id, said({ concerns: ["BURGLARY"] })));
+    const open = must(await inviteToGroup(db, "anna", id));
+    const ben = await refOf(db, "anna", id, "Ben");
+
+    must(await agreeToRemove(db, "anna", id, ben, true));
+    // One yes of two: nothing has happened, and Ben sees nothing of it.
+    const forCleo = (await getGroup(db, "cleo", id))!;
+    expect(forCleo.members.find((m) => m.name === "Ben")!.removal).toEqual({ agreed: 1, needed: 2, byMe: false });
+    expect((await getGroup(db, "ben", id))!.members.every((m) => m.removal === null)).toBe(true);
+    expect(JSON.stringify(forCleo)).not.toContain('"anna"');
+
+    must(await agreeToRemove(db, "cleo", id, ben, true));
+    expect(await getGroup(db, "ben", id)).toBeNull();
+    const after = (await getGroup(db, "anna", id))!;
+    expect(after.members.map((m) => m.name)).toEqual(["Anna", "Cleo"]);
+    expect(after.limits).not.toContain("NO_CLOUD_VIDEO");
+    // An invitation they could have read does not let them back in.
+    expect((await joinGroup(db, "ben", open, "Ben")).success).toBe(false);
+
+    const [note] = await listFarewells(db, "ben");
+    expect(note?.groupName).toBe("Our flat");
+    expect(await db.select().from(assessments)).toHaveLength(1);
+    await readFarewell(db, "anna", note!.id);
+    expect(await listFarewells(db, "ben")).toHaveLength(1);
+    await readFarewell(db, "ben", note!.id);
+    expect(await listFarewells(db, "ben")).toEqual([]);
+  });
+
+  it("does not let a yes become enough because somebody left, and lets it be taken back", async () => {
+    const db = await createTestDb();
+    const id = await household(db);
+    const ben = await refOf(db, "anna", id, "Ben");
+    must(await agreeToRemove(db, "anna", id, ben, true));
+    must(await leaveGroup(db, "cleo", id, false));
+    const now = (await getGroup(db, "anna", id))!.members.find((m) => m.name === "Ben")!;
+    expect(now.removal).toBeNull();
+
+    const db2 = await createTestDb();
+    const id2 = await household(db2);
+    const ben2 = await refOf(db2, "anna", id2, "Ben");
+    must(await agreeToRemove(db2, "anna", id2, ben2, true));
+    must(await agreeToRemove(db2, "anna", id2, ben2, false));
+    must(await agreeToRemove(db2, "cleo", id2, ben2, true));
+    expect(await getGroup(db2, "ben", id2)).not.toBeNull();
+  });
+
+  it("gives no say to strangers, and nobody removes themselves this way", async () => {
+    const db = await createTestDb();
+    const id = await household(db);
+    const ben = await refOf(db, "anna", id, "Ben");
+    expect((await agreeToRemove(db, "stranger", id, ben, true)).success).toBe(false);
+    expect((await agreeToRemove(db, "ben", id, ben, true)).success).toBe(false);
+    expect((await agreeToRemove(db, "anna", id, "ben", true)).success).toBe(false);
   });
 });

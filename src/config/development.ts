@@ -57,6 +57,10 @@ export const PUBLIC_DEVELOPMENT: DevelopmentProfile = {
   changelog: [
     {
       date: "2026-12-28",
+      done: "A household can now take someone out of its shared plan, for example after they have moved out. Everyone else has to agree. Whoever is taken out is told, and keeps their answers as a plan of their own.",
+    },
+    {
+      date: "2026-12-28",
       done: "Anyone a Protector's work touched can now complain: a guest, a neighbour, someone passing by. You need no booking and no account, and nobody asks your name. You get a page of your own where the decision and the answer appear. The Protector never sees what you wrote.",
     },
     {

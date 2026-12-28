@@ -1,6 +1,6 @@
 # Skif
 
-Last modified: 2026-12-28. Summary: complaints without a booking, and shared steps.
+Last modified: 2026-12-28. Summary: complaints without a booking, shared steps, and taking someone out of a shared plan.
 
 Holistic safety for people and the places they live — Zürich first, without
 trading away privacy or freedom.
@@ -32,6 +32,8 @@ End to end, with everything persisted in Postgres:
    limit holds at once and whoever leaves is out of it completely. `getGroup`
    is the only way out of `src/server/groups.ts` and carries no one else's
    answers, limits by person, or id. Any group size is a `GROUP_KINDS` entry.
+   Someone is taken out once enough of the others agree (`agreementsToRemove`:
+   in a household, all of them). They are told only then.
    What the group says about a step ("we did this", "did it help?") is kept for
    the group without who said it, and changes the plan at once.
    **Complaints without a booking** (`/complain`): a guest or neighbour a

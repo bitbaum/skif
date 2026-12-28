@@ -6,7 +6,17 @@ import type { ActionState } from "@/components/action-form";
 import { getDb } from "@/db/client";
 import { describeIssue, formFields, groupAnswersInput, groupInput, groupMemberName, idInput } from "@/domain/inputs";
 import { readStepAnswer } from "@/domain/step-outcomes";
-import { createGroup, inviteToGroup, joinGroup, leaveGroup, saveGroupAnswers, setGroupStep, withdrawInvite } from "@/server/groups";
+import {
+  agreeToRemove,
+  createGroup,
+  inviteToGroup,
+  joinGroup,
+  leaveGroup,
+  readFarewell,
+  saveGroupAnswers,
+  setGroupStep,
+  withdrawInvite,
+} from "@/server/groups";
 import { checkRateLimit } from "@/server/rate-limit";
 import { requireViewer } from "@/server/viewer";
 
@@ -75,6 +85,24 @@ export async function leaveAction(_: ActionState, form: FormData): Promise<Actio
   if (!result.success) return { error: result.error };
   revalidatePath("/assessments");
   redirect(result.data ? `/assessments/${result.data}` : "/assessments");
+}
+
+/** Agree that someone else should leave the plan, or take that back. */
+export async function removalAction(_: ActionState, form: FormData): Promise<ActionState> {
+  const viewer = await requireViewer();
+  const id = groupId(form);
+  if (!id) return NOT_FOUND;
+  const result = await agreeToRemove(getDb(), viewer.sub, id, String(form.get("member") ?? ""), form.get("agree") === "yes");
+  if (!result.success) return { error: result.error };
+  revalidatePath(`/groups/${id}`);
+  return null;
+}
+
+export async function readFarewellAction(form: FormData): Promise<void> {
+  const viewer = await requireViewer();
+  const id = idInput.safeParse(form.get("id"));
+  if (id.success) await readFarewell(getDb(), viewer.sub, id.data);
+  revalidatePath("/assessments");
 }
 
 /** "We did this", "Not for us", "Did it help?" under a shared step. */
