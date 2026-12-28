@@ -20,6 +20,7 @@ import { RESEARCH } from "@/config/research";
 import { researchIn } from "@/config/research/translations";
 import { siteText } from "@/config/site";
 import { wordsFor } from "@/config/text";
+import { complainWords } from "@/config/text/complain";
 import { checklistWords } from "@/config/text/checklists";
 import { fieldWords } from "@/config/text/fields";
 import { safetyWords } from "@/config/text/safety";
@@ -60,6 +61,7 @@ export function shareCards(locale: Locale = DEFAULT_LOCALE): ShareCard[] {
     { path: "/emergency/card", title: safety.card.title, description: safety.card.lead, eyebrow: text.EMERGENCY_PAGE.eyebrow, headline: safety.card.title },
     { path: "/for-a-friend", title: safety.friend.title, description: safety.friend.lead, eyebrow: text.EMERGENCY_PAGE.eyebrow, headline: safety.friend.title },
     { path: "/checkin/join", title: safety.join.title, description: safety.join.lead, eyebrow: safety.checkin.title, headline: safety.join.title },
+    { path: "/complain", title: complainWords(locale).title, description: complainWords(locale).lead, eyebrow: complainWords(locale).eyebrow, headline: complainWords(locale).title },
     { path: "/act", title: words.menu.act.label, description: text.ACT.lead[0], eyebrow: words.menu.act.label, headline: text.ACT.statement, photo: "zurichTram" },
     { path: "/act/after-a-theft/brochure", title: safety.theft.brochure, description: safety.theft.brochureLead, eyebrow: safety.theft.related, headline: safety.theft.brochure },
     { path: "/library", title: words.menu.library.label, description: text.LIBRARY.lead[0], eyebrow: words.menu.library.label, headline: text.LIBRARY.statement, photo: "books" },

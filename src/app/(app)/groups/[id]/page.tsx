@@ -5,6 +5,7 @@ import { ActionForm } from "@/components/action-form";
 import { ConstraintList } from "@/components/booking";
 import { InviteSend } from "@/components/groups";
 import { PrintButton } from "@/components/print-button";
+import { StepOutcomeControls } from "@/components/step-outcome";
 import { FindingsByFamily, PlanSteps, PlanSummary } from "@/components/safety-plan";
 import { Badge, buttonClass, ButtonLink, Card, Empty, FoldCard, PageHeader } from "@/components/ui";
 import { brand } from "@/config/brand";
@@ -14,9 +15,11 @@ import { DISPLAY_LOCALE, TIME_ZONE } from "@/config/locale";
 import { signInTo } from "@/config/site";
 import { getDb } from "@/db/client";
 import { idInput } from "@/domain/inputs";
+import { findIntervention } from "@/config/interventions";
+import { planSteps } from "@/domain/safety-plan";
 import { getGroup, type GroupView } from "@/server/groups";
 import { requireViewer } from "@/server/viewer";
-import { inviteAction, leaveAction, withdrawInviteAction } from "../actions";
+import { groupStepAction, inviteAction, leaveAction, withdrawInviteAction } from "../actions";
 
 export const metadata: Metadata = { title: "Shared safety plan" };
 
@@ -32,7 +35,11 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
   const id = idInput.safeParse((await params).id);
   const group = id.success ? await getGroup(getDb(), viewer.sub, id.data) : null;
   if (!group) notFound();
-  const { plan } = group;
+  const { plan, outcomes } = group;
+  const answerStep = groupStepAction.bind(null, group.id);
+  // An answered step leaves the plan's list at once; it stays here to be changed.
+  const current = new Set(plan ? planSteps(plan).map((s) => s.key) : []);
+  const settled = [...outcomes].filter(([key]) => !current.has(key));
 
   return (
     <>
@@ -53,7 +60,24 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
           {plan ? (
             <>
               <PlanSummary plan={plan} />
-              <PlanSteps plan={plan} />
+              <PlanSteps plan={plan} outcomes={outcomes} answer={answerStep} shared />
+              {settled.length > 0 && (
+                <FoldCard
+                  title="Steps you have settled"
+                  action="Show"
+                  preview={settled.map(([key]) => findIntervention(key)?.title).join(" · ")}
+                  className="mb-6"
+                >
+                  <ul className="divide-y divide-line">
+                    {settled.map(([key, outcome]) => (
+                      <li key={key} className="py-3 text-sm">
+                        <p className="font-medium">{findIntervention(key)?.title}</p>
+                        <StepOutcomeControls stepKey={key} outcome={outcome} action={answerStep} shared />
+                      </li>
+                    ))}
+                  </ul>
+                </FoldCard>
+              )}
             </>
           ) : (
             <Empty>The plan appears here as soon as one of you has added their part.</Empty>
@@ -65,6 +89,13 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
             <h3 className="mb-2 text-sm font-semibold">In every shared plan</h3>
             <ConstraintList constraints={LIMITS_FOR_EVERYONE} />
             <p className="mt-2 text-sm text-muted">No group can lift this. It protects your guests too.</p>
+            <p className="mt-2 text-sm text-muted">
+              Guests have no say in this plan. If a Protector&apos;s work ever touches one, they can{" "}
+              <Link href="/complain" className="text-accent underline">
+                complain without an account
+              </Link>
+              .
+            </p>
             <h3 className="mt-4 mb-2 text-sm font-semibold">Set by one or more of you</h3>
             <ConstraintList constraints={group.limits} />
             <p className="mt-3 text-sm print:hidden">

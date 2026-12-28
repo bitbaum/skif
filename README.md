@@ -1,6 +1,6 @@
 # Skif
 
-Last modified: 2026-12-26. Summary: a safety plan a household shares.
+Last modified: 2026-12-28. Summary: complaints without a booking, and shared steps.
 
 Holistic safety for people and the places they live — Zürich first, without
 trading away privacy or freedom.
@@ -32,6 +32,12 @@ End to end, with everything persisted in Postgres:
    limit holds at once and whoever leaves is out of it completely. `getGroup`
    is the only way out of `src/server/groups.ts` and carries no one else's
    answers, limits by person, or id. Any group size is a `GROUP_KINDS` entry.
+   What the group says about a step ("we did this", "did it help?") is kept for
+   the group without who said it, and changes the plan at once.
+   **Complaints without a booking** (`/complain`): a guest or neighbour a
+   Protector's work touched needs no account. They get an address where the
+   answer appears; only its hash is stored. Operations link the complaint to
+   the job by its reference, and from then on it runs like a customer's.
 8. **Case files** (`/cases`) are for after a scam: the person records the
    timeline, what the scammers left behind (numbers, names, accounts,
    remote-access IDs) and ticks off the recovery steps for that kind of scam,

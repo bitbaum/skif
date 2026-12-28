@@ -33,7 +33,7 @@ export const PRIVACY_IT: SitePage = {
         ],
         [
           "Piani che condividi",
-          "Il nome della famiglia, il nome che usi al suo interno e ciò che vi indichi. Gli inviti aperti restano finché non vengono usati o ritirati, e valgono al massimo sette giorni. Se esci, la tua parte viene cancellata subito.",
+          "Il nome della famiglia, il nome che usi al suo interno, ciò che vi indichi e ciò che il gruppo ha detto delle sue misure, senza dire chi. Gli inviti aperti restano finché non vengono usati o ritirati, e valgono al massimo sette giorni. Se esci, la tua parte viene cancellata subito.",
           "Gli altri vedono il piano e i limiti che rispetta, mai di chi è una risposta o un limite. In una famiglia piccola spesso si può indovinare.",
         ],
         [
@@ -42,6 +42,11 @@ export const PRIVACY_IT: SitePage = {
           "Tu, le Operazioni e il Protector; il punto d'incontro solo dopo che ha accettato",
         ],
         ["Reclami", "Ciò che segnali, la risposta e la decisione.", "Tu, le Operazioni e il Protector interessato"],
+        [
+          "Reclami senza prenotazione",
+          "Cosa è successo, quando e dove, e come contattarti se lo indichi. Non chiediamo un nome. L'indirizzo dove leggi la risposta è conservato solo come hash.",
+          "Le Operazioni. Il Protector riceve le loro parole, mai le tue. Chi ha l'indirizzo legge la risposta e la decisione.",
+        ],
         [
           "Registro degli accessi",
           "Quale persona delle Operazioni ha aperto un dato sensibile, e quando.",

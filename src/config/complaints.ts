@@ -18,4 +18,9 @@ export function complaintCategoryLabel(key: string): string {
   return COMPLAINT_CATEGORIES.find((c) => c.key === key)?.label ?? key;
 }
 
+/** What someone who booked nothing can complain about: there was no service. */
+export const PUBLIC_COMPLAINT_CATEGORIES = COMPLAINT_CATEGORY_KEYS.filter((k) => k !== "SERVICE");
+
 export const COMPLAINT_TEXT_MAX = 2000;
+export const COMPLAINT_CIRCUMSTANCES_MAX = 300;
+export const COMPLAINT_CONTACT_MAX = 200;

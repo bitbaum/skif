@@ -1,15 +1,21 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import type { Db } from "@/db/types";
 import { complaintActions, customerStatusLabel } from "@/domain/complaints";
+import { complaints } from "@/db/schema";
+import { publicComplaintInput } from "@/domain/inputs";
 import { createTestDb } from "@/test/db";
 import { approvedProtector, book, customerWithPreferences, OPS } from "@/test/fixtures";
 import {
   actOnComplaint,
+  answerComplaint,
   countUpheld,
   fileComplaint,
+  filePublicComplaint,
+  linkComplaint,
   listComplaintsForProtector,
   listCustomerComplaints,
   listOpenComplaints,
+  readPublicComplaint,
 } from "./complaints";
 import { applyBookingAction } from "./lifecycle";
 import { matchForBooking } from "./matching";
@@ -103,5 +109,52 @@ describe("complaints", () => {
       success: false,
       error: "Complaint not found",
     });
+  });
+
+  const GUEST = {
+    category: "PRIVACY",
+    circumstances: "Saturday evening, a flat in Kreis 4",
+    body: "He filmed the guests.",
+    contact: "guest@example.org",
+  } as const;
+
+  it("takes a complaint from someone with no booking, and gives the answer to whoever holds the address", async () => {
+    const { id, token } = await filePublicComplaint(db, GUEST);
+    expect((await listOpenComplaints(db)).map((c) => c.id)).toContain(id);
+    // The address itself is never stored.
+    expect(JSON.stringify(await db.select().from(complaints))).not.toContain(token);
+
+    expect((await answerComplaint(db, id, "We asked, and the film is deleted.")).success).toBe(true);
+    await actOnComplaint(db, id, OPS, { action: "UPHOLD", text: "Internal: second time." });
+    const view = await readPublicComplaint(db, token);
+    expect(view).toMatchObject({ status: "UPHELD", answer: "We asked, and the film is deleted." });
+    for (const hidden of [GUEST.body, GUEST.contact, GUEST.circumstances, "Internal", id]) {
+      expect(JSON.stringify(view)).not.toContain(hidden);
+    }
+    expect(await readPublicComplaint(db, "wrong")).toBeNull();
+  });
+
+  it("asks the Protector only once Operations has found the job, and never shows them the guest", async () => {
+    const { id, token } = await filePublicComplaint(db, GUEST);
+    const ask = () => actOnComplaint(db, id, OPS, { action: "ASK_PROTECTOR", text: "Were guests filmed?" });
+    expect((await ask()).success).toBe(false);
+    expect((await linkComplaint(db, id, "%")).success).toBe(false);
+    expect((await linkComplaint(db, id, "00000000")).success).toBe(false);
+    expect((await linkComplaint(db, id, ` ${bookingId.slice(0, 8).toUpperCase()} `)).success).toBe(true);
+    expect((await linkComplaint(db, id, bookingId)).success).toBe(false);
+
+    expect((await ask()).success).toBe(true);
+    const seen = JSON.stringify(await listComplaintsForProtector(db, protectorId));
+    expect(seen).toContain("Were guests filmed?");
+    for (const hidden of [GUEST.body, GUEST.contact, GUEST.circumstances]) expect(seen).not.toContain(hidden);
+    expect((await readPublicComplaint(db, token))?.status).toBe("UNDER_REVIEW");
+    // Nor does the customer whose booking it was see someone else's complaint.
+    expect(await listCustomerComplaints(db, CUSTOMER, bookingId)).toEqual([]);
+  });
+
+  it("needs what happened and where, but no name and no contact", () => {
+    expect(publicComplaintInput.safeParse({ ...GUEST, contact: "" }).success).toBe(true);
+    expect(publicComplaintInput.safeParse({ ...GUEST, circumstances: " " }).success).toBe(false);
+    expect(publicComplaintInput.safeParse({ ...GUEST, category: "SERVICE" }).success).toBe(false);
   });
 });

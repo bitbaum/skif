@@ -56,6 +56,14 @@ export const PUBLIC_DEVELOPMENT: DevelopmentProfile = {
   ],
   changelog: [
     {
+      date: "2026-12-28",
+      done: "Anyone a Protector's work touched can now complain: a guest, a neighbour, someone passing by. You need no booking and no account, and nobody asks your name. You get a page of your own where the decision and the answer appear. The Protector never sees what you wrote.",
+    },
+    {
+      date: "2026-12-28",
+      done: "A shared household plan now learns. Say \"we did this\" or \"not for us\" under a step, and whether it helped. The plan changes at once and suggests something else where a step did not help. Anyone in the household can answer, and the plan never says who did.",
+    },
+    {
       date: "2026-12-26",
       done: "One safety plan for a household. Invite the people you live with; everyone adds what worries them and keeps their own limits, and you get one plan that breaks none of them. The others see the plan, never who said what, and nothing from anyone's own plans. Face recognition is ruled out in every shared plan, whatever the group wants. Whoever leaves takes their part along, and it is gone from the plan at once.",
     },

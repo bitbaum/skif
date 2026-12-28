@@ -2,9 +2,10 @@ import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import type { HardConstraintKey } from "@/config/constraints";
 import { findIntervention } from "@/config/interventions";
-import { assessments, groupInvites, groupMembers, groups } from "@/db/schema";
+import { assessments, groupInvites, groupMembers, groups, groupStepOutcomes } from "@/db/schema";
 import type { Db } from "@/db/types";
 import type { GroupAnswers } from "@/domain/groups";
+import { planSteps } from "@/domain/safety-plan";
 import { createTestDb } from "@/test/db";
 import { answers, customerWithPreferences } from "@/test/fixtures";
 import { createAssessment, getAssessment } from "./assessments";
@@ -18,6 +19,7 @@ import {
   listGroups,
   readInvite,
   saveGroupAnswers,
+  setGroupStep,
   withdrawInvite,
 } from "./groups";
 
@@ -193,5 +195,36 @@ describe("leaving", () => {
     expect(await db.select().from(assessments)).toEqual([]);
     expect(await db.select().from(groups)).toEqual([]);
     expect(await db.select().from(groupInvites)).toEqual([]);
+  });
+
+  it("takes the group's word on a step, keeps no name with it, and suggests something else", async () => {
+    const db = await createTestDb();
+    const id = await household(db);
+    must(await saveGroupAnswers(db, "ben", id, said({ concerns: ["BURGLARY"] })));
+    const step = planSteps((await getGroup(db, "anna", id))!.plan!)[0]!.key;
+
+    must(await setGroupStep(db, "ben", id, step, { status: "NOT_FOR_ME" }));
+    const seen = (await getGroup(db, "anna", id))!;
+    expect(seen.outcomes.get(step)).toEqual({ status: "NOT_FOR_ME", helped: null });
+    expect(planSteps(seen.plan!).map((s) => s.key)).not.toContain(step);
+    const [row] = await db.select().from(groupStepOutcomes);
+    expect(JSON.stringify(row)).not.toContain("ben");
+
+    // Any member may change it, and whoever said it may leave.
+    must(await setGroupStep(db, "cleo", id, step, { status: "DONE", helped: "YES" }));
+    must(await leaveGroup(db, "cleo", id, false));
+    expect((await getGroup(db, "anna", id))!.outcomes.get(step)).toEqual({ status: "DONE", helped: "YES" });
+    must(await setGroupStep(db, "anna", id, step, null));
+    expect((await getGroup(db, "anna", id))!.outcomes.size).toBe(0);
+    expect(planSteps((await getGroup(db, "anna", id))!.plan!).map((s) => s.key)).toContain(step);
+  });
+
+  it("takes no word on a step from outside the group, and none on a step that does not exist", async () => {
+    const db = await createTestDb();
+    const id = await household(db);
+    const step = "DOOR_VIEWER_FIT";
+    expect((await setGroupStep(db, "stranger", id, step, { status: "DONE" })).success).toBe(false);
+    expect((await setGroupStep(db, "anna", id, "NO_SUCH_STEP", { status: "DONE" })).success).toBe(false);
+    expect(await db.select().from(groupStepOutcomes)).toEqual([]);
   });
 });

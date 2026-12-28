@@ -1,16 +1,19 @@
 import "server-only";
-import { and, asc, count, desc, eq, inArray, isNotNull } from "drizzle-orm";
+import { createHash, randomBytes } from "node:crypto";
+import { and, asc, count, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { bookings, complaints } from "@/db/schema";
 import type { Db } from "@/db/types";
 import {
+  complainantStatus,
   customerStatusLabel,
   isOpen,
   nextComplaintStatus,
   COMPLAINT_STATUSES,
+  type ComplainantStatus,
   type ComplaintAction,
   type ComplaintStatus,
 } from "@/domain/complaints";
-import type { ComplaintActionInput, ComplaintInput } from "@/domain/inputs";
+import type { ComplaintActionInput, ComplaintInput, PublicComplaintInput } from "@/domain/inputs";
 import { fail, ok, type Result } from "@/domain/result";
 
 export type Complaint = typeof complaints.$inferSelect;
@@ -32,7 +35,59 @@ export async function fileComplaint(
   return ok(row!);
 }
 
-export type CustomerComplaintView = Pick<Complaint, "id" | "category" | "createdAt"> & { status: string };
+const followHash = (token: string) => createHash("sha256").update(token).digest("hex");
+
+/** Someone a Protector's work touched, who booked nothing and needs no
+ * account. The token returned is the only way back to the answer; only its
+ * hash is kept. */
+export async function filePublicComplaint(db: Db, input: PublicComplaintInput): Promise<{ id: string; token: string }> {
+  const token = randomBytes(24).toString("base64url");
+  const [row] = await db
+    .insert(complaints)
+    .values({ ...input, contact: input.contact || null, followHash: followHash(token) })
+    .returning({ id: complaints.id });
+  return { id: row!.id, token };
+}
+
+export type PublicComplaintView = Pick<Complaint, "category" | "createdAt" | "answer"> & { status: ComplainantStatus };
+
+/** What the holder of the address reads: where it stands, and the answer.
+ * Not their words, their contact, the job or who it is about: an address can
+ * be seen by somebody else. */
+export async function readPublicComplaint(db: Db, token: string): Promise<PublicComplaintView | null> {
+  const [row] = await db.select().from(complaints).where(eq(complaints.followHash, followHash(token)));
+  return row
+    ? { category: row.category, createdAt: row.createdAt, answer: row.answer, status: complainantStatus(row.status) }
+    : null;
+}
+
+/** Operations' words to the person who complained; the last one counts. */
+export async function answerComplaint(db: Db, id: string, answer: string): Promise<Result> {
+  const rows = await db.update(complaints).set({ answer }).where(eq(complaints.id, id)).returning({ id: complaints.id });
+  return rows.length ? ok(undefined) : fail("Complaint not found");
+}
+
+/** Operations found the job a public complaint is about, by its reference
+ * (the start of the booking's id). From then on it runs like any other. */
+export async function linkComplaint(db: Db, id: string, reference: string): Promise<Result> {
+  const complaint = await getComplaint(db, id);
+  if (!complaint) return fail("Complaint not found");
+  if (complaint.bookingId) return fail("This complaint already belongs to a booking");
+  const ref = reference.trim().toLowerCase();
+  if (!/^[0-9a-f]{8}[0-9a-f-]*$/.test(ref)) return fail("Give the booking's reference: at least its first 8 characters");
+  const found = await db
+    .select({ id: bookings.id, protectorId: bookings.protectorId })
+    .from(bookings)
+    .where(sql`starts_with(${bookings.id}::text, ${ref})`)
+    .limit(2);
+  const [booking] = found;
+  if (!booking) return fail("No booking has that reference");
+  if (found.length > 1) return fail("More than one booking starts like that; give more of the reference");
+  await db.update(complaints).set({ bookingId: booking.id, protectorId: booking.protectorId }).where(eq(complaints.id, id));
+  return ok(undefined);
+}
+
+export type CustomerComplaintView = Pick<Complaint, "id" | "category" | "createdAt" | "answer"> & { status: string };
 
 /** The customer sees their complaint and its outcome, not Operations' notes. */
 export async function listCustomerComplaints(
@@ -45,7 +100,7 @@ export async function listCustomerComplaints(
     .from(complaints)
     .where(and(eq(complaints.customerSub, customerSub), eq(complaints.bookingId, bookingId)))
     .orderBy(asc(complaints.createdAt));
-  return rows.map((c) => ({ id: c.id, category: c.category, createdAt: c.createdAt, status: customerStatusLabel(c.status) }));
+  return rows.map((c) => ({ id: c.id, category: c.category, createdAt: c.createdAt, answer: c.answer, status: customerStatusLabel(c.status) }));
 }
 
 const OPEN_STATUSES = COMPLAINT_STATUSES.filter(isOpen);
@@ -134,7 +189,7 @@ function changesFor(
 ): Result<Partial<Complaint>> {
   switch (action) {
     case "ASK_PROTECTOR":
-      if (!c.protectorId) return fail("No Protector was on this booking");
+      if (!c.protectorId) return fail("No Protector is known for this complaint yet");
       if (!text) return fail("Write the summary the Protector will see — not the customer's own words");
       return ok({ status, summaryForProtector: text });
     case "RESPOND":

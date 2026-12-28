@@ -61,8 +61,15 @@ export const STATUS_LABELS: Record<ComplaintStatus, string> = {
   APPEALED: "Appealed by the Protector",
 };
 
-/** What the customer sees: whether it's being handled, and the outcome. */
+/** What the person who complained sees: whether it's being handled, and the
+ * outcome. The steps in between are Operations' and the Protector's. */
+export type ComplainantStatus = "RECEIVED" | "UNDER_REVIEW" | "UPHELD" | "NOT_UPHELD";
+
+export function complainantStatus(status: ComplaintStatus): ComplainantStatus {
+  return status === "AWAITING_RESPONSE" || status === "APPEALED" ? "UNDER_REVIEW" : status;
+}
+
 export function customerStatusLabel(status: ComplaintStatus): string {
-  if (isOpen(status)) return status === "RECEIVED" ? "Received" : "Being reviewed";
-  return STATUS_LABELS[status];
+  const shown = complainantStatus(status);
+  return shown === "UNDER_REVIEW" ? "Being reviewed" : STATUS_LABELS[shown];
 }

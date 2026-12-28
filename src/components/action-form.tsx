@@ -8,10 +8,20 @@ import { buttonClass } from "./ui";
 export type ActionState = { error: string } | null;
 export type FormAction = (state: ActionState, form: FormData) => Promise<ActionState>;
 
-function Submit({ label, variant, pending }: { label: string; variant: keyof typeof buttonClass; pending: boolean }) {
+function Submit({
+  label,
+  pendingLabel,
+  variant,
+  pending,
+}: {
+  label: string;
+  pendingLabel: string;
+  variant: keyof typeof buttonClass;
+  pending: boolean;
+}) {
   return (
     <button type="submit" disabled={pending} className={buttonClass[variant]}>
-      {pending ? "Working…" : label}
+      {pending ? pendingLabel : label}
     </button>
   );
 }
@@ -19,6 +29,7 @@ function Submit({ label, variant, pending }: { label: string; variant: keyof typ
 export function ActionForm({
   action,
   submitLabel,
+  pendingLabel = "Working…",
   variant = "primary",
   hidden = {},
   children,
@@ -26,6 +37,8 @@ export function ActionForm({
 }: {
   action: FormAction;
   submitLabel: string;
+  /** For the public pages, which are translated. */
+  pendingLabel?: string;
   variant?: keyof typeof buttonClass;
   hidden?: Record<string, string>;
   children?: ReactNode;
@@ -56,7 +69,7 @@ export function ActionForm({
       ))}
       {children}
       <div className="flex flex-wrap items-center gap-3">
-        <Submit label={submitLabel} variant={variant} pending={pending} />
+        <Submit label={submitLabel} pendingLabel={pendingLabel} variant={variant} pending={pending} />
         {state?.error && (
           <p role="alert" className="text-sm text-danger">
             {state.error}

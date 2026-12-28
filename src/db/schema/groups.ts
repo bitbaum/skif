@@ -3,6 +3,7 @@
 import { index, jsonb, pgTable, primaryKey, text, timestamp, uuid } from "drizzle-orm/pg-core";
 import type { GroupKind } from "@/config/groups";
 import type { GroupAnswers } from "@/domain/groups";
+import type { StepHelped, StepStatus } from "@/domain/step-outcomes";
 import { createdAt } from "./shared";
 
 export const groups = pgTable("groups", {
@@ -43,4 +44,21 @@ export const groupInvites = pgTable(
     createdAt: createdAt(),
   },
   (t) => [index("group_invites_group_idx").on(t.groupId)],
+);
+
+/** "We did this", "did it help?": what a group said about a shared step. No
+ * name with it: any member may answer for the group, and any may change it. */
+export const groupStepOutcomes = pgTable(
+  "group_step_outcomes",
+  {
+    groupId: uuid("group_id")
+      .notNull()
+      .references(() => groups.id, { onDelete: "cascade" }),
+    /** An intervention key from src/config/interventions. */
+    interventionKey: text("intervention_key").notNull(),
+    status: text("status").$type<StepStatus>().notNull(),
+    helped: text("helped").$type<StepHelped>(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.groupId, t.interventionKey] })],
 );

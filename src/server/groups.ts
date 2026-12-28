@@ -3,13 +3,15 @@ import { randomBytes } from "node:crypto";
 import { and, asc, count, eq, gt } from "drizzle-orm";
 import { HARD_CONSTRAINT_KEYS, type HardConstraintKey } from "@/config/constraints";
 import { GROUP_LIMITS, groupKind, type GroupKind } from "@/config/groups";
-import { groupInvites, groupMembers, groups, preferenceProfiles } from "@/db/schema";
+import { findIntervention } from "@/config/interventions";
+import { groupInvites, groupMembers, groups, groupStepOutcomes, preferenceProfiles } from "@/db/schema";
 import type { Db } from "@/db/types";
 import { buildGroupPlan, sharedLimits, type GroupAnswers } from "@/domain/groups";
 import type { GroupInput } from "@/domain/inputs";
 import { leansOf } from "@/domain/preference-fit";
 import { fail, ok, type Result } from "@/domain/result";
 import type { SafetyPlan } from "@/domain/safety-plan";
+import { answerChanges, lessonsFrom, type StepAnswer, type StepOutcome } from "@/domain/step-outcomes";
 import { createAssessment } from "./assessments";
 import { createEnvironment } from "./environments";
 import { getPreferences } from "./preferences";
@@ -34,6 +36,8 @@ export type GroupView = {
   /** Limits members chose that hold here, without whose they are. */
   limits: HardConstraintKey[];
   plan: SafetyPlan | null;
+  /** What the group said about its steps, by step; never who said it. */
+  outcomes: ReadonlyMap<string, StepOutcome>;
   invites: { token: string; expiresAt: Date }[];
 };
 
@@ -92,6 +96,8 @@ export async function getGroup(db: Db, sub: string, groupId: string): Promise<Gr
     leans: prefs ? leansOf(prefs.axes, prefs.presenceStyle) : {},
     answers: member.answers,
   }));
+  const said = await db.select().from(groupStepOutcomes).where(eq(groupStepOutcomes.groupId, groupId));
+  const outcomes = new Map(said.map((s) => [s.interventionKey, { status: s.status, helped: s.helped }]));
   const me = rows.find((r) => r.member.sub === sub)!.member;
   return {
     id: group.id,
@@ -104,7 +110,8 @@ export async function getGroup(db: Db, sub: string, groupId: string): Promise<Gr
       answered: member.answers !== null,
     })),
     limits: sharedLimits(group.kind, inputs),
-    plan: buildGroupPlan(group.kind, inputs),
+    plan: buildGroupPlan(group.kind, inputs, lessonsFrom(outcomes)),
+    outcomes,
     invites: await db
       .select({ token: groupInvites.token, expiresAt: groupInvites.expiresAt })
       .from(groupInvites)
@@ -120,6 +127,27 @@ export async function saveGroupAnswers(db: Db, sub: string, groupId: string, ans
     .where(membership(groupId, sub))
     .returning({ sub: groupMembers.sub });
   return rows.length ? ok(undefined) : fail(NOT_FOUND);
+}
+
+/** Any member answers for the group about a shared step, and any may change it. */
+export async function setGroupStep(db: Db, sub: string, groupId: string, step: string, answer: StepAnswer): Promise<Result> {
+  if (!(await memberOf(db, sub, groupId))) return fail(NOT_FOUND);
+  if (!findIntervention(step)) return fail("Step not found");
+  if (!answer) {
+    await db
+      .delete(groupStepOutcomes)
+      .where(and(eq(groupStepOutcomes.groupId, groupId), eq(groupStepOutcomes.interventionKey, step)));
+    return ok(undefined);
+  }
+  const changes = answerChanges(answer);
+  await db
+    .insert(groupStepOutcomes)
+    .values({ groupId, interventionKey: step, ...changes })
+    .onConflictDoUpdate({
+      target: [groupStepOutcomes.groupId, groupStepOutcomes.interventionKey],
+      set: { ...changes, updatedAt: new Date() },
+    });
+  return ok(undefined);
 }
 
 /** One invitation lets one person in, once. */

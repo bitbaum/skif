@@ -36,6 +36,8 @@ import {
 } from "@/config/ratings";
 import {
   COMPLAINT_CATEGORY_KEYS,
+  COMPLAINT_CIRCUMSTANCES_MAX,
+  COMPLAINT_CONTACT_MAX,
   COMPLAINT_TEXT_MAX,
 } from "@/config/complaints";
 import { COMPLAINT_ACTIONS } from "./complaints";
@@ -182,6 +184,16 @@ export const complaintInput = z.object({
   body: required(COMPLAINT_TEXT_MAX),
 });
 export type ComplaintInput = z.infer<typeof complaintInput>;
+
+/** From the public page: no booking and no account. */
+export const publicComplaintInput = complaintInput.extend({
+  category: z.enum(COMPLAINT_CATEGORY_KEYS).exclude(["SERVICE"]),
+  circumstances: required(COMPLAINT_CIRCUMSTANCES_MAX),
+  contact: trimmed(COMPLAINT_CONTACT_MAX),
+});
+export type PublicComplaintInput = z.infer<typeof publicComplaintInput>;
+
+export const complaintAnswerInput = required(COMPLAINT_TEXT_MAX);
 
 export const complaintActionInput = z.object({
   action: z.enum(COMPLAINT_ACTIONS),

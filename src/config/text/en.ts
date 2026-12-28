@@ -208,6 +208,7 @@ export const EN = {
   footer: {
     more: "Skif",
     privacy: "What Skif keeps",
+    complain: "Complain about our work",
     blog: "Blog",
     roadmap: "Roadmap",
     changelog: "Changelog",
