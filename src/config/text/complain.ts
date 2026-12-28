@@ -3,7 +3,7 @@
  * and of the page where they read the answer, in the four languages.
  */
 import { fillBrand } from "@/config/brand-fill";
-import type { ComplaintCategoryKey } from "@/config/complaints";
+import type { ComplaintCategory } from "@/config/complaints";
 import type { ComplainantStatus } from "@/domain/complaints";
 import type { Locale } from "@/i18n/locales";
 
@@ -14,7 +14,7 @@ export type ComplainWords = {
   /** Before anything else: what this page is not for. */
   danger: string;
   category: string;
-  categories: Record<Exclude<ComplaintCategoryKey, "SERVICE">, string>;
+  categories: Record<Exclude<ComplaintCategory, "SERVICE">, string>;
   circumstances: string;
   circumstancesHint: string;
   body: string;
