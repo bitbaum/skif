@@ -61,6 +61,8 @@
    Secondary text uses Skif's muted ink (AA), not the fleet's lighter grey. */
 :root {
   --ck-bg: var(--surface);
+  --ck-ink: var(--ink);
+  --ck-ink-muted: var(--muted);
   --ck-fg: var(--ink);
   --ck-fg-2: var(--muted);
   --ck-fg-3: var(--muted);

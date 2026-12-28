@@ -2,18 +2,19 @@ import type { OrganisationWords } from "./types";
 
 export const EN: OrganisationWords = {
   name: "For organisations",
-  description: "Emergency wards, clubs, events, shops, care homes, housing: see what your measures do, what they take from people, and ask for a free pilot.",
+  description: "Clubs, events, shared accommodation, hospitals, care homes, shops, housing: see what your measures do, what they take from people, and ask for a free pilot.",
   hero: {
-    statement: "Fewer people hurt. As little freedom lost as possible. Counted.",
-    lead: "A guard firm sells hours, a camera firm sells cameras. {brand} starts with what you do today, agrees with you which numbers matter, and says beforehand what each step will change. Then somebody counts, and we compare.",
+    statement: "Fewer people hurt. Fewer staying away. Counted.",
+    lead: "Guests who no longer come and staff who no longer take the night shift are harm too. A guard firm sells hours, a camera firm sells cameras. {brand} starts with what you do today, says beforehand what each step will change and what it takes from people, and then somebody counts.",
     check: "Check your place",
     ask: "Ask for a free pilot",
   },
   kinds: {
-    ward: { name: "Emergency ward", moment: "Three hours of waiting, nobody says why, and somebody starts to shout.", own: "how often somebody is held down or locked in, and how many of your staff need care themselves." },
+    ward: { name: "Hospital emergency department", moment: "Three hours of waiting, nobody says why, and somebody starts to shout.", own: "how often somebody is held down or locked in, and how many of your staff need care themselves." },
     night: { name: "Club or bar", moment: "Two in the morning, a shove at the bar, and the door has to decide in a second.", own: "how many guests were hurt, by other guests or by the door." },
     event: { name: "Event", moment: "Ten thousand people, one exit everybody knows, and it starts to rain.", own: "how long it takes until help is with somebody." },
     shop: { name: "Shop or counter", moment: "Closing time, one person alone at the till, and somebody who will not leave.", own: "how many of your staff are afraid of a shift." },
+    shelter: { name: "Shared accommodation", moment: "Forty people, two kitchens, one night guard, and the post brings bad news.", own: "how many people feel safe in their own room." },
     care: { name: "Care home", moment: "A resident is frightened at night and hits out at the person helping.", own: "how often somebody is tied, locked in or calmed with drugs." },
     housing: { name: "Housing and neighbourhood", moment: "The lamp by the bicycles has been broken for months, so people take the long way round.", own: "which places people avoid after dark." },
   },
@@ -53,7 +54,7 @@ export const EN: OrganisationWords = {
   howOften: { daily: "Every day", weekly: "Every week", monthly: "Every month", rarely: "More rarely" },
   numbers: {
     hurt: { name: "People hurt", how: "How many needed care. Not how many reports were written: a team that trusts its reports writes more of them." },
-    feltSafe: { name: "People who feel safe", how: "Guests, patients and staff are asked, always with the same question." },
+    feltSafe: { name: "People who feel safe", how: "Guests, patients and staff are asked, always the same two questions: do you feel safe here, and what do you avoid because you do not?" },
     givenUp: { name: "Freedom taken", how: "How often somebody was searched, sent away, held or locked in." },
     watched: { name: "Hours recorded", how: "Hours in which people can be recognised on a recording." },
     putRight: { name: "Put right", how: "Of the people who were hurt, how many say it was put right." },
@@ -129,7 +130,7 @@ export const EN: OrganisationWords = {
     },
     alarm: {
       title: "An alarm button for staff",
-      found: "In one American emergency ward, attacks did not become fewer. Most staff did not wear the button, and help did not come reliably.",
+      found: "In one American emergency department, attacks did not become fewer. Most staff did not wear the button, and help did not come reliably.",
       price: "Only worth it if somebody comes.",
     },
     earlierClosing: {
@@ -139,7 +140,7 @@ export const EN: OrganisationWords = {
     },
     flags: {
       title: "A warning mark in somebody's file",
-      found: "In three emergency wards in Philadelphia, people with a mark waited longer and were examined less. Black patients had one more often than white patients. Whether it protected anybody was not studied.",
+      found: "In three emergency departments in Philadelphia, people with a mark waited longer and were examined less. Black patients had one more often than white patients. Whether it protected anybody was not studied.",
       price: "People carry it long after one bad day.",
     },
     guards: {
@@ -183,7 +184,7 @@ export const EN: OrganisationWords = {
     title: "Safety or security?",
     body: "Security is protection from somebody who means harm. But people are also hurt by a fall, by panic, by an illness, and sometimes by the protection itself. So we use one word, safety, and count all of it.",
   },
-  now: { title: "What you can use today, for free", plan: "A safety plan for your place", protest: "A protest is coming past: the checklist", courses: "Courses for your team" },
+  now: { title: "What you can use today, for free", zurich: "Zürich in numbers: where people get hurt, and what they avoid", plan: "A safety plan for your place", protest: "A protest is coming past: the checklist", courses: "Courses for your team" },
   form: {
     eyebrow: "The pilot",
     title: "Ask for a free pilot",

@@ -77,6 +77,7 @@ export default async function OrganisationsPage({ params }: { params: LocalePara
           <h2 className="font-heading text-2xl font-semibold tracking-display text-fg-primary">{w.now.title}</h2>
           <ul className="mt-4 divide-y divide-subtle border-y border-subtle">
             {[
+              { href: "/zurich", label: w.now.zurich },
               { href: signInTo("/assessments"), label: w.now.plan },
               { href: "/act/protest-near-my-shop", label: w.now.protest },
               { href: "/academy", label: w.now.courses },

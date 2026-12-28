@@ -1,0 +1,161 @@
+{
+  "checked": "2026-12-28",
+  "police": {
+    "year": 2025,
+    "attacks": 2574,
+    "withoutInjury": 55.6,
+    "atHome": 1254,
+    "breakIns": {
+      "count": 2855,
+      "firstYear": 2009,
+      "firstCount": 6820
+    }
+  },
+  "roads": {
+    "year": 2025,
+    "withInjured": 1310
+  },
+  "venues": {
+    "year": 2025,
+    "openLate": 529
+  },
+  "survey": {
+    "year": 2025,
+    "asked": 5161,
+    "feelSafe": 84.6,
+    "avoid": [
+      {
+        "year": 2019,
+        "all": 41.2,
+        "women": 52.8,
+        "men": 29.3
+      },
+      {
+        "year": 2021,
+        "all": 40.7,
+        "women": 49.9,
+        "men": 31.2
+      },
+      {
+        "year": 2023,
+        "all": 42.6,
+        "women": 52.7,
+        "men": 32.3
+      },
+      {
+        "year": 2025,
+        "all": 44.7,
+        "women": 53.9,
+        "men": 35.3
+      }
+    ],
+    "places": [
+      {
+        "key": "langstrasse",
+        "percent": 19.2
+      },
+      {
+        "key": "dark",
+        "percent": 6.6
+      },
+      {
+        "key": "parks",
+        "percent": 5
+      },
+      {
+        "key": "mainStation",
+        "percent": 4.8
+      },
+      {
+        "key": "deserted",
+        "percent": 4.2
+      },
+      {
+        "key": "district4",
+        "percent": 3.9
+      },
+      {
+        "key": "alleys",
+        "percent": 2.9
+      },
+      {
+        "key": "river",
+        "percent": 2.5
+      }
+    ]
+  },
+  "districts": [
+    {
+      "district": 1,
+      "residents": 5526,
+      "attacks": 566,
+      "openLate": 155
+    },
+    {
+      "district": 2,
+      "residents": 37698,
+      "attacks": 143,
+      "openLate": 16
+    },
+    {
+      "district": 3,
+      "residents": 50089,
+      "attacks": 165,
+      "openLate": 43
+    },
+    {
+      "district": 4,
+      "residents": 28437,
+      "attacks": 514,
+      "openLate": 161
+    },
+    {
+      "district": 5,
+      "residents": 15282,
+      "attacks": 147,
+      "openLate": 79
+    },
+    {
+      "district": 6,
+      "residents": 34711,
+      "attacks": 77,
+      "openLate": 6
+    },
+    {
+      "district": 7,
+      "residents": 38717,
+      "attacks": 78,
+      "openLate": 2
+    },
+    {
+      "district": 8,
+      "residents": 17379,
+      "attacks": 114,
+      "openLate": 7
+    },
+    {
+      "district": 9,
+      "residents": 58861,
+      "attacks": 205,
+      "openLate": 15
+    },
+    {
+      "district": 10,
+      "residents": 40471,
+      "attacks": 82,
+      "openLate": 6
+    },
+    {
+      "district": 11,
+      "residents": 76339,
+      "attacks": 345,
+      "openLate": 34
+    },
+    {
+      "district": 12,
+      "residents": 31591,
+      "attacks": 129,
+      "openLate": 5
+    }
+  ]
+}

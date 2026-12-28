@@ -56,7 +56,7 @@ export const PLACE_MEASURES = [
   },
   {
     key: "calmTeam",
-    kinds: ["ward", "care"],
+    kinds: ["shelter", "ward", "care"],
     studiedIn: ["ward"],
     strength: "SOME",
     effects: { hurt: "better", givenUp: "better" },
@@ -66,7 +66,7 @@ export const PLACE_MEASURES = [
   },
   {
     key: "ownNumbers",
-    kinds: ["ward", "night", "event", "shop", "care"],
+    kinds: ["shelter", "ward", "night", "event", "shop", "care"],
     studiedIn: ["ward"],
     strength: "SOME",
     effects: { hurt: "better" },
@@ -106,7 +106,7 @@ export const PLACE_MEASURES = [
   },
   {
     key: "followUp",
-    kinds: ["ward", "night", "event", "care"],
+    kinds: ["shelter", "ward", "night", "event", "care"],
     studiedIn: ["ward"],
     strength: "WEAK",
     effects: { hurt: "better", putRight: "better" },
@@ -143,7 +143,7 @@ export const PLACE_MEASURES = [
   },
   {
     key: "training",
-    kinds: ["ward", "shop", "care"],
+    kinds: ["shelter", "ward", "shop", "care"],
     studiedIn: ["ward", "care"],
     strength: "WEAK",
     effects: { hurt: "none" },
@@ -173,7 +173,7 @@ export const PLACE_MEASURES = [
   },
   {
     key: "lighting",
-    kinds: ["night", "event", "shop", "housing"],
+    kinds: ["shelter", "night", "event", "shop", "housing"],
     studiedIn: ["housing"],
     strength: "GOOD",
     effects: { hurt: "mixed", feltSafe: "better" },
@@ -186,7 +186,7 @@ export const PLACE_MEASURES = [
   },
   {
     key: "alarm",
-    kinds: ["ward", "shop", "care"],
+    kinds: ["shelter", "ward", "shop", "care"],
     studiedIn: ["ward"],
     strength: "WEAK",
     effects: { hurt: "none" },
@@ -216,7 +216,7 @@ export const PLACE_MEASURES = [
   },
   {
     key: "guards",
-    kinds: ["ward", "night", "event", "shop", "housing"],
+    kinds: ["shelter", "ward", "night", "event", "shop", "housing"],
     studiedIn: ["night"],
     strength: "SOME",
     effects: { hurt: "mixed", givenUp: "worse" },
@@ -229,7 +229,7 @@ export const PLACE_MEASURES = [
   },
   {
     key: "bodyCameras",
-    kinds: ["ward", "event", "shop"],
+    kinds: ["shelter", "ward", "event", "shop"],
     studiedIn: ["ward"],
     strength: "WEAK",
     effects: { hurt: "none", watched: "worse" },
@@ -242,7 +242,7 @@ export const PLACE_MEASURES = [
   },
   {
     key: "cameras",
-    kinds: ["ward", "night", "event", "shop", "care", "housing"],
+    kinds: ["shelter", "ward", "night", "event", "shop", "care", "housing"],
     studiedIn: ["housing"],
     strength: "GOOD",
     effects: { hurt: "none", watched: "worse" },

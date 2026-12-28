@@ -8,7 +8,7 @@
  * that lowers the first and quietly ruins the third has not made a place
  * safer; with one score nobody would see it.
  */
-export const PLACE_KINDS = ["ward", "night", "event", "shop", "care", "housing"] as const;
+export const PLACE_KINDS = ["night", "event", "shelter", "ward", "care", "shop", "housing"] as const;
 export type PlaceKind = (typeof PLACE_KINDS)[number];
 export const isPlaceKind = (value: unknown): value is PlaceKind => (PLACE_KINDS as readonly unknown[]).includes(value);
 
@@ -16,7 +16,8 @@ export const isPlaceKind = (value: unknown): value is PlaceKind => (PLACE_KINDS 
  * What is counted.
  *  - hurt: people hurt badly enough to need care. Never "reports": a team that
  *    starts to trust its reporting writes more of them, and looks worse.
- *  - feltSafe: the share who say they feel safe here.
+ *  - feltSafe: the share who say they feel safe here. The same people are asked
+ *    what they avoid: harm also falls when people stay away, and that is no gain.
  *  - givenUp: what people had to put up with for it: searched, sent away, held.
  *  - watched: hours in which people are recorded so that they can be recognised.
  *  - putRight: of the people hurt, the share who say it was put right.
