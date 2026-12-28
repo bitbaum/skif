@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildSafetyPlan, type PlanInput } from "./safety-plan";
-import { lessonsFrom, outcomeSentence, type StepOutcome } from "./step-outcomes";
+import { answerChanges, lessonsFrom, outcomeSentence, readStepAnswer, type StepOutcome } from "./step-outcomes";
 
 const input = (overrides: Partial<PlanInput> = {}): PlanInput => ({
   environment: "HOME",
@@ -53,5 +53,20 @@ describe("what a plan learns from Did it help?", () => {
     expect(outcomeSentence({ status: "DONE", helped: null })).toBe("Done.");
     expect(outcomeSentence({ status: "DONE", helped: "NO" })).toMatch(/suggests something else/);
     expect(outcomeSentence({ status: "DONE", helped: "YES" })).toMatch(/counts it/);
+  });
+
+  it("reads only the answers the buttons send, and lets \"not for me\" clear \"did it help?\"", () => {
+    expect(readStepAnswer("YES")).toEqual({ status: "DONE", helped: "YES" });
+    expect(readStepAnswer("UNDO")).toBeNull();
+    for (const odd of ["", "toString", "done", null, 3]) expect(readStepAnswer(odd)).toBeUndefined();
+    expect(answerChanges({ status: "NOT_FOR_ME", helped: "YES" })).toEqual({ status: "NOT_FOR_ME", helped: null });
+    // "Done" again keeps what was said about whether it helped.
+    expect(answerChanges({ status: "DONE" })).toEqual({ status: "DONE" });
+  });
+
+  it("tells a shared plan's step what happens now, not next time", () => {
+    for (const o of [{ status: "NOT_FOR_ME", helped: null }, { status: "DONE", helped: "NO" }] as const) {
+      expect(outcomeSentence(o, true)).toMatch(/plan suggests something else/);
+    }
   });
 });

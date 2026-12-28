@@ -201,6 +201,7 @@ export const DE: SiteWords = {
   footer: {
     more: "Skif",
     privacy: "Was Skif speichert",
+    complain: "Beschwerde einreichen",
     blog: "Blog",
     roadmap: "Roadmap",
     changelog: "Änderungen",

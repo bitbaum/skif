@@ -5,7 +5,8 @@ import { redirect } from "next/navigation";
 import type { ActionState } from "@/components/action-form";
 import { getDb } from "@/db/client";
 import { describeIssue, formFields, groupAnswersInput, groupInput, groupMemberName, idInput } from "@/domain/inputs";
-import { createGroup, inviteToGroup, joinGroup, leaveGroup, saveGroupAnswers, withdrawInvite } from "@/server/groups";
+import { readStepAnswer } from "@/domain/step-outcomes";
+import { createGroup, inviteToGroup, joinGroup, leaveGroup, saveGroupAnswers, setGroupStep, withdrawInvite } from "@/server/groups";
 import { checkRateLimit } from "@/server/rate-limit";
 import { requireViewer } from "@/server/viewer";
 
@@ -74,4 +75,14 @@ export async function leaveAction(_: ActionState, form: FormData): Promise<Actio
   if (!result.success) return { error: result.error };
   revalidatePath("/assessments");
   redirect(result.data ? `/assessments/${result.data}` : "/assessments");
+}
+
+/** "We did this", "Not for us", "Did it help?" under a shared step. */
+export async function groupStepAction(group: string, form: FormData): Promise<void> {
+  const viewer = await requireViewer();
+  const id = idInput.safeParse(group);
+  const answer = readStepAnswer(form.get("answer"));
+  if (!id.success || answer === undefined) return;
+  await setGroupStep(getDb(), viewer.sub, id.data, String(form.get("step") ?? ""), answer);
+  revalidatePath(`/groups/${id.data}`);
 }

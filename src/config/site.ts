@@ -201,6 +201,7 @@ export function siteText(locale: Locale) {
         title: w.footer.more,
         links: [
           { href: "/privacy", label: w.footer.privacy },
+          { href: "/complain", label: w.footer.complain },
           { href: "/blog", label: w.footer.blog },
           { href: "/roadmap", label: w.footer.roadmap },
           { href: "/changelog", label: w.footer.changelog },

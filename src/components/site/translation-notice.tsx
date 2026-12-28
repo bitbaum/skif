@@ -27,6 +27,7 @@ const TRANSLATED: readonly string[] = [
   "/research/science-of-safety",
   "/research/protective-methods",
   "/for-a-friend",
+  "/complain",
   "/emergency/card",
   "/act/after-a-theft/brochure",
   "/credits",
@@ -34,6 +35,8 @@ const TRANSLATED: readonly string[] = [
 
 function isTranslated(path: string, locale: Locale): boolean {
   if (TRANSLATED.includes(path)) return true;
+  // The page where someone reads the answer to their complaint.
+  if (path.startsWith("/complain/")) return true;
   // Checklists and fields: their own words and the guides they link to.
   if (/^\/(act|safety)\/[^/]+$/.test(path)) return true;
   if (path === "/guides") return allGuidesTranslated(GUIDES_SLUGS, locale);

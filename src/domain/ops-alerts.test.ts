@@ -113,4 +113,12 @@ describe("composeOpsAlert", () => {
     const booked = opsAlertKey({ kind: "BOOKING_NEEDS_ASSIGNING", bookingId: BOOKING });
     expect(new Set([first, second, booked]).size).toBe(3);
   });
+
+  it("sends a complaint to its own page, with nothing of what it says", () => {
+    const complaintId = "3f2a9c1e-7b4d-4e8a-9c21-5d6e7f809a1b";
+    const alert = composeOpsAlert({ kind: "COMPLAINT_FILED", complaintId }, { recipients: ["ops@skif.ch"], origin: ORIGIN });
+    expect(alert.text).toContain(`/ops/complaints/${complaintId}`);
+    expect(alert.text).toContain("3F2A9C1E");
+    expect(alert.idempotencyKey).toBe(`skif-complaint_filed-${complaintId}`);
+  });
 });

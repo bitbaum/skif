@@ -5,11 +5,11 @@ import { z } from "zod";
 import type { ActionState } from "@/components/action-form";
 import { getDb } from "@/db/client";
 import { BOOKING_LIMITS } from "@/config/services";
-import { complaintActionInput, describeIssue, formFields, idInput, incidentReviewInput } from "@/domain/inputs";
+import { complaintActionInput, complaintAnswerInput, describeIssue, formFields, idInput, incidentReviewInput } from "@/domain/inputs";
 import { OPS_STEP_KEYS } from "@/config/ops-checklist";
 import { audit } from "@/server/audit";
 import { recordOpsStep } from "@/server/ops-steps";
-import { actOnComplaint } from "@/server/complaints";
+import { actOnComplaint, answerComplaint, linkComplaint } from "@/server/complaints";
 import { replyToMail, setHandled } from "@/server/mail";
 import { reviewIncident } from "@/server/feedback";
 import { applyBookingAction } from "@/server/lifecycle";
@@ -108,6 +108,31 @@ export async function opsComplaintAction(_: ActionState, form: FormData): Promis
   if (!result.success) return { error: result.error };
   revalidatePath(`/ops/complaints/${id.data}`);
   revalidatePath("/ops");
+  return null;
+}
+
+/** What the person who complained reads: a customer on their booking, anyone
+ * else on the page whose address they were given. */
+export async function answerComplaintAction(_: ActionState, form: FormData): Promise<ActionState> {
+  await requireOps();
+  const id = idInput.safeParse(form.get("complaintId"));
+  if (!id.success) return { error: "Complaint not found" };
+  const answer = complaintAnswerInput.safeParse(form.get("answer"));
+  if (!answer.success) return { error: describeIssue(answer.error) };
+  const result = await answerComplaint(getDb(), id.data, answer.data);
+  if (!result.success) return { error: result.error };
+  revalidatePath(`/ops/complaints/${id.data}`);
+  return null;
+}
+
+/** Operations found the job a public complaint is about. */
+export async function linkComplaintAction(_: ActionState, form: FormData): Promise<ActionState> {
+  await requireOps();
+  const id = idInput.safeParse(form.get("complaintId"));
+  if (!id.success) return { error: "Complaint not found" };
+  const result = await linkComplaint(getDb(), id.data, String(form.get("reference") ?? ""));
+  if (!result.success) return { error: result.error };
+  revalidatePath(`/ops/complaints/${id.data}`);
   return null;
 }
 

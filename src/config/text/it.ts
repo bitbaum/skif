@@ -201,6 +201,7 @@ export const IT: SiteWords = {
   footer: {
     more: "Skif",
     privacy: "Cosa conserva Skif",
+    complain: "Fare un reclamo",
     blog: "Blog",
     roadmap: "Tabella di marcia",
     changelog: "Novità",

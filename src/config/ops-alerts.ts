@@ -5,8 +5,9 @@
  * no report text. It says what happened, gives a short booking reference and
  * links to the page where a signed-in operator sees the rest.
  */
+import { brand } from "./brand";
 import { PUBLIC_ORIGIN } from "./site";
-export const OPS_ALERT_KINDS = ["BOOKING_NEEDS_ASSIGNING", "INCIDENT_FILED", "PROTECTOR_APPLIED"] as const;
+export const OPS_ALERT_KINDS = ["BOOKING_NEEDS_ASSIGNING", "INCIDENT_FILED", "PROTECTOR_APPLIED", "COMPLAINT_FILED"] as const;
 export type OpsAlertKind = (typeof OPS_ALERT_KINDS)[number];
 
 /** The sender's display name when RESEND_FROM is unset (mail-kit's fleet convention). */
@@ -36,6 +37,12 @@ export const OPS_ALERT_COPY: Record<
     headline: "Someone has applied to be a Protector, and the application is waiting for Operations.",
     action: "Review the application",
     refLabel: "Application",
+  },
+  COMPLAINT_FILED: {
+    subject: (ref) => `${brand.name}: complaint ${ref}`,
+    headline: "Someone has complained, and the complaint is waiting for Operations.",
+    action: "Read the complaint",
+    refLabel: "Complaint",
   },
 };
 

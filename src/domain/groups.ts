@@ -12,6 +12,7 @@ import { groupKind, LIMITS_FOR_EVERYONE, LIMITS_OF_ONE_PERSON, type GroupDecides
 import type { Leans } from "@/config/interventions";
 import type { AssessmentInput } from "./inputs";
 import { buildSafetyPlan, type SafetyPlan } from "./safety-plan";
+import type { PlanLessons } from "./step-outcomes";
 
 /** What one member puts in for the group: the assessment's questions, without
  * the place (it is the group's). */
@@ -62,8 +63,13 @@ export function sharedLeans(all: readonly Leans[]): Leans {
 const inOrder = <K extends string>(keys: readonly K[], lists: readonly (readonly K[])[]) =>
   keys.filter((k) => lists.some((l) => l.includes(k)));
 
-/** The group's plan, or null while nobody has answered. */
-export function buildGroupPlan(kind: GroupKind, members: readonly GroupMemberInput[]): SafetyPlan | null {
+/** The group's plan, or null while nobody has answered. `lessons` is what the
+ * group said about its own steps, never what a member said about theirs. */
+export function buildGroupPlan(
+  kind: GroupKind,
+  members: readonly GroupMemberInput[],
+  lessons?: PlanLessons,
+): SafetyPlan | null {
   const answers = members.flatMap((m) => (m.answers ? [m.answers] : []));
   if (answers.length === 0) return null;
   const { decides, environment } = groupKind(kind);
@@ -82,5 +88,6 @@ export function buildGroupPlan(kind: GroupKind, members: readonly GroupMemberInp
     constraints: [...LIMITS_FOR_EVERYONE, ...LIMITS_OF_ONE_PERSON, ...sharedLimits(kind, members)],
     budget: sharedBudget(decides, answers.map((a) => a.budget)),
     leans: sharedLeans(members.map((m) => m.leans)),
+    lessons,
   });
 }

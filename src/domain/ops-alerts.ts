@@ -9,7 +9,8 @@ import { OPS_ALERT_COPY, OPS_ALERT_FOOTER } from "@/config/ops-alerts";
 export type OpsAlertEvent =
   | { kind: "BOOKING_NEEDS_ASSIGNING"; bookingId: string }
   | { kind: "INCIDENT_FILED"; bookingId: string; reportId: string }
-  | { kind: "PROTECTOR_APPLIED"; protectorId: string };
+  | { kind: "PROTECTOR_APPLIED"; protectorId: string }
+  | { kind: "COMPLAINT_FILED"; complaintId: string };
 
 export type OpsAlert = {
   to: string[];
@@ -74,12 +75,14 @@ export function bookingReference(id: string): string {
 /** The id an event is about, for its reference and its key. */
 function subjectId(event: OpsAlertEvent): string {
   if (event.kind === "PROTECTOR_APPLIED") return event.protectorId;
+  if (event.kind === "COMPLAINT_FILED") return event.complaintId;
   return event.kind === "INCIDENT_FILED" ? event.reportId : event.bookingId;
 }
 
-/** The reference Operations quotes for an event: the booking's, or the application's. */
+/** The reference Operations quotes for an event: the booking's, or the
+ * application's or complaint's own. */
 export function alertReference(event: OpsAlertEvent): string {
-  return bookingReference(event.kind === "PROTECTOR_APPLIED" ? event.protectorId : event.bookingId);
+  return bookingReference("bookingId" in event ? event.bookingId : subjectId(event));
 }
 
 /** One key per event (per incident, not per booking: a job can have several). */
@@ -90,9 +93,9 @@ export function opsAlertKey(event: OpsAlertEvent): string {
 /** Absolute link to the Operations page the event is about. */
 export function opsLink(event: OpsAlertEvent, origin: string): string {
   const path =
-    event.kind === "PROTECTOR_APPLIED"
-      ? `/ops/protectors/${encodeURIComponent(event.protectorId)}`
-      : `/ops/bookings/${encodeURIComponent(event.bookingId)}`;
+    "bookingId" in event
+      ? `/ops/bookings/${encodeURIComponent(event.bookingId)}`
+      : `/ops/${event.kind === "PROTECTOR_APPLIED" ? "protectors" : "complaints"}/${encodeURIComponent(subjectId(event))}`;
   return new URL(path, new URL(origin).origin).href;
 }
 

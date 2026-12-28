@@ -272,10 +272,13 @@ export function PlanSteps({
   plan,
   outcomes,
   answer,
+  shared = false,
 }: {
   plan: SafetyPlan;
   outcomes?: ReadonlyMap<string, StepOutcome>;
   answer?: (form: FormData) => Promise<void>;
+  /** A plan several people share. */
+  shared?: boolean;
 }) {
   const steps = planSteps(plan);
   if (steps.length === 0) return null;
@@ -294,7 +297,7 @@ export function PlanSteps({
                   {needsPurchase(i.kind) ? <Badge>{costLabel(i.cost)}</Badge> : <Badge tone="accent">Nothing to buy</Badge>}
                 </span>
                 <span className="block text-muted">For: {step.concerns.map(concernLabel).join(" · ")}</span>
-                {answer && <StepOutcomeControls stepKey={step.key} outcome={outcomes?.get(step.key)} action={answer} />}
+                {answer && <StepOutcomeControls stepKey={step.key} outcome={outcomes?.get(step.key)} action={answer} shared={shared} />}
               </div>
             </li>
           );

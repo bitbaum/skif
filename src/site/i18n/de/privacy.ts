@@ -29,7 +29,7 @@ export const PRIVACY_DE: SitePage = {
         ],
         [
           "Pläne, die du teilst",
-          "Der Name des Haushalts, dein Name darin und was du dafür angibst. Offene Einladungen bleiben gespeichert, bis sie benutzt oder zurückgezogen werden, und gelten höchstens sieben Tage. Gehst du, wird dein Teil sofort gelöscht.",
+          "Der Name des Haushalts, dein Name darin, was du dafür angibst und was die Gruppe über ihre Schritte gesagt hat, ohne wer es war. Offene Einladungen bleiben gespeichert, bis sie benutzt oder zurückgezogen werden, und gelten höchstens sieben Tage. Gehst du, wird dein Teil sofort gelöscht.",
           "Die anderen sehen den Plan und die Grenzen, die er einhält, nie, von wem eine Antwort oder Grenze stammt. In einem kleinen Haushalt lässt es sich oft erraten.",
         ],
         [
@@ -38,6 +38,7 @@ export const PRIVACY_DE: SitePage = {
           "Du, der Betrieb und der Protector — den Treffpunkt erst, nachdem er angenommen hat",
         ],
         ["Beschwerden", "Was du vorbringst, die Antwort und der Entscheid.", "Du, der Betrieb und der betroffene Protector"],
+        ["Beschwerden ohne Buchung", "Was passiert ist, wann und wo, und wie wir dich erreichen, wenn du es angibst. Nach einem Namen fragen wir nicht. Die Adresse, unter der du die Antwort liest, wird nur als Hash gespeichert.", "Der Betrieb. Der Protector bekommt dessen Worte, nie deine. Wer die Adresse hat, liest die Antwort und den Entscheid."],
         ["Zugriffsprotokoll", "Welche Person im Betrieb einen heiklen Eintrag geöffnet hat, und wann.", "Der Betrieb"],
           ["Rückmelde-Warnung (nur wenn du dafür den Server von {brand} einschaltest)", "Die Frist, die Push-Abos deiner Kontakte und nur auf deinen Wunsch dein letzter bekannter Ort. Kein Konto, kein Name, keine Nachricht. Gelöscht, wenn du dich zurückmeldest, oder 24 Stunden nach der Warnung.", "{brand}s Systeme; deine Kontakte bekommen die Warnung und den Ort"],
           ["Übergabe-Schritte", "Ob zu einer Buchung ein Leihgerät übergeben wurde oder eine Begleitung stattfand, durch wen und wann.", "Der Betrieb"],

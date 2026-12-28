@@ -119,6 +119,7 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
               {myComplaints.map((c) => (
                 <li key={c.id}>
                   {complaintCategoryLabel(c.category)} — <strong>{c.status}</strong>
+                  {c.answer && <span className="block whitespace-pre-wrap text-muted">Operations: {c.answer}</span>}
                 </li>
               ))}
             </ul>
