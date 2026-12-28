@@ -88,6 +88,13 @@ describe("composeOpsAlert", () => {
     expect(alert.idempotencyKey).toBe(opsAlertKey(event));
   });
 
+  it.each(events)("$kind wears the site's look: its heading, its mark and one button", (event) => {
+    const { html } = composeOpsAlert(event, { recipients: ["ops@skif.ch"], origin: ORIGIN });
+    expect(html).toContain("<h1");
+    expect(html).toContain("/app-icons/icon-192.png");
+    expect(html).toContain("#2f5d50");
+  });
+
   it("carries no personal or location data, even when the event object is handed some", () => {
     // Whatever a caller might accidentally pass along, composition reads only ids and kind.
     const leaky = {

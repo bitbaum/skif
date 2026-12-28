@@ -20,6 +20,8 @@ export const RATE_LIMITS = {
   TRANSCRIBE: { limit: 30, windowMs: HOUR, per: "person" },
   // Starting a shared plan, or inviting someone to one.
   GROUP: { limit: 30, windowMs: HOUR, per: "person" },
+  // Each one mails the people who run the service.
+  OPS_LINK: { limit: 3, windowMs: HOUR, per: "person" },
   // Generous for coordinating a meeting, tight enough to stop a flood.
   MESSAGE: { limit: 60, windowMs: 10 * MINUTE, per: "person" },
   // Arming or joining a check-in needs no account.

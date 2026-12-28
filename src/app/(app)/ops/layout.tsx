@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { getLocale } from "next-intl/server";
+import { OpsAccessRequest } from "@/components/ops-access";
 import { NoFeedbackWidget } from "@/components/no-feedback-widget";
 import { ACTION } from "@/components/site/shell";
 import { wordsFor } from "@/config/text";
 import { DEFAULT_LOCALE, isLocale } from "@/i18n/locales";
-import { requireViewer } from "@/server/viewer";
+import { opsMailStatus } from "@/server/ops-alerts";
+import { currentPath, requireViewer } from "@/server/viewer";
+import { askForOpsAction } from "../account/operations/actions";
 
 /** Other people's bookings, incidents and complaints: no Loki widget here. */
 export default async function OpsLayout({ children }: { children: React.ReactNode }) {
@@ -21,6 +24,7 @@ export default async function OpsLayout({ children }: { children: React.ReactNod
         <Link href="/assessments" className={`${ACTION.primary} mt-6`}>
           {w.opsDeniedBack}
         </Link>
+        {opsMailStatus() === "configured" && <OpsAccessRequest action={askForOpsAction} path={await currentPath()} />}
       </>
     );
   }

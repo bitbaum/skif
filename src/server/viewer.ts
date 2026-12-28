@@ -1,8 +1,13 @@
 import "server-only";
+import { returnPath } from "@bitbaum/accountkit/orangecat";
+import { isStaff } from "@bitbaum/accountkit/auth/roles";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { authConfig } from "@/config/auth";
+import { signInTo } from "@/config/site";
 import { getDb } from "@/db/client";
+import { REQUESTED_PATH_HEADER } from "@/i18n/requested-path";
 import { getProtectorBySub, type Protector } from "./protectors";
 
 export type Viewer = {
@@ -12,8 +17,9 @@ export type Viewer = {
   protector: Protector | null;
 };
 
-/** The signed-in person, or null. Roles are derived, never stored on a user:
- * Operations from SKIF_OPS_SUBS, Protector from a protectors row. */
+/** The signed-in person, or null. Operations: named in SKIF_OPS_SUBS, or an
+ * account that opened the mailed Operations link (src/server/ops-access.ts).
+ * Protector: a protectors row. */
 export async function getViewer(): Promise<Viewer | null> {
   const session = await auth();
   const sub = session?.user?.id;
@@ -21,7 +27,7 @@ export async function getViewer(): Promise<Viewer | null> {
   return {
     sub,
     name: session.user?.name ?? "",
-    isOps: authConfig.opsSubs.has(sub),
+    isOps: authConfig.opsSubs.has(sub) || isStaff(session.user.role),
     protector: await getProtectorBySub(getDb(), sub),
   };
 }
@@ -31,9 +37,17 @@ export function isLokiWatcher(sub: string): boolean {
   return authConfig.lokiWatchSubs.has(sub);
 }
 
+/** The page being asked for (src/proxy.ts), or "" outside the signed-in pages. */
+export async function currentPath(): Promise<string> {
+  return returnPath((await headers()).get(REQUESTED_PATH_HEADER) ?? undefined, "");
+}
+
 export async function requireViewer(): Promise<Viewer> {
   const viewer = await getViewer();
-  if (!viewer) redirect("/signin");
+  if (!viewer) {
+    const path = await currentPath();
+    redirect(path ? signInTo(path, "sign-in") : "/signin");
+  }
   return viewer;
 }
 

@@ -74,8 +74,10 @@ src/components/ UI
 drizzle/        committed SQL migrations
 ```
 
-Roles are derived, not stored on a user: **Operations** = actor ids listed in
-`SKIF_OPS_SUBS`; **Protector** = a row in `protectors` (applied → approved by
+**Operations** = actor ids listed in `SKIF_OPS_SUBS`, plus accounts that opened
+the link `/ops` mails to `SKIF_OPS_EMAIL` (`src/server/ops-access.ts`: it takes
+that mailbox and the account that asked, together; recorded in `admin_events`);
+**Protector** = a row in `protectors` (applied → approved by
 Operations); everyone signed in is a **customer**.
 
 ## Run it locally
@@ -90,7 +92,8 @@ pnpm dev
 
 Create an account at `/signin?mode=create` with any address and password.
 For Operations, put that account's id (`SELECT id FROM users`) in
-`SKIF_OPS_SUBS` and restart.
+`SKIF_OPS_SUBS` and restart, or, with mail set up, press «Email me the link» on
+`/ops`.
 
 ## Accounts
 
