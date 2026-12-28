@@ -70,13 +70,19 @@ export const OPS_ACCESS_MAIL = {
 /** The same step on the screen. */
 export const OPS_ACCESS_PAGE = {
   ask: {
-    title: "Do you run this service?",
-    body: "We send a link to the address that gets the Operations alerts. Open it in this browser, and this account can open Operations from then on.",
+    title: `You run ${brand.name}, or work for it`,
+    steps: [
+      `Press the button. We email a link to the team's address, the one that gets ${brand.name}'s alerts.`,
+      "Open that email and its link in this browser. From then on, this account has access.",
+    ],
     action: "Email me the link",
   },
+  /** What waits behind the step, when a link to one thing led here. */
+  waiting: { complaints: "The complaint you opened", bookings: "The booking you opened", protectors: "The application you opened" },
+  waitingRest: "comes up as soon as you have access.",
   sent: {
-    title: "Check your inbox",
-    body: "The link is on its way to the address that gets the Operations alerts. Open it in this browser within 20 minutes.",
+    title: "Now open your email",
+    body: `The link is on its way to the address that gets ${brand.name}'s alerts. It works for 20 minutes, in this browser.`,
   },
   confirm: {
     title: "Open Operations for this account",

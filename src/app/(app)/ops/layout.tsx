@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { getLocale } from "next-intl/server";
 import { OpsAccessRequest } from "@/components/ops-access";
 import { NoFeedbackWidget } from "@/components/no-feedback-widget";
-import { ACTION } from "@/components/site/shell";
+import { ButtonLink, Card, PageHeader } from "@/components/ui";
+import { fillBrand } from "@/config/brand-fill";
 import { wordsFor } from "@/config/text";
 import { DEFAULT_LOCALE, isLocale } from "@/i18n/locales";
 import { opsMailStatus } from "@/server/ops-alerts";
@@ -14,17 +14,26 @@ export default async function OpsLayout({ children }: { children: React.ReactNod
   const viewer = await requireViewer();
   const found = await getLocale();
   const locale = isLocale(found) ? found : DEFAULT_LOCALE;
-  const w = wordsFor(locale).mySkif;
+  const closed = fillBrand(wordsFor(locale).mySkif.opsClosed);
   if (!viewer.isOps) {
     return (
       <>
         <NoFeedbackWidget />
-        <h1 className="font-heading text-3xl font-semibold tracking-display text-fg-primary">{w.ops}</h1>
-        <p className="mt-4 max-w-prose leading-relaxed text-fg-secondary">{w.opsDenied}</p>
-        <Link href="/assessments" className={`${ACTION.primary} mt-6`}>
-          {w.opsDeniedBack}
-        </Link>
-        {opsMailStatus() === "configured" && <OpsAccessRequest action={askForOpsAction} path={await currentPath()} />}
+        <PageHeader title={closed.title} lead={closed.lead} />
+        <div className="grid max-w-4xl items-start gap-6 md:grid-cols-2">
+          {opsMailStatus() === "configured" && <OpsAccessRequest action={askForOpsAction} path={await currentPath()} />}
+          <Card title={closed.yours.title}>
+            <p className="leading-relaxed text-fg-secondary">{closed.yours.body}</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <ButtonLink variant="secondary" href="/assessments">
+                {closed.yours.plan}
+              </ButtonLink>
+              <ButtonLink variant="secondary" href="/bookings">
+                {closed.yours.bookings}
+              </ButtonLink>
+            </div>
+          </Card>
+        </div>
       </>
     );
   }
