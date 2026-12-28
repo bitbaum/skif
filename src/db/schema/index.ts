@@ -14,6 +14,7 @@ export * from "./complaints";
 export * from "./groups";
 export * from "./mail";
 export * from "./managers";
+export * from "./organisations";
 export * from "./outcomes";
 export * from "./people";
 export * from "./shared";

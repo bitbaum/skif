@@ -13,6 +13,7 @@ export const RATE_LIMITS = {
   COMPLAINT: { limit: 5, windowMs: HOUR, per: "person" },
   // From the public page, with no account.
   PUBLIC_COMPLAINT: { limit: 5, windowMs: HOUR, per: "ip" },
+  ORGANISATION_REQUEST: { limit: 5, windowMs: HOUR, per: "ip" },
   APPLY: { limit: 5, windowMs: 24 * HOUR, per: "person" },
   // Each call spends a share of a free model tier the whole app lives on.
   FORM_ASSIST: { limit: 20, windowMs: HOUR, per: "person" },

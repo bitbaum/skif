@@ -12,7 +12,8 @@ export type OpsAlertEvent =
   | { kind: "BOOKING_NEEDS_ASSIGNING"; bookingId: string }
   | { kind: "INCIDENT_FILED"; bookingId: string; reportId: string }
   | { kind: "PROTECTOR_APPLIED"; protectorId: string }
-  | { kind: "COMPLAINT_FILED"; complaintId: string };
+  | { kind: "COMPLAINT_FILED"; complaintId: string }
+  | { kind: "ORGANISATION_ASKED"; organisationId: string };
 
 export type OpsAlert = {
   to: string[];
@@ -78,6 +79,7 @@ export function bookingReference(id: string): string {
 function subjectId(event: OpsAlertEvent): string {
   if (event.kind === "PROTECTOR_APPLIED") return event.protectorId;
   if (event.kind === "COMPLAINT_FILED") return event.complaintId;
+  if (event.kind === "ORGANISATION_ASKED") return event.organisationId;
   return event.kind === "INCIDENT_FILED" ? event.reportId : event.bookingId;
 }
 
@@ -92,12 +94,15 @@ export function opsAlertKey(event: OpsAlertEvent): string {
   return `skif-${event.kind.toLowerCase()}-${subjectId(event)}`;
 }
 
+/** Where an event that is not about a booking opens. */
+const SECTION = { PROTECTOR_APPLIED: "protectors", COMPLAINT_FILED: "complaints", ORGANISATION_ASKED: "organisations" } as const;
+
 /** Absolute link to the Operations page the event is about. */
 export function opsLink(event: OpsAlertEvent, origin: string): string {
   const path =
     "bookingId" in event
-      ? `/ops/bookings/${encodeURIComponent(event.bookingId)}`
-      : `/ops/${event.kind === "PROTECTOR_APPLIED" ? "protectors" : "complaints"}/${encodeURIComponent(subjectId(event))}`;
+      ? `/manage/bookings/${encodeURIComponent(event.bookingId)}`
+      : `/manage/${SECTION[event.kind]}/${encodeURIComponent(subjectId(event))}`;
   return new URL(path, new URL(origin).origin).href;
 }
 

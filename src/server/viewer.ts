@@ -1,5 +1,6 @@
 import "server-only";
 import { returnPath } from "@bitbaum/accountkit/orangecat";
+import type { ManagerActor } from "@bitbaum/accountkit/auth/managers";
 import { isStaff } from "@bitbaum/accountkit/auth/roles";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -8,6 +9,7 @@ import { authConfig } from "@/config/auth";
 import { signInTo } from "@/config/site";
 import { getDb } from "@/db/client";
 import { REQUESTED_PATH_HEADER } from "@/i18n/requested-path";
+import { managersOn } from "./managers";
 import { getProtectorBySub, type Protector } from "./protectors";
 
 export type Viewer = {
@@ -55,6 +57,16 @@ export async function requireOps(): Promise<Viewer> {
   const viewer = await requireViewer();
   if (!viewer.isOps) redirect("/");
   return viewer;
+}
+
+/** The signed-in person as somebody who runs Skif, or null. Read again in
+ * every action. Somebody named in SKIF_OPS_SUBS without a role is staff. */
+export async function caller(): Promise<ManagerActor | null> {
+  const session = await auth();
+  if (!session) return null;
+  const { accountId, id, role } = session.user;
+  const manager = await managersOn(getDb()).managerOf({ id: accountId, role });
+  return manager ?? (authConfig.opsSubs.has(id) ? { userId: accountId, role: "staff" } : null);
 }
 
 export async function requireApprovedProtector(): Promise<Viewer & { protector: Protector }> {

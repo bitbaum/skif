@@ -7,7 +7,7 @@ import { readOpsLink } from "@/server/ops-access";
 import { requireViewer } from "@/server/viewer";
 import { openOpsAction } from "./actions";
 
-export const metadata: Metadata = { title: "Operations", robots: { index: false }, referrer: "no-referrer" };
+export const metadata: Metadata = { title: "Manage", robots: { index: false }, referrer: "no-referrer" };
 
 /** Where the mailed link lands. It only asks; the button does it. */
 export default async function OpenOperationsPage({ searchParams }: { searchParams: Promise<{ t?: string | string[] }> }) {
@@ -20,7 +20,7 @@ export default async function OpenOperationsPage({ searchParams }: { searchParam
     return (
       <div className="max-w-xl">
         <PageHeader title={title} lead={body} />
-        <Link href="/ops" className={buttonClass.primary}>
+        <Link href="/manage/operations" className={buttonClass.primary}>
           {action}
         </Link>
       </div>

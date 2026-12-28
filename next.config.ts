@@ -38,6 +38,14 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return { beforeFiles: englishRewrites(publicSegments()), afterFiles: [], fallback: [] };
   },
+  // The team's pages were at /ops until December 2026; alert e-mails and
+  // bookmarks still lead there.
+  async redirects() {
+    return [
+      { source: "/ops", destination: "/manage/operations", permanent: true },
+      { source: "/ops/:path+", destination: "/manage/:path+", permanent: true },
+    ];
+  },
   async headers() {
     // Pages here hold preferences, bookings and incidents: never leak a URL
     // to another site, and never let the app be framed.

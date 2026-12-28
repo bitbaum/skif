@@ -126,6 +126,11 @@ export function DefinitionList({ items }: { items: [string, ReactNode][] }) {
   );
 }
 
+/** A day kept as `2026-12-28`, the way every other date is shown. */
+export function formatDay(day: string): string {
+  return new Intl.DateTimeFormat(DISPLAY_LOCALE, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(day));
+}
+
 export function formatWhen(date: Date): string {
   return new Intl.DateTimeFormat(DISPLAY_LOCALE, { dateStyle: "medium", timeStyle: "short", timeZone: TIME_ZONE }).format(
     date,

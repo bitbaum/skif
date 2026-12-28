@@ -6,7 +6,7 @@ import { FEEDBACK_WIDGET } from "@/config/feedback";
 const WIDGET_SCRIPT = `script[src="${FEEDBACK_WIDGET.src}"]`;
 
 /**
- * Keeps the Loki widget off pages holding other people's data (/ops). A
+ * Keeps the Loki widget off pages holding other people's data (/manage). A
  * client-side navigation (a Link, Back) keeps whatever scripts the last page
  * loaded, so if the widget is in this document, or arrives while the page is
  * open, a full load drops it: these pages never render it themselves.

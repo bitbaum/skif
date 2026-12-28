@@ -21,7 +21,7 @@ export function AppNav({ links, className = "" }: { links: AppNavLink[]; classNa
           return (
             <li key={l.href}>
               {l.fullLoad ? (
-                // A full load into /ops leaves the Loki widget behind (ops/layout.tsx).
+                // A full load into /manage leaves the Loki widget behind (its layout).
                 <a href={l.href} aria-current={current} className={linkClass}>
                   {l.label}
                 </a>

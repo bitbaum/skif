@@ -21,6 +21,7 @@ const TRANSLATED: readonly string[] = [
   "/method",
   "/protectors",
   "/business",
+  "/business/asked",
   "/join",
   "/privacy",
   "/research",

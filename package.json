@@ -18,7 +18,9 @@
   "dependencies": {
     "@better-auth/passkey": "^1.7.15",
     "@bitbaum/accountkit": "^0.45.0",
+    "@bitbaum/adminkit": "^0.10.0",
     "@bitbaum/ai-kit": "^1.44.1",
+    "@bitbaum/chartkit": "^0.10.2",
     "@bitbaum/chatkit": "^0.67.1",
     "@bitbaum/design-tokens": "^1.9.2",
     "@bitbaum/mail-kit": "^0.4.1",
@@ -63,7 +65,7 @@
   "bitbaum": {
     "brand": {
       "file": "src/config/brand.ts",
-      "baseline": 418
+      "baseline": 391
     }
   }
 }

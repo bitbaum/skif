@@ -12,7 +12,7 @@ const ENV = {
   SKIF_OPS_EMAIL: "ops@skif.ch",
   AUTH_URL: "https://skif.example.org",
 };
-const ASKED = { accountId: "acc-1", path: "/ops/complaints/27553a56" };
+const ASKED = { accountId: "acc-1", path: "/manage/complaints/27553a56" };
 
 async function person(db: Db, id: string) {
   await db.insert(users).values({ id, name: id, email: `${id}@orangecat.invalid` });
@@ -41,7 +41,7 @@ describe("the Operations link", () => {
     const db = await createTestDb();
     await person(db, "stranger");
     await person(db, "owner");
-    const token = opsLinkToken({ accountId: "stranger", path: "/ops" }, ENV);
+    const token = opsLinkToken({ accountId: "stranger", path: "/manage/operations" }, ENV);
     expect(await openOps(db, token, "owner", ENV)).toBeNull();
     expect(await roleOf(db, "stranger")).toBe("customer");
     expect(await roleOf(db, "owner")).toBe("customer");
@@ -52,7 +52,7 @@ describe("the Operations link", () => {
     const token = opsLinkToken(ASKED, ENV, now);
     expect(readOpsLink(token, ENV, now)).toEqual(ASKED);
     expect(readOpsLink(token, ENV, now + OPS_LINK_TTL_MS + 1)).toBeNull();
-    const forged = Buffer.from(JSON.stringify({ a: "acc-2", p: "/ops", e: now + 1000 })).toString("base64url");
+    const forged = Buffer.from(JSON.stringify({ a: "acc-2", p: "/manage/operations", e: now + 1000 })).toString("base64url");
     expect(readOpsLink(`${forged}.${token.split(".")[1]}`, ENV, now)).toBeNull();
     expect(readOpsLink(token, { ...ENV, BETTER_AUTH_SECRET: "t".repeat(48) }, now)).toBeNull();
     expect(readOpsLink(token, {}, now)).toBeNull();
@@ -60,7 +60,7 @@ describe("the Operations link", () => {
   });
 
   it("never leads off the site", () => {
-    expect(readOpsLink(opsLinkToken({ accountId: "a", path: "//evil.example" }, ENV), ENV)?.path).toBe("/ops");
+    expect(readOpsLink(opsLinkToken({ accountId: "a", path: "//evil.example" }, ENV), ENV)?.path).toBe("/manage/operations");
   });
 
   it("says so when mail is not set up", async () => {

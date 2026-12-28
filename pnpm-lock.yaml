@@ -17,9 +17,15 @@ importers:
       '@bitbaum/accountkit':
         specifier: ^0.45.0
         version: 0.45.0(e4fefd6b20a450bbb7aed31f1925b116)
+      '@bitbaum/adminkit':
+        specifier: ^0.10.0
+        version: 0.10.0(@bitbaum/chartkit@0.10.2(react@19.3.0))(react@19.3.0)
       '@bitbaum/ai-kit':
         specifier: ^1.44.1
         version: 1.44.1(react@19.3.0)
+      '@bitbaum/chartkit':
+        specifier: ^0.10.2
+        version: 0.10.2(react@19.3.0)
       '@bitbaum/chatkit':
         specifier: ^0.67.1
         version: 0.67.1(react@19.3.0)
@@ -318,6 +324,16 @@ packages:
       next:
         optional: true
 
+  '@bitbaum/adminkit@0.10.0':
+    resolution: {integrity: sha512-JBossSdMsYSOfCRbBBvhn0YUv5v189uS9V93asYF6r6zLEPemt8kii4ltoZyG8UQbZxbmbJKFJqLoyCGo3XQqA==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@bitbaum/chartkit': '>=0.10.0'
+      react: '>=18'
+    peerDependenciesMeta:
+      '@bitbaum/chartkit':
+        optional: true
+
   '@bitbaum/ai-kit@1.44.1':
     resolution: {integrity: sha512-BXUsQS2tzWcGJGzPHDgjM2DHgSfzqZTQ3gO75rC+sVL03yj4k5HcngmDDJz8R+zzrC0cjfURR0U+U/HXsOEggg==}
     engines: {node: '>=20'}
@@ -327,6 +343,12 @@ packages:
     peerDependenciesMeta:
       react:
         optional: true
+
+  '@bitbaum/chartkit@0.10.2':
+    resolution: {integrity: sha512-7ud9pe9ACtnHrOzTuSjvdpwDSIt/zfiP4PAN9I/7D2BSC2xY7o3MZdluMKoYYHVz6XnBBrnp5HgJ9KEnfAazow==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      react: '>=18'
 
   '@bitbaum/chatkit@0.67.1':
     resolution: {integrity: sha512-QRvzz1JNPDpWAaWPIyvzwJF4DU25bjB5+GLyY4KEVE9paVVpTDMlItSa6varBplqNjwC17oRpojax5bHCUdtMg==}
@@ -4202,6 +4224,12 @@ snapshots:
       drizzle-orm: 0.45.4(@electric-sql/pglite@0.5.8)(@types/pg@8.23.1)(kysely@0.29.8)(pg@8.23.0)
       next: 16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@22.20.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
 
+  '@bitbaum/adminkit@0.10.0(@bitbaum/chartkit@0.10.2(react@19.3.0))(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
+    optionalDependencies:
+      '@bitbaum/chartkit': 0.10.2(react@19.3.0)
+
   '@bitbaum/ai-kit@1.44.1(react@19.3.0)':
     dependencies:
       '@mozilla/readability': 0.6.0
@@ -4211,6 +4239,10 @@ snapshots:
       react: 19.3.0
     transitivePeerDependencies:
       - canvas
+
+  '@bitbaum/chartkit@0.10.2(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
 
   '@bitbaum/chatkit@0.67.1(react@19.3.0)':
     dependencies:

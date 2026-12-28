@@ -26,8 +26,11 @@ export const VENUE_INTERVENTIONS = [
     cost: "MEDIUM",
     kind: "PROFESSIONAL_SERVICE",
     provider: "DEESCALATION_TRAINER",
-    benefit: "HIGH",
-    evidence: { confidence: "MEDIUM", basis: "SKIF_JUDGMENT" },
+    // Studies in src/config/place-measures.ts: a course for whole bar teams
+    // helped (barTeam); nine studies in health care showed no lasting fall
+    // in attacks (training).
+    benefit: "MEDIUM",
+    evidence: { confidence: "LOW", basis: "RESEARCH" },
     conflictsWith: [],
     coveredBy: "STAFF_TRAINED",
     tradeoffs: "Staff time off the floor; worth repeating as people change.",
@@ -58,8 +61,9 @@ export const VENUE_INTERVENTIONS = [
     cost: "HIGH",
     kind: "PRODUCT",
     provider: "INSTALLER",
+    // 29 studies showed no effect on violence (cameras in place-measures.ts).
     benefit: "LOW",
-    evidence: { confidence: "LOW", basis: "SKIF_JUDGMENT" },
+    evidence: { confidence: "MEDIUM", basis: "RESEARCH" },
     conflictsWith: ["NO_PERSISTENT_RECORDING"],
     tradeoffs: "Films every guest; helps after the fact more than in the moment. Data-protection duties apply.",
     leans: { PRIVACY: 1, HUMAN_TECH: 1, DISCRETION: 1, HARDENING: 1 },

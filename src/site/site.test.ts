@@ -19,7 +19,6 @@ import { fieldConcerns, fieldSteps } from "./fields";
 import { guidePage } from "./guides";
 import { joinPage } from "./join";
 import { methodPage } from "./method";
-import { businessPage } from "./business";
 import { privacyPage } from "./privacy";
 import { protectorsPage } from "./protectors";
 import { citations, researchPage } from "./research";
@@ -46,7 +45,7 @@ function pageExists(href: string): boolean {
   return [join("[locale]", "(public)"), "(app)"].some((group) => existsSync(join(APP, group, path, "page.tsx")));
 }
 
-const CONTENT_PAGES: SitePage[] = [methodPage(), joinPage(), protectorsPage(), privacyPage(), businessPage(), ...GUIDES.map((g) => guidePage(g)), ...RESEARCH.map((r) => researchPage(r))];
+const CONTENT_PAGES: SitePage[] = [methodPage(), joinPage(), protectorsPage(), privacyPage(), ...GUIDES.map((g) => guidePage(g)), ...RESEARCH.map((r) => researchPage(r))];
 
 /** Each language's translated guides, as the site that language shows. */
 const TRANSLATED_GUIDE_PAGES = Object.entries(GUIDE_TRANSLATIONS).map(([locale, byslug]) => ({

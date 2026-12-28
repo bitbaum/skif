@@ -48,6 +48,11 @@ export const PRIVACY_IT: SitePage = {
           "Le Operazioni. Il Protector riceve le loro parole, mai le tue. Chi ha l'indirizzo legge la risposta e la decisione.",
         ],
         [
+          "Richieste di organizzazioni",
+          "Il nome dell'organizzazione, il tuo nome e indirizzo e-mail, ciò che hai spuntato e scritto, e la nostra risposta. Senza una prova, cancellato un anno dopo la chiusura della richiesta. Durante una prova, quante persone sono state ferite, perquisite e così via, mai chi.",
+          "Chi gestisce {brand} e può vedere le richieste",
+        ],
+        [
           "Registro degli accessi",
           "Quale persona delle Operazioni ha aperto un dato sensibile, e quando.",
           "Le Operazioni",

@@ -7,7 +7,7 @@
  */
 import { brand } from "./brand";
 import { PUBLIC_ORIGIN } from "./site";
-export const OPS_ALERT_KINDS = ["BOOKING_NEEDS_ASSIGNING", "INCIDENT_FILED", "PROTECTOR_APPLIED", "COMPLAINT_FILED"] as const;
+export const OPS_ALERT_KINDS = ["BOOKING_NEEDS_ASSIGNING", "INCIDENT_FILED", "PROTECTOR_APPLIED", "COMPLAINT_FILED", "ORGANISATION_ASKED"] as const;
 export type OpsAlertKind = (typeof OPS_ALERT_KINDS)[number];
 
 /** The sender's display name when RESEND_FROM is unset (mail-kit's fleet convention). */
@@ -48,6 +48,13 @@ export const OPS_ALERT_COPY: Record<
     action: "Read the complaint",
     refLabel: "Complaint",
   },
+  ORGANISATION_ASKED: {
+    subject: (ref) => `${brand.name}: an organisation asks for a pilot (${ref})`,
+    heading: "An organisation asks for a pilot",
+    headline: "Somebody filled in the page for organisations. A reply is already written: read it through and send it.",
+    action: "Read the request",
+    refLabel: "Request",
+  },
 };
 
 /** Why the mail says so little. */
@@ -59,10 +66,10 @@ export const OPS_ALERT_REASON = `You get this because ${brand.name} sends its Op
 
 /** The mail that gives an account Operations (src/server/ops-access.ts). */
 export const OPS_ACCESS_MAIL = {
-  subject: `${brand.name}: open Operations for your account`,
-  heading: "Open Operations for your account",
-  lead: `Someone signed in to ${brand.name} asked to open Operations, where bookings, incidents and complaints are handled. If that was you, open this link in the browser where you are signed in.`,
-  action: "Open Operations",
+  subject: `${brand.name}: manage it with your account`,
+  heading: `Manage ${brand.name} with your account`,
+  lead: `Someone signed in to ${brand.name} asked to manage it: requests from organisations, bookings, incidents, complaints and who else has access. If that was you, open this link in the browser where you are signed in.`,
+  action: "Give this account access",
   note: "The link works for 20 minutes, and only for the account that asked. If it wasn't you, do nothing.",
   reason: `You get this because ${brand.name} sends its Operations alerts to this address.`,
 } as const;
@@ -78,22 +85,22 @@ export const OPS_ACCESS_PAGE = {
     action: "Email me the link",
   },
   /** What waits behind the step, when a link to one thing led here. */
-  waiting: { complaints: "The complaint you opened", bookings: "The booking you opened", protectors: "The application you opened" },
+  waiting: { complaints: "The complaint you opened", bookings: "The booking you opened", protectors: "The application you opened", organisations: "The request you opened" },
   waitingRest: "comes up as soon as you have access.",
   sent: {
     title: "Now open your email",
     body: `The link is on its way to the address that gets ${brand.name}'s alerts. It works for 20 minutes, in this browser.`,
   },
   confirm: {
-    title: "Open Operations for this account",
-    body: "This account will see other people's bookings, incidents and complaints, from now on and on every device where it is signed in.",
+    title: `Manage ${brand.name} with this account`,
+    body: "This account will see other people's requests, bookings, incidents and complaints, and may invite others, from now on and on every device where it is signed in.",
     account: "You are signed in as",
-    action: "Open Operations",
+    action: "Give this account access",
   },
   invalid: {
     title: "This link does not work here",
     body: "It is older than 20 minutes, or another account asked for it. Ask for a new one from the account you want to use.",
-    action: "Go to Operations",
+    action: "Start again",
   },
   notSent: "The email could not be sent. Try again in a few minutes.",
 } as const;

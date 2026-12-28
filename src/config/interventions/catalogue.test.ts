@@ -9,7 +9,7 @@ const familyOf = (i: Intervention) => i.addresses.map((c) => CONCERNS.find((x) =
 
 describe("intervention catalogue", () => {
   it("claims no high confidence until real evidence is attached (SPEC §16)", () => {
-    for (const i of INTERVENTIONS) {
+    for (const i of all) {
       if (i.evidence.basis === "SKIF_JUDGMENT" || i.evidence.basis === "VENDOR_CLAIM") {
         expect(i.evidence.confidence, i.key).not.toBe("HIGH");
       }

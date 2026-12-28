@@ -6,7 +6,7 @@ import { buttonClass, Card } from "./ui";
 
 export type OpsLinkState = { sent: true } | { error: string } | null;
 
-/** "/ops/complaints/<id>" → what the reader was on their way to. */
+/** "/manage/complaints/<id>" → what the reader was on their way to. */
 export function waitingFor(path: string): string | null {
   const [, , kind, id] = path.split(/[/?#]/);
   const { waiting, waitingRest } = OPS_ACCESS_PAGE;

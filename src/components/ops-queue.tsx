@@ -142,7 +142,7 @@ export function QueueTable({ rows, narrowed, clear }: { rows: QueueRow[]; narrow
         {rows.map((b) => (
           <li key={b.id} className="space-y-1 py-3 text-sm">
             <div className="flex items-center justify-between gap-3">
-              <Link href={`/ops/bookings/${b.id}`} className="inline-flex min-h-11 items-center font-medium text-accent underline">
+              <Link href={`/manage/bookings/${b.id}`} className="inline-flex min-h-11 items-center font-medium text-accent underline">
                 {formatWhen(b.startsAt)}
               </Link>
               <StatusBadge status={b.status} />
@@ -172,7 +172,7 @@ export function QueueTable({ rows, narrowed, clear }: { rows: QueueRow[]; narrow
             {rows.map((b) => (
               <tr key={b.id}>
                 <td className="py-2 pr-4 whitespace-nowrap">
-                  <Link href={`/ops/bookings/${b.id}`} className="inline-flex min-h-11 items-center text-accent underline">
+                  <Link href={`/manage/bookings/${b.id}`} className="inline-flex min-h-11 items-center text-accent underline">
                     {formatWhen(b.startsAt)}
                   </Link>
                 </td>

@@ -32,30 +32,30 @@ describe("queue links", () => {
   const query = parseQueueQuery(params);
 
   it("toggling a facet keeps search and drops the page", () => {
-    expect(toggleHref(params, query, "status", "ASSIGNED")).toBe("/ops?status=REQUESTED%2CASSIGNED&q=kreis");
-    expect(toggleHref(params, query, "status", "REQUESTED")).toBe("/ops?q=kreis");
+    expect(toggleHref(params, query, "status", "ASSIGNED")).toBe("/manage/operations?status=REQUESTED%2CASSIGNED&q=kreis");
+    expect(toggleHref(params, query, "status", "REQUESTED")).toBe("/manage/operations?q=kreis");
   });
 
   it("moving between pages keeps everything else", () => {
-    expect(pageHref(params, query, 4)).toBe("/ops?status=REQUESTED&page=4&q=kreis");
-    expect(pageHref(params, query, 1)).toBe("/ops?status=REQUESTED&q=kreis");
+    expect(pageHref(params, query, 4)).toBe("/manage/operations?status=REQUESTED&page=4&q=kreis");
+    expect(pageHref(params, query, 1)).toBe("/manage/operations?status=REQUESTED&q=kreis");
   });
 
   it("clearing keeps the sort", () => {
     const sorted = { ...params, sort: "starts" };
-    expect(clearHref(sorted, parseQueueQuery(sorted))).toBe("/ops?sort=starts");
+    expect(clearHref(sorted, parseQueueQuery(sorted))).toBe("/manage/operations?sort=starts");
   });
 
   it("an empty query is the bare path", () => {
     const empty = parseQueueQuery({});
-    expect(queueHref({}, empty, empty)).toBe("/ops");
+    expect(queueHref({}, empty, empty)).toBe("/manage/operations");
   });
 });
 
 describe("canonicalQueueHref", () => {
   it("rewrites what a GET form submits into the codec's spelling", () => {
     const form = { status: ["REQUESTED", "ASSIGNED"], q: "", sort: "newest", dir: "desc" };
-    expect(canonicalQueueHref(form, parseQueueQuery(form))).toBe("/ops?status=REQUESTED%2CASSIGNED");
+    expect(canonicalQueueHref(form, parseQueueQuery(form))).toBe("/manage/operations?status=REQUESTED%2CASSIGNED");
   });
 
   it("leaves a canonical URL alone, so it can never loop", () => {
@@ -66,7 +66,7 @@ describe("canonicalQueueHref", () => {
 
   it("strips values nobody could have produced from the page", () => {
     const url = { status: "BOGUS", size: "9" };
-    expect(canonicalQueueHref(url, parseQueueQuery(url))).toBe("/ops");
+    expect(canonicalQueueHref(url, parseQueueQuery(url))).toBe("/manage/operations");
   });
 });
 

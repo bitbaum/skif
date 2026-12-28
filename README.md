@@ -14,7 +14,7 @@ End to end, with everything persisted in Postgres:
    no automatic police sharing), presence style and languages.
 2. Customer **requests a service** (Night Out, Getting home, …). Payment is
    recorded as `PAYMENT_PENDING` and settled manually — never faked.
-3. **Operations** (`/ops`) approves Protector applications, sees approved
+3. **Operations** (`/manage/operations`) approves Protector applications, sees approved
    Protectors **ranked with a reason for every point** (and who is excluded,
    and why), and assigns one. The ranking is deterministic — no model.
 4. The **Protector** accepts (only then sees the meeting point and notes),
@@ -75,10 +75,23 @@ drizzle/        committed SQL migrations
 ```
 
 **Operations** = actor ids listed in `SKIF_OPS_SUBS`, plus accounts that opened
-the link `/ops` mails to `SKIF_OPS_EMAIL` (`src/server/ops-access.ts`: it takes
+the link `/manage` mails to `SKIF_OPS_EMAIL` (`src/server/ops-access.ts`: it takes
 that mailbox and the account that asked, together; recorded in `admin_events`);
 **Protector** = a row in `protectors` (applied → approved by
 Operations); everyone signed in is a **customer**.
+
+**The back office** is `/manage`: `@bitbaum/adminkit`'s screens (Overview,
+Inbox, People, Health, Money, Numbers) over Skif's data, then Organisations,
+Operations and Results (`src/config/manage.ts`). Whoever has access invites the
+next person on People. `/ops` links in old mails still open.
+`/api/admin/metrics` answers with counts for the owner's page of all products,
+only to whoever holds `ADMIN_METRICS_TOKEN`; unset, it does not exist.
+
+**Organisations** (`/business`): a place checks what its measures do to six
+numbers (`src/config/organisations.ts`), with a study behind every measure
+(`src/config/place-measures.ts`), and asks for a pilot. In the back office the
+team writes down what a measure will change before it starts and compares it
+with what was counted (`src/domain/forecast.ts`).
 
 ## Run it locally
 
@@ -93,7 +106,7 @@ pnpm dev
 Create an account at `/signin?mode=create` with any address and password.
 For Operations, put that account's id (`SELECT id FROM users`) in
 `SKIF_OPS_SUBS` and restart, or, with mail set up, press «Email me the link» on
-`/ops`.
+`/manage`.
 
 ## Accounts
 
@@ -142,6 +155,6 @@ Optional: `SKIF_LOKI_WATCH_SUBS` (the owner's sub) loads the Loki feedback
 widget inside the app for that person alone, so opening Skif from Loki's
 "Open your site" link turns on watch mode: errors, failed requests and dead
 taps become suggested fixes in Loki. It mounts on their own pages only, never
-under `/ops` (see `src/config/feedback.ts`); unset, the app loads no
+under `/manage` (see `src/config/feedback.ts`); unset, the app loads no
 third-party script.
 Migrations in `drizzle/` are applied by the deploy pipeline's schema step once the app has a database declared in its deploy manifest.

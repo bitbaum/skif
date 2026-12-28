@@ -23,8 +23,8 @@ beforeEach(() => {
 
 describe("requireViewer", () => {
   it("sends a signed-out person to sign in, and back to the page they opened", async () => {
-    header.value = "/ops/complaints/27553a56?from=mail";
-    await expect(requireViewer()).rejects.toThrow("to /signin?from=%2Fops%2Fcomplaints%2F27553a56%3Ffrom%3Dmail");
+    header.value = "/manage/complaints/27553a56?from=mail";
+    await expect(requireViewer()).rejects.toThrow("to /signin?from=%2Fmanage%2Fcomplaints%2F27553a56%3Ffrom%3Dmail");
   });
 
   it("never carries an address outside this site", async () => {
