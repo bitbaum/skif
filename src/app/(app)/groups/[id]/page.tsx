@@ -195,7 +195,7 @@ function Removal({ group, member }: { group: GroupView; member: GroupView["membe
       hidden={{ groupId: group.id, member: member.ref, agree: agree ? "yes" : "no" }}
     />
   );
-  const after = `${member.name}'s part leaves the plan. Their answers become a plan of their own, and they are told that they are no longer in this one. Open invitations stop working.`;
+  const after = `Then ${member.name}'s part leaves the plan. Their answers become a plan of their own, and they are told that they are no longer in this one. Open invitations stop working.`;
   if (removal) {
     return (
       <div className="mt-2 space-y-3 rounded-lg border border-line p-3 print:hidden">

@@ -74,6 +74,26 @@ export default async function AssessmentsPage() {
         title="Safety assessment"
         lead="Tell us what matters to you and what worries you, and what you already do. You get the most proportionate plan within your limits and budget — and if the answer is to buy nothing, we say so."
       />
+      {farewells.map((f) => (
+        <Card
+          key={f.id}
+          title={`You are no longer part of “${f.groupName}”`}
+          className="mb-6"
+        >
+          <form action={readFarewellAction} className="space-y-3 text-sm">
+            <input type="hidden" name="id" value={f.id} />
+            <p>
+              The others took you out of this shared plan on{" "}
+              {formatWhen(f.createdAt)}. Your part is gone from it. If you had
+              answered, your answers are now a plan of your own, below under
+              “Past plans”.
+            </p>
+            <button type="submit" className={buttonClass.secondary}>
+              I have read this
+            </button>
+          </form>
+        </Card>
+      ))}
       {next.length > 0 && (
         <Card title="Next for you" className="mb-6">
           <ul className="divide-y divide-line">
@@ -149,23 +169,6 @@ export default async function AssessmentsPage() {
               One plan for the people you live with. Everyone keeps their own
               limits, and nobody sees who said what.
             </p>
-            {farewells.map((f) => (
-              <form
-                key={f.id}
-                action={readFarewellAction}
-                className="mt-3 space-y-1 rounded-lg border border-line p-3 text-sm"
-              >
-                <input type="hidden" name="id" value={f.id} />
-                <p>
-                  The others took you out of “{f.groupName}” on{" "}
-                  {formatWhen(f.createdAt)}. Your part is gone from their plan.
-                  If you had answered, your answers are now a plan of your own.
-                </p>
-                <button type="submit" className={buttonClass.link}>
-                  I have read this
-                </button>
-              </form>
-            ))}
             {shared.length > 0 && (
               <ul className="mt-3 divide-y divide-line">
                 {shared.map((g) => (
