@@ -8,9 +8,10 @@ import type { ProviderType } from "../providers";
  * its dimensions apart — benefit, evidence, privacy, autonomy, cost — rather
  * than folding them into one score.
  *
- * Honesty about evidence (§16): every benefit and confidence below is Skif's
- * own judgment, not yet backed by cited research, and says so. None is rated
- * high-confidence until evidence exists.
+ * Honesty about evidence (§16): a benefit and confidence is Skif's own judgment
+ * and says so, unless its basis is RESEARCH; then the studies are in
+ * src/config/place-measures.ts. None is rated high-confidence until evidence
+ * exists.
  */
 
 export const LEVELS = [
@@ -43,7 +44,7 @@ export function needsPurchase(kind: InterventionKind): boolean {
   return INTERVENTION_KINDS.find((k) => k.key === kind)?.purchase ?? true;
 }
 
-/** Where a benefit rating comes from (§16). Only SKIF_JUDGMENT is used today. */
+/** Where a benefit rating comes from (§16). */
 export const EVIDENCE_BASES = [
   { key: "RESEARCH", label: "Published research" },
   { key: "INTERNAL_OBSERVATION", label: "Observed in Skif deployments" },

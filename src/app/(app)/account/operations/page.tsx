@@ -20,7 +20,7 @@ export default async function OpenOperationsPage({ searchParams }: { searchParam
     return (
       <div className="max-w-xl">
         <PageHeader title={title} lead={body} />
-        <Link href="/ops" className={buttonClass.primary}>
+        <Link href="/manage/operations" className={buttonClass.primary}>
           {action}
         </Link>
       </div>

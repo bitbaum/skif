@@ -44,6 +44,16 @@ export const PUBLIC_DEVELOPMENT: DevelopmentProfile = {
       ],
     },
     {
+      title: "The first pilots with organisations",
+      status: "Next",
+      progress: null,
+      targetDate: null,
+      milestones: [
+        "An emergency ward and a club first, because there it shows soonest whether something helps.",
+        "Every result is published on the page for organisations, the bad ones too.",
+      ],
+    },
+    {
       title: "Buildings and neighbourhoods",
       status: "Later",
       progress: null,
@@ -55,6 +65,10 @@ export const PUBLIC_DEVELOPMENT: DevelopmentProfile = {
     },
   ],
   changelog: [
+    {
+      date: "2026-12-28",
+      done: "A new page for organisations: emergency wards, clubs, events, shops, care homes, housing. Tick what you do today and what you would try, and see what research says it does to six numbers, from people hurt to freedom taken. Cameras, for example, have not been shown to reduce violence. You can ask for a free pilot from the same page: we write down what each step should change before it starts, and compare afterwards.",
+    },
     {
       date: "2026-12-28",
       done: "Open a link while signed out, and signing in now brings you back to that page: an invitation, a booking, your plan. Before, everyone landed on the same start page. The emails about your account have a proper design too.",

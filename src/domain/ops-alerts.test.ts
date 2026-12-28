@@ -53,7 +53,7 @@ describe("applications", () => {
     const alert = composeOpsAlert({ kind: "PROTECTOR_APPLIED", protectorId: "3f2a9c1e-7b4d-4e8a-9c21-5d6e7f809a1b" }, { recipients: ["ops@skif.ch"], origin: ORIGIN });
     expect(alert.subject).toBe("Skif: Protector application 3F2A9C1E");
     expect(alert.text).toContain("Application: 3F2A9C1E");
-    expect(alert.text).toContain(`${ORIGIN}/ops/protectors/3f2a9c1e-7b4d-4e8a-9c21-5d6e7f809a1b`);
+    expect(alert.text).toContain(`${ORIGIN}/manage/protectors/3f2a9c1e-7b4d-4e8a-9c21-5d6e7f809a1b`);
     expect(alert.idempotencyKey).toBe("skif-protector_applied-3f2a9c1e-7b4d-4e8a-9c21-5d6e7f809a1b");
   });
 });
@@ -83,8 +83,8 @@ describe("composeOpsAlert", () => {
     expect(bookingReference(BOOKING)).toBe("3F2A9C1E");
     expect(alert.to).toEqual(["ops@skif.ch"]);
     expect(alert.subject).toContain("3F2A9C1E");
-    expect(alert.text).toContain(`${ORIGIN}/ops/bookings/${BOOKING}`);
-    expect(alert.html).toContain(`href="${ORIGIN}/ops/bookings/${BOOKING}"`);
+    expect(alert.text).toContain(`${ORIGIN}/manage/bookings/${BOOKING}`);
+    expect(alert.html).toContain(`href="${ORIGIN}/manage/bookings/${BOOKING}"`);
     expect(alert.idempotencyKey).toBe(opsAlertKey(event));
   });
 
@@ -124,7 +124,7 @@ describe("composeOpsAlert", () => {
   it("sends a complaint to its own page, with nothing of what it says", () => {
     const complaintId = "3f2a9c1e-7b4d-4e8a-9c21-5d6e7f809a1b";
     const alert = composeOpsAlert({ kind: "COMPLAINT_FILED", complaintId }, { recipients: ["ops@skif.ch"], origin: ORIGIN });
-    expect(alert.text).toContain(`/ops/complaints/${complaintId}`);
+    expect(alert.text).toContain(`/manage/complaints/${complaintId}`);
     expect(alert.text).toContain("3F2A9C1E");
     expect(alert.idempotencyKey).toBe(`skif-complaint_filed-${complaintId}`);
   });

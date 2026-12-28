@@ -128,7 +128,7 @@ export function siteText(locale: Locale) {
         { href: "/training", label: w.mySkif.training },
       ],
       protector: { href: "/protector", label: w.mySkif.protector, jobs: w.mySkif.jobs },
-      ops: { href: "/ops", label: w.mySkif.ops },
+      ops: { href: "/manage", label: w.mySkif.ops },
     },
     /** The account screens' own words (title, lede, fine print). The forms'
      * words come from @bitbaum/accountkit. */

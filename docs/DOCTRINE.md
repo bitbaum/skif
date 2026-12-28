@@ -144,6 +144,48 @@ The booking app is easy to copy. What is not:
   reliability, feeling of safety measured separately, weighted with context, so
   one angry, legitimately-removed guest cannot end a career.
 
+## A place: six numbers, said beforehand, counted afterwards
+
+Decided 2026-12-28. How Skif works for an organisation, a building or a
+community, and how it is judged.
+
+**One word: safety.** Security is one means of it: protection from somebody
+who means harm. People are also hurt by falls, panic, illness, institutions
+and the protection itself (principle 4), so the product says safety and counts
+all of it. "Security" stays for the names of trades and for computers. German
+and Italian have one word for both.
+
+**When safety and freedom collide, the people there decide, knowing the
+price.** The mildest measure that works comes first. A customer who wants
+cameras gets them, with what they take from people written beside them.
+
+1. **Assess** what is done today, and what it does.
+2. **Agree on the numbers.** Six, never one score: people hurt, people who
+   feel safe, freedom taken, hours recorded, put right, money and time. Plus
+   the one that matters most at that kind of place
+   (`src/config/organisations.ts`).
+3. **Propose measures** with what research says about each and what each takes
+   from people (`src/config/place-measures.ts`). What was not studied in such
+   a place is said. Effects are never added up.
+4. **Say it beforehand.** What a measure will change, as a range, written down
+   before it starts. Nothing written later counts as a forecast.
+5. **Count.** The place or somebody independent, never only us, and never who
+   was hurt or by whom.
+6. **Compare.** Kept, better, missed, or too early to say. A few cases more or
+   less are chance, and the comparison says so (`src/domain/forecast.ts`).
+
+**People hurt are counted, never reports.** A team that trusts its reports
+writes more of them; paying for fewer reports pays for silence.
+
+**How Skif measures itself** (`OWN_NUMBERS`, the back office's Results screen):
+forecasts that held, places where fewer people are hurt, places where people
+had to give up more, how long people wait for an answer, plans in which
+nothing had to be bought, steps that helped, harm done by us. A number without
+anything behind it says so instead of showing nought.
+
+What lasts from this is the record: what was said, what happened, in how many
+places. It is honest only if the misses are in it.
+
 ## Entry points and beachheads
 
 Launch narrow, architect for the whole: three doors from day one —

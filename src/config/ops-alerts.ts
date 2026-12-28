@@ -7,7 +7,7 @@
  */
 import { brand } from "./brand";
 import { PUBLIC_ORIGIN } from "./site";
-export const OPS_ALERT_KINDS = ["BOOKING_NEEDS_ASSIGNING", "INCIDENT_FILED", "PROTECTOR_APPLIED", "COMPLAINT_FILED"] as const;
+export const OPS_ALERT_KINDS = ["BOOKING_NEEDS_ASSIGNING", "INCIDENT_FILED", "PROTECTOR_APPLIED", "COMPLAINT_FILED", "ORGANISATION_ASKED"] as const;
 export type OpsAlertKind = (typeof OPS_ALERT_KINDS)[number];
 
 /** The sender's display name when RESEND_FROM is unset (mail-kit's fleet convention). */
@@ -48,6 +48,13 @@ export const OPS_ALERT_COPY: Record<
     action: "Read the complaint",
     refLabel: "Complaint",
   },
+  ORGANISATION_ASKED: {
+    subject: (ref) => `${brand.name}: an organisation asks for a pilot (${ref})`,
+    heading: "An organisation asks for a pilot",
+    headline: "Somebody filled in the page for organisations. A reply is already written: read it through and send it.",
+    action: "Read the request",
+    refLabel: "Request",
+  },
 };
 
 /** Why the mail says so little. */
@@ -78,7 +85,7 @@ export const OPS_ACCESS_PAGE = {
     action: "Email me the link",
   },
   /** What waits behind the step, when a link to one thing led here. */
-  waiting: { complaints: "The complaint you opened", bookings: "The booking you opened", protectors: "The application you opened" },
+  waiting: { complaints: "The complaint you opened", bookings: "The booking you opened", protectors: "The application you opened", organisations: "The request you opened" },
   waitingRest: "comes up as soon as you have access.",
   sent: {
     title: "Now open your email",

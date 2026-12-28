@@ -30,7 +30,7 @@ describe("alertOps", () => {
     const [message, options] = send.mock.calls[0]!;
     expect(message.to).toEqual(["ops@skif.ch", "night@skif.ch"]);
     expect(message.from).toBe("Skif <skif@fleetcrown.orangecat.ch>");
-    expect(message.text).toContain("https://skif.example.org/ops/bookings/");
+    expect(message.text).toContain("https://skif.example.org/manage/bookings/");
     expect(options?.idempotencyKey).toBe(`skif-booking_needs_assigning-${EVENT.bookingId}`);
   });
 

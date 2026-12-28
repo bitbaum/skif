@@ -7,7 +7,7 @@
  * only (not the ones in private-pages.ts). Inside the signed-in app it loads for the people in
  * SKIF_LOKI_WATCH_SUBS alone (the owner, so Loki's watch mode can see the app
  * being used), on their own pages (preferences, bookings, assessments,
- * Protector), never under /ops, where other people's bookings, incidents and
+ * Protector), never under /manage, where other people's bookings, incidents and
  * complaints are, nor under /cases, a person's account of a scam, nor under
  * /account, their ways in: a report carries the page's text to Loki.
  */

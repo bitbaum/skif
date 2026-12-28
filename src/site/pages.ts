@@ -1,12 +1,11 @@
 /**
- * The content pages (Method, Protectors, Business, Join, Privacy) in the
+ * The content pages (Method, Protectors, Join, Privacy) in the
  * reader's language: the translated SitePage when one exists, otherwise the
  * English one built from config.
  */
 import type { SitePage } from "@bitbaum/sitekit";
 import { fillBrand } from "@/config/brand-fill";
 import type { Locale } from "@/i18n/locales";
-import { businessPage } from "./business";
 import { PAGES_DE } from "./i18n/de";
 import { PAGES_FR } from "./i18n/fr";
 import { PAGES_IT } from "./i18n/it";
@@ -18,7 +17,6 @@ import { protectorsPage } from "./protectors";
 export const ENGLISH_PAGES = {
   method: methodPage,
   protectors: protectorsPage,
-  business: businessPage,
   join: joinPage,
   privacy: privacyPage,
 } as const satisfies Record<string, () => SitePage>;

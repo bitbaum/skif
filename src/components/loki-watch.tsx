@@ -4,7 +4,7 @@ import { FeedbackWidget } from "./feedback-widget";
 
 /** The Loki widget inside the signed-in app, for SKIF_LOKI_WATCH_SUBS only;
  * for anyone else nothing is rendered (src/config/feedback.ts). Mounted by the
- * layouts of the person's own pages, never under /ops. */
+ * layouts of the person's own pages, never under /manage. */
 export async function LokiWatch() {
   const sub = (await auth())?.user?.id;
   return sub && isLokiWatcher(sub) ? <FeedbackWidget /> : null;

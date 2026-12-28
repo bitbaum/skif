@@ -1,13 +1,12 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { createManagers } from "@bitbaum/accountkit/auth/managers";
 import { returnPath } from "@bitbaum/accountkit/orangecat";
 import { conventionalFrom, fromAddress, renderMail, sendMail } from "@bitbaum/mail-kit";
-import { sql } from "drizzle-orm";
 import { MAIL_LOOK } from "@/config/mail-look";
 import { OPS_ACCESS_MAIL, OPS_ALERT_SENDER_NAME, PUBLIC_ORIGIN_DEFAULT } from "@/config/ops-alerts";
 import type { Db } from "@/db/types";
 import { parseOpsRecipients } from "@/domain/ops-alerts";
+import { managersOn } from "./managers";
 import { opsMailStatus } from "./ops-alerts";
 
 /**
@@ -51,7 +50,7 @@ export function readOpsLink(token: string | undefined, env: Env = process.env, n
   const got = Buffer.from(mac);
   if (want.length !== got.length || !timingSafeEqual(want, got)) return null;
   const { a, p, e } = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as { a: string; p: string; e: number };
-  return now > e ? null : { accountId: a, path: returnPath(p, "/ops") };
+  return now > e ? null : { accountId: a, path: returnPath(p, "/manage/operations") };
 }
 
 /** Mail the link to everyone who gets the alerts. */
@@ -85,16 +84,6 @@ export async function mailOpsLink(
   return result.sent;
 }
 
-function managers(db: Db) {
-  return createManagers({
-    run: async (text, params) => {
-      const parts = text.split(/\$(\d+)/).map((part, i) => (i % 2 ? sql`${sql.param(params[Number(part) - 1])}` : sql.raw(part)));
-      const result = (await db.execute(sql.join(parts))) as unknown as { rows: Record<string, unknown>[] };
-      return result.rows;
-    },
-  });
-}
-
 /** Give Operations to the account that asked, if it is the one now signed in.
  * Returns the page it was asked from, or null when the link is not theirs. */
 export async function openOps(
@@ -105,6 +94,6 @@ export async function openOps(
 ): Promise<string | null> {
   const request = readOpsLink(token, env);
   if (!request || request.accountId !== signedInAs) return null;
-  await managers(db).makeAdmin(signedInAs, signedInAs);
+  await managersOn(db).makeAdmin(signedInAs, signedInAs);
   return request.path;
 }

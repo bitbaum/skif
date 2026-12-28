@@ -81,7 +81,7 @@ export function servicesMatching(needle: string): string[] {
   return SERVICES.filter((s) => normalise(s.label).includes(needle)).map((s) => s.key);
 }
 
-export const OPS_QUEUE_PATH = "/ops";
+export const OPS_QUEUE_PATH = "/manage/operations";
 
 /** The queue's URL for a query, written over the params the reader arrived
  * with. Pass `previous` so a change to the result set drops the page. */
