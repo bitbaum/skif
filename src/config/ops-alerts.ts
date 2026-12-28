@@ -70,7 +70,7 @@ export const OPS_ACCESS_MAIL = {
 /** The same step on the screen. */
 export const OPS_ACCESS_PAGE = {
   ask: {
-    title: `You run ${brand.name}, or work for it`,
+    title: `For the ${brand.name} team`,
     steps: [
       `Press the button. We email a link to the team's address, the one that gets ${brand.name}'s alerts.`,
       "Open that email and its link in this browser. From then on, this account has access.",

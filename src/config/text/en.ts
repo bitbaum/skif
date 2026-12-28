@@ -78,9 +78,9 @@ export const EN = {
     jobs: "My jobs",
     ops: "Operations",
     opsClosed: {
-      title: "Operations: for the {brand} team",
+      title: "Operations",
       lead: "This is where the people who run {brand} answer bookings, incidents and complaints from everyone. This account does not have access.",
-      yours: { title: "You use {brand}", body: "Your own plan and your own bookings are in your account, not here.", plan: "My Safety plan", bookings: "My bookings" },
+      yours: { title: "Looking for your own plan or bookings?", body: "They are in your account, not here.", plan: "My Safety plan", bookings: "My bookings" },
     },
   },
   account: {

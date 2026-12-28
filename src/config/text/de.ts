@@ -70,9 +70,9 @@ export const DE: SiteWords = {
     protector: "Protector",
     jobs: "Meine Einsätze",
     opsClosed: {
-      title: "Betrieb: für das Team von {brand}",
+      title: "Betrieb",
       lead: "Hier bearbeiten die Leute, die {brand} betreiben, Buchungen, Vorfälle und Beschwerden von allen. Dieses Konto hat keinen Zugang.",
-      yours: { title: "Du nutzt {brand}", body: "Dein eigener Plan und deine eigenen Buchungen sind in deinem Konto, nicht hier.", plan: "Mein Sicherheitsplan", bookings: "Meine Buchungen" },
+      yours: { title: "Suchst du deinen Plan oder deine Buchungen?", body: "Sie sind in deinem Konto, nicht hier.", plan: "Mein Sicherheitsplan", bookings: "Meine Buchungen" },
     },
     ops: "Betrieb",
   },

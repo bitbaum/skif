@@ -71,9 +71,9 @@ export const IT: SiteWords = {
     jobs: "I miei incarichi",
     ops: "Operazioni",
     opsClosed: {
-      title: "Operazioni: per il team di {brand}",
+      title: "Operazioni",
       lead: "Qui le persone che gestiscono {brand} si occupano di prenotazioni, incidenti e reclami di tutti. Questo account non ha accesso.",
-      yours: { title: "Usi {brand}", body: "Il tuo piano e le tue prenotazioni sono nel tuo account, non qui.", plan: "Il mio piano di sicurezza", bookings: "Le mie prenotazioni" },
+      yours: { title: "Cerchi il tuo piano o le tue prenotazioni?", body: "Sono nel tuo account, non qui.", plan: "Il mio piano di sicurezza", bookings: "Le mie prenotazioni" },
     },
   },
   account: {
