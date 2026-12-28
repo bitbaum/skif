@@ -15,7 +15,7 @@ const ENV = {
 const ASKED = { accountId: "acc-1", path: "/ops/complaints/27553a56" };
 
 async function person(db: Db, id: string) {
-  await db.insert(users).values({ id, actorId: `sub-${id}`, name: id, email: `${id}@orangecat.invalid` });
+  await db.insert(users).values({ id, name: id, email: `${id}@orangecat.invalid` });
 }
 const roleOf = async (db: Db, id: string) => (await db.select().from(users).where(eq(users.id, id)))[0]!.role;
 

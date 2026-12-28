@@ -13,7 +13,7 @@ export async function askForOpsAction(_: OpsLinkState, form: FormData): Promise<
   const session = await auth();
   if (!session) redirect("/signin?from=/ops");
   const allowed = await checkRateLimit("OPS_LINK", session.user.id);
-  if (!allowed.ok) return { error: allowed.error };
+  if (!allowed.success) return { error: allowed.error };
   const path = returnPath(String(form.get("path") ?? ""), "/ops");
   const sent = await mailOpsLink({ accountId: session.user.accountId, path }).catch(() => false);
   return sent ? { sent: true } : { error: OPS_ACCESS_PAGE.notSent };
