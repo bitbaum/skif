@@ -68,6 +68,10 @@ export const PUBLIC_DEVELOPMENT: DevelopmentProfile = {
   changelog: [
     {
       date: "2026-12-28",
+      done: "The Protectors page now says what stands behind a Protector: an application Operations reviewed and approved, and each capability a job requires checked against its evidence. It also says that what you send is a request, confirmed only when a Protector accepts. The page for joining no longer calls Skif a company.",
+    },
+    {
+      date: "2026-12-28",
       done: "Zürich in numbers, a new page: where people get hurt, which places they avoid at night, and what the numbers leave out. It uses the city's and the canton's own data. Nearly half the residents avoid certain streets or places at night, more than in 2019. Two of the twelve districts have four in ten cases of violence, and most of the places open after midnight.",
     },
     {

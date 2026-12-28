@@ -195,7 +195,7 @@ export const DE: OrganisationWords = {
     email: "Deine E-Mail-Adresse",
     message: "Was passiert bei euch? (freiwillig)",
     messageHint: "Bitte keine Namen von Verletzten.",
-    kept: "Wir behalten das, zusammen mit deinen Kreuzen, um dir zu antworten. Wird kein Pilotversuch daraus, löschen wir es ein Jahr nach dem Abschluss deiner Anfrage, oder sobald du es verlangst.",
+    kept: "Wir behalten das, zusammen mit deinen Kreuzen, um dir zu antworten. Wird kein Pilotversuch daraus, löschen wir es, wenn seit dem Abschluss deiner Anfrage ein Jahr vergangen ist und wir die Liste der Anfragen das nächste Mal öffnen, oder sobald du es verlangst.",
     send: "Pilotversuch anfragen",
     sending: "Wird gesendet…",
     missing: "Bitte gib deine Organisation, deinen Namen und eine gültige E-Mail-Adresse an.",

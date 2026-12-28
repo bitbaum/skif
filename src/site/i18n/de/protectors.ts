@@ -10,10 +10,11 @@ export const PROTECTORS_DE: SitePage = {
       eyebrow: "Protectors",
       statement: "Jemand Ruhiges an deiner Seite.",
       lead: [
-        "Ein Skif-Protector ist ein geprüfter Profi, den du neben dir haben willst: aufmerksam, gefasst, ausgebildet in Deeskalation und Erster Hilfe. Ausgewählt nach Urteilsvermögen statt nach Grösse, zugeteilt nach dem, worum du gebeten hast, und die Zuteilung wird begründet.",
+        "Ein Skif-Protector ist jemand, dessen Bewerbung der Betrieb geprüft und angenommen hat; jede Fähigkeit, die ein Einsatz verlangt, ist anhand ihres Nachweises geprüft. Ausgewählt nach Urteilsvermögen statt nach Grösse, zugeteilt nach dem, worum du gebeten hast, und die Zuteilung wird begründet.",
+        "Was du schickst, ist eine Anfrage, keine bestätigte Buchung: Bestätigt ist sie, wenn ein Protector annimmt, und sie verfällt zur Startzeit, wenn keiner annimmt.",
       ],
       actions: [
-        { label: "Protector buchen", href: "/signin?mode=create&from=%2Fbookings%2Fnew" },
+        { label: "Protector anfragen", href: "/signin?mode=create&from=%2Fbookings%2Fnew" },
         { label: "Protector werden", href: "/join" },
       ],
     },

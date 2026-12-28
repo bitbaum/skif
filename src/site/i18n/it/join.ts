@@ -10,7 +10,7 @@ export const JOIN_IT: SitePage = {
       eyebrow: "Unisciti",
       statement: "Lavora con Skif.",
       lead: [
-        "Skif è una nuova azienda di sicurezza, fondata sul giudizio invece che sull'intimidazione. Ha bisogno di tre tipi di persone: Protector che stiano accanto a chi lo chiede, scuole che insegnino ciò che imparano i Protector, e specialisti per i passi che un Piano di sicurezza consiglia.",
+        "Skif è fondato sul giudizio invece che sull'intimidazione. Ha bisogno di tre tipi di persone: Protector che stiano accanto a chi lo chiede, scuole che insegnino ciò che imparano i Protector, e specialisti per i passi che un Piano di sicurezza consiglia.",
       ],
       actions: [
         { label: "Candidati come Protector", href: "/signin?mode=create&from=%2Fprotector" },

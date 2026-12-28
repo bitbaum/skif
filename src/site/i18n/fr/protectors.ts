@@ -10,10 +10,11 @@ export const PROTECTORS_FR: SitePage = {
       eyebrow: "Protectors",
       statement: "Quelqu'un de calme à vos côtés.",
       lead: [
-        "Un Protector Skif est un professionnel vérifié que vous voudriez à côté de vous : attentif, posé, formé à la désescalade et aux premiers secours. Choisi pour son jugement plutôt que pour sa carrure, attribué selon ce que vous avez demandé, et le choix est expliqué.",
+        "Un Protector Skif est une personne dont les opérations ont examiné et accepté la candidature ; chaque compétence qu'une mission exige est vérifiée d'après sa preuve. Choisi pour son jugement plutôt que pour sa carrure, attribué selon ce que vous avez demandé, et le choix est expliqué.",
+        "Ce que vous envoyez est une demande, pas une réservation confirmée : elle est confirmée quand un Protector accepte, et elle expire à l'heure de début si aucun n'accepte.",
       ],
       actions: [
-        { label: "Réserver un Protector", href: "/signin?mode=create&from=%2Fbookings%2Fnew" },
+        { label: "Demander un Protector", href: "/signin?mode=create&from=%2Fbookings%2Fnew" },
         { label: "Devenir Protector", href: "/join" },
       ],
     },
