@@ -42,5 +42,5 @@ CREATE TABLE "organisations" (
 ALTER TABLE "organisation_counts" ADD CONSTRAINT "organisation_counts_organisation_id_organisations_id_fk" FOREIGN KEY ("organisation_id") REFERENCES "public"."organisations"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "organisation_forecasts" ADD CONSTRAINT "organisation_forecasts_organisation_id_organisations_id_fk" FOREIGN KEY ("organisation_id") REFERENCES "public"."organisations"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX "organisation_counts_org_idx" ON "organisation_counts" USING btree ("organisation_id");--> statement-breakpoint
-CREATE INDEX "organisation_forecasts_org_idx" ON "organisation_forecasts" USING btree ("organisation_id");--> statement-breakpoint
+CREATE UNIQUE INDEX "organisation_forecasts_one_idx" ON "organisation_forecasts" USING btree ("organisation_id","measure","number");--> statement-breakpoint
 CREATE INDEX "organisations_stage_idx" ON "organisations" USING btree ("stage");

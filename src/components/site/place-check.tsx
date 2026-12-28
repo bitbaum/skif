@@ -163,10 +163,10 @@ export function PlaceCheck({ words, message }: { words: PlaceCheckWords; message
               <p className="mt-4 border-l-2 border-strong pl-4 text-fg-secondary">{result.empty}</p>
             ) : (
               <>
-                <table className="mt-5 w-full table-fixed border-collapse text-left">
+                <table className="mt-5 w-full table-fixed border-collapse text-left text-sm sm:text-base">
                   <thead>
                     <tr className="text-sm text-fg-tertiary">
-                      <th scope="col" className="w-[36%] pb-2 pr-3 align-bottom font-normal">{result.number}</th>
+                      <th scope="col" className="w-[42%] pb-2 pr-2 align-bottom font-normal">{result.number}</th>
                       <th scope="col" className="pb-2 pr-3 align-bottom font-normal">{result.now}</th>
                       <th scope="col" className="pb-2 align-bottom font-normal">{result.then}</th>
                     </tr>
@@ -174,7 +174,7 @@ export function PlaceCheck({ words, message }: { words: PlaceCheckWords; message
                   <tbody>
                     {PLACE_NUMBERS.map((n) => (
                       <tr key={n.key} className="border-t border-subtle align-top" data-number={n.key}>
-                        <th scope="row" className="py-3 pr-3 font-medium text-fg-primary [overflow-wrap:anywhere]">{words.numbers[n.key].name}</th>
+                        <th scope="row" className="py-3 pr-2 font-medium text-fg-primary [overflow-wrap:break-word]">{words.numbers[n.key].name}</th>
                         <Cell number={n.key} chosen={today} words={words} />
                         <Cell number={n.key} chosen={then} words={words} />
                       </tr>

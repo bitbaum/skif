@@ -4,7 +4,7 @@
  * down before it started (src/domain/forecast.ts). Counts only: nothing here
  * says who was hurt, by whom or when to the day.
  */
-import { date, index, integer, numeric, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { date, index, integer, numeric, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 import type { CountedBy, HowOften, OrgStage, PlaceKind, PlaceNumber } from "@/config/organisations";
 import { createdAt, textArray } from "./shared";
 
@@ -71,5 +71,6 @@ export const organisationForecasts = pgTable(
     /** When it was written down. Later than `startsOn` is not a forecast. */
     createdAt: createdAt(),
   },
-  (t) => [index("organisation_forecasts_org_idx").on(t.organisationId)],
+  // One forecast per measure and number: written twice, it would count twice.
+  (t) => [uniqueIndex("organisation_forecasts_one_idx").on(t.organisationId, t.measure, t.number)],
 );

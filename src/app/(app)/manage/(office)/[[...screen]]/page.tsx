@@ -42,8 +42,8 @@ export default async function Manage({ params, searchParams }: Props) {
     who: await caller(),
     base: MANAGE,
     Link,
-    overview: async (who) => {
-      const [actions, people] = await Promise.all([prepared(workProviders(db, who.role === "admin")), usage(db).catch(() => null)]);
+    overview: async () => {
+      const [actions, people] = await Promise.all([prepared(workProviders(db)), usage(db).catch(() => null)]);
       return {
         actions,
         all: query.all === "1",
@@ -52,8 +52,8 @@ export default async function Manage({ params, searchParams }: Props) {
         emptyAction: { label: "See how well we do", href: "results" },
       };
     },
-    inbox: async (who) => ({
-      items: await inboxItems(db, who.role === "admin"),
+    inbox: async () => ({
+      items: await inboxItems(db),
       reply,
       setDone,
       notice: query.sent ? "sent" : query.failed ? "failed" : undefined,
@@ -76,12 +76,13 @@ export default async function Manage({ params, searchParams }: Props) {
     },
     health: async () => {
       const inbound = inboundMailStatus() === "configured";
+      const ai = aiStatus() === "configured";
       return {
         checks: [
           { id: "site", ok: true },
           { id: "data", ok: await db.select({ n: count() }).from(bookings).then(() => true, () => false) },
           { id: "mail", ok: isMailConfigured() },
-          { id: "chat", ok: aiStatus() === "configured" },
+          { id: "ai", ok: ai, name: "Help with forms", status: ai ? "People can say it in their own words, and the form fills itself in." : "Off: people fill in every field themselves." },
           { id: "inbound", ok: inbound, name: "Mail from people", status: inbound ? "Answers and new messages arrive in the Inbox." : "Mail sent to us does not arrive here." },
           { id: "speech", ok: speechConfigured(), name: "Speaking instead of typing", status: speechConfigured() ? "Works on every long field." : "The microphone is off: no speech service is set." },
         ],

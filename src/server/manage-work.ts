@@ -25,8 +25,7 @@ const inboxId = (o: Organisation) => `${ORG}${o.id}`;
 /** The organisation an Inbox item is about, or null for another kind of item. */
 export const organisationOf = (id: string) => (id.startsWith(ORG) ? id.slice(ORG.length) : null);
 
-/** Requests are an admin's: they hold somebody's name and address. */
-export function workProviders(db: Db, admin: boolean): Provider[] {
+export function workProviders(db: Db): Provider[] {
   const requests: Provider = async () =>
     (await listOrganisations(db))
       .filter((o) => !o.closedAt)
@@ -115,13 +114,13 @@ export function workProviders(db: Db, admin: boolean): Provider[] {
           },
         ];
 
-  return [health, incidents, complaints, bookings, mail, applications, ...(admin ? [requests] : [])];
+  return [health, incidents, complaints, bookings, mail, applications, requests];
 }
 
 /** What people sent. A mail is opened on its own page, where that is recorded;
  * here is only what it is about. */
-export async function inboxItems(db: Db, admin: boolean): Promise<InboxItem[]> {
-  const [requests, mail, complaints] = await Promise.all([admin ? listOrganisations(db) : [], listInbox(db), listOpenComplaints(db)]);
+export async function inboxItems(db: Db): Promise<InboxItem[]> {
+  const [requests, mail, complaints] = await Promise.all([listOrganisations(db), listInbox(db), listOpenComplaints(db)]);
   const items: InboxItem[] = [
     ...requests.map((o) => ({
       id: inboxId(o),

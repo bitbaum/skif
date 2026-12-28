@@ -76,16 +76,17 @@ export async function setDone(form: FormData) {
   revalidatePath(`${MANAGE}/inbox`);
 }
 
-const REFUSED = { error: "Only an admin can change this." };
+const REFUSED = { error: "This account does not have access." };
 const INCOMPLETE = { error: "Something is missing or does not fit. Check the fields." };
 
 /** One organisation's page: every change goes through here. */
-async function change(form: FormData, write: (id: string) => Promise<void> | null): Promise<ActionState> {
+async function change(form: FormData, write: (id: string) => Promise<ActionState | void> | null): Promise<ActionState> {
   if (!(await mayManageOrganisations())) return REFUSED;
   const id = idInput.safeParse(form.get("organisationId"));
   const writing = id.success ? write(id.data) : null;
   if (!id.success || !writing) return INCOMPLETE;
-  await writing;
+  const refused = await writing;
+  if (refused) return refused;
   revalidatePath(`${MANAGE}/organisations/${id.data}`);
   return null;
 }
@@ -105,9 +106,15 @@ export async function removeCountAction(_: ActionState, form: FormData): Promise
   return change(form, (id) => (count.success ? removeCount(getDb(), id, count.data) : null));
 }
 
+const FORECAST_ANSWERS = {
+  SAID: null,
+  STARTED: { error: "That day is over, so this would not be a forecast. Write it down before the measure starts." },
+  FIXED: { error: "This measure has started, so what was said stays as it was written." },
+} as const;
+
 export async function forecastAction(_: ActionState, form: FormData): Promise<ActionState> {
   const input = forecastInput.safeParse(formFields(form));
-  return change(form, (id) => (input.success ? addForecast(getDb(), id, input.data) : null));
+  return change(form, (id) => (input.success ? addForecast(getDb(), id, input.data).then((answer) => FORECAST_ANSWERS[answer]) : null));
 }
 
 /** Everything about one organisation, gone. Asked for twice: the box and the button. */

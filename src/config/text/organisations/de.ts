@@ -55,8 +55,9 @@ export const DE: OrganisationWords = {
     hurt: { name: "Verletzte", how: "Wie viele Behandlung brauchten. Nicht, wie viele Meldungen geschrieben wurden: Ein Team, das seinen Meldungen vertraut, schreibt mehr davon." },
     feltSafe: { name: "Wer sich sicher fühlt", how: "Gäste, Patienten und Personal werden gefragt, immer mit derselben Frage." },
     givenUp: { name: "Genommene Freiheit", how: "Wie oft jemand durchsucht, weggeschickt, festgehalten oder eingeschlossen wurde." },
-    watched: { name: "Aufgenommene Stunden", how: "Stunden, in denen man Menschen auf einer Aufnahme erkennen kann." },
-    putRight: { name: "Wiedergutgemacht", how: "Wie viele der Verletzten sagen, dass es wiedergutgemacht wurde." },
+    // \u00AD: where a narrow phone may break the word.
+    watched: { name: "Aufge\u00ADnommene Stunden", how: "Stunden, in denen man Menschen auf einer Aufnahme erkennen kann." },
+    putRight: { name: "Wiedergut\u00ADgemacht", how: "Wie viele der Verletzten sagen, dass es wiedergutgemacht wurde." },
     spent: { name: "Geld und Zeit", how: "Franken im Monat, Arbeitsstunden eingerechnet." },
   },
   numbersTitle: "Sechs Zahlen, nie eine Note",

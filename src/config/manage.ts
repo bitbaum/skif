@@ -17,7 +17,6 @@ export const office = defineBackOffice({
       id: "organisations",
       title: "Organisations",
       lead: "Who asked for help with a place, how far each one is, and what is counted there.",
-      adminOnly: true,
     },
     { id: "operations", title: "Operations", lead: "Bookings, incidents, complaints, mail and Protectors." },
     { id: "results", title: "Results", lead: "How well we do what we say. A bad figure is shown like a good one." },

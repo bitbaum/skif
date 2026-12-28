@@ -1,7 +1,7 @@
 import "server-only";
 import { conventionalFrom, fromAddress, isMailConfigured, sendMail } from "@bitbaum/mail-kit";
 import { createHash } from "node:crypto";
-import { and, asc, desc, eq, inArray, lt } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, lt } from "drizzle-orm";
 import { ORG_KEPT_DAYS, ORG_LIMITS } from "@/config/organisations";
 import { OPS_ALERT_SENDER_NAME } from "@/config/ops-alerts";
 import { measureTitles, organisationWords } from "@/config/text/organisations";
@@ -58,8 +58,24 @@ export async function addCount(db: Db, organisationId: string, input: CountInput
   await db.insert(organisationCounts).values({ organisationId, ...input });
 }
 
-export async function addForecast(db: Db, organisationId: string, input: ForecastInput): Promise<void> {
-  await db.insert(organisationForecasts).values({ organisationId, ...input });
+/**
+ * Write a forecast down. It can be changed until the day its measure starts,
+ * and never after: what is said once the numbers come in is not a forecast.
+ */
+export async function addForecast(db: Db, organisationId: string, input: ForecastInput): Promise<"SAID" | "STARTED" | "FIXED"> {
+  const today = new Date().toISOString().slice(0, 10);
+  if (input.startsOn < today) return "STARTED";
+  const { low, high, startsOn } = input;
+  const said = await db
+    .insert(organisationForecasts)
+    .values({ organisationId, ...input })
+    .onConflictDoUpdate({
+      target: [organisationForecasts.organisationId, organisationForecasts.measure, organisationForecasts.number],
+      set: { low, high, startsOn, createdAt: new Date() },
+      setWhere: gte(organisationForecasts.startsOn, today),
+    })
+    .returning({ id: organisationForecasts.id });
+  return said.length > 0 ? "SAID" : "FIXED";
 }
 
 /** Take back a count typed wrongly. A forecast is never deleted: it was said. */

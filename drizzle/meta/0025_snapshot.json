@@ -1,5 +1,5 @@
 {
-  "id": "e3e10a43-3d08-4cbb-aebf-37248483ebb5",
+  "id": "7886d8fe-5da2-44f1-8258-d59df0e39dd5",
   "prevId": "035ae85b-5095-4c80-b172-49c8952a8932",
   "version": "7",
   "dialect": "postgresql",
@@ -2775,17 +2775,29 @@
         }
       },
       "indexes": {
-        "organisation_forecasts_org_idx": {
-          "name": "organisation_forecasts_org_idx",
+        "organisation_forecasts_one_idx": {
+          "name": "organisation_forecasts_one_idx",
           "columns": [
             {
               "expression": "organisation_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
+            },
+            {
+              "expression": "measure",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "number",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
             }
           ],
-          "isUnique": false,
+          "isUnique": true,
           "concurrently": false,
           "method": "btree",
           "with": {}

@@ -48,6 +48,14 @@
   --acct-focus: var(--accent);
 }
 
+/* The back office is @bitbaum/adminkit: its one button per screen is Skif's
+   green, like every other button here. */
+:root {
+  --adk-action: var(--accent);
+  --adk-on-action: var(--accent-ink);
+  --adk-focus: var(--accent);
+}
+
 /* The booking thread is @bitbaum/chatkit; its --ck-* variables are mapped onto
    Skif's tokens here, once, so it follows Skif's colours and both themes.
    Secondary text uses Skif's muted ink (AA), not the fleet's lighter grey. */

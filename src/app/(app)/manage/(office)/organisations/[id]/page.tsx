@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
 import { Field, Select, TextArea, TextInput } from "@/components/fields";
 import { STAGE_LABELS } from "@/components/manage-organisations";
-import { Badge, Card, DefinitionList, Empty, formatWhen, PageHeader, type Tone } from "@/components/ui";
+import { Badge, Card, DefinitionList, Empty, formatDay, formatWhen, PageHeader, type Tone } from "@/components/ui";
 import { MANAGE, office } from "@/config/manage";
 import { COUNTED_BY, ORG_LIMITS, ORG_STAGES, PLACE_NUMBERS, type CountedBy, type PlaceNumber } from "@/config/organisations";
 import { findPlaceMeasure, measuresForKind } from "@/config/place-measures";
@@ -93,7 +93,7 @@ export default async function OrganisationPage({ params }: { params: Promise<{ i
               <tr>
                 <th className="py-2 pr-4 font-medium">Number</th>
                 <th className="py-2 pr-4 font-medium">Before</th>
-                <th className="py-2 font-medium">Since {start ?? "the first measure"}</th>
+                <th className="py-2 font-medium">Since {start ? formatDay(start) : "the first measure"}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -111,6 +111,9 @@ export default async function OrganisationPage({ params }: { params: Promise<{ i
             </tbody>
           </table>
         </div>
+        {start && counts.some((c) => c.from < start && c.to >= start) && (
+          <p className="mt-3 text-sm text-muted">A count that runs across {formatDay(start)} is on neither side. Split it into the days before and the days after.</p>
+        )}
         {counts.length > 0 && (
           <details className="mt-4">
             <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm text-accent underline">Every count ({counts.length})</summary>
@@ -118,7 +121,7 @@ export default async function OrganisationPage({ params }: { params: Promise<{ i
               {counts.map((c) => (
                 <li key={c.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-2">
                   <span className="font-medium">{words.numbers[c.number].name}: {c.value}{unitOf(c.number)}</span>
-                  <span className="text-muted">{c.from} to {c.to}, {COUNTED_LABELS[c.countedBy].toLowerCase()} counted</span>
+                  <span className="text-muted">{formatDay(c.from)} to {formatDay(c.to)}, {COUNTED_LABELS[c.countedBy].toLowerCase()} counted</span>
                   <ActionForm action={removeCountAction} submitLabel="Take back" variant="link" hidden={{ ...hidden, countId: c.id }} className="" />
                 </li>
               ))}
@@ -154,7 +157,7 @@ export default async function OrganisationPage({ params }: { params: Promise<{ i
                     {verdict && <Badge tone={verdict.tone}>{verdict.label}</Badge>}
                   </p>
                   <p className="text-sm text-muted">
-                    We said: {words.numbers[f.number].name.toLowerCase()} {signed(f.low)} to {signed(f.high)}, from {f.startsOn}.
+                    We said: {words.numbers[f.number].name.toLowerCase()} {signed(f.low)} to {signed(f.high)}, from {formatDay(f.startsOn)}.
                     {check && check.change !== null && ` Counted: ${signed(check.change)}, somewhere between ${signed(check.low!)} and ${signed(check.high!)}.`}
                   </p>
                   {check && !check.saidBefore && <p className="text-sm text-danger">Written down after it started, so it does not count as a forecast.</p>}
@@ -174,7 +177,7 @@ export default async function OrganisationPage({ params }: { params: Promise<{ i
               <Field label="to, %" hint="The weaker end"><TextInput type="number" name="high" min={-100} max={500} required /></Field>
               <Field label="Starts on" hint="The first day"><TextInput type="date" name="startsOn" required /></Field>
             </div>
-            <p className="text-sm text-muted">It stays as written. If it turns out wrong, that is a result.</p>
+            <p className="text-sm text-muted">You can change it until the measure starts. After that it stays as written: if it turns out wrong, that is a result.</p>
           </ActionForm>
         </details>
       </Card>

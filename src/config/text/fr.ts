@@ -70,8 +70,8 @@ export const FR: SiteWords = {
     jobs: "Mes missions",
     ops: "Gérer",
     opsClosed: {
-      title: "Opérations",
-      lead: "C’est ici que les personnes qui gèrent {brand} traitent les réservations, les incidents et les plaintes de tout le monde. Ce compte n’y a pas accès.",
+      title: "Gérer {brand}",
+      lead: "C’est ici que les personnes qui gèrent {brand} traitent les demandes, les réservations, les incidents et les plaintes de tout le monde. Ce compte n’y a pas accès.",
       yours: { title: "Vous cherchez votre plan ou vos réservations ?", body: "Ils se trouvent dans votre compte, pas ici.", plan: "Mon plan de sécurité", bookings: "Mes réservations" },
     },
   },

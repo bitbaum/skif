@@ -1,7 +1,9 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { ORG_KEPT_DAYS } from "@/config/organisations";
 import { organisationRequestInput } from "@/domain/organisations";
+import { eq } from "drizzle-orm";
 import { createTestDb } from "@/test/db";
+import { organisationForecasts } from "@/db/schema";
 import type { Db } from "@/db/types";
 import { inboxItems, organisationOf, workProviders } from "./manage-work";
 import { addCount, addForecast, getOrganisation, listOrganisations, purgeOldRequests, removeCount, replyDraft, replyToOrganisation, saveRequest, setClosed, setStage } from "./organisations";
@@ -28,14 +30,14 @@ describe("a request for a pilot", () => {
     expect(request({ howOften: "sometimes" }).howOften).toBeUndefined();
   });
 
-  it("waits in the Inbox with a reply in their language, for an admin only", async () => {
+  it("waits in the Inbox with a reply in their language", async () => {
     const id = await saveRequest(db, request());
-    const [item] = await inboxItems(db, true);
+    const [item] = await inboxItems(db);
     expect(organisationOf(item!.id)).toBe(id);
     expect(item!.draft).toContain("Das Team sieht seine eigenen Zahlen");
     expect(item!.draft).toContain("Kim");
-    expect(await inboxItems(db, false)).toEqual([]);
-    expect(workProviders(db, true).length).toBe(workProviders(db, false).length + 1);
+    const work = (await Promise.all(workProviders(db).map((provider) => provider()))).flat();
+    expect(work.map((action) => action.title).join()).toContain("Ward 4");
   });
 
   it("is closed by the reply only when the mail went", async () => {
@@ -89,12 +91,27 @@ describe("how we measure ourselves", () => {
     const later = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
     await addCount(db, id, { number: "hurt", from: "2026-01-01", to: "2026-06-30", value: 400, countedBy: "them" });
     await addCount(db, id, { number: "hurt", from: later, to: "2027-06-30", value: 200, countedBy: "independent" });
-    await addForecast(db, id, { measure: "ownNumbers", number: "hurt", low: -60, high: -30, startsOn: "2026-07-01" });
+    await db.insert(organisationForecasts).values({ organisationId: id, measure: "ownNumbers", number: "hurt", low: -60, high: -30, startsOn: "2026-07-01" });
     const read = async () => Object.fromEntries((await ownResults(db)).map((r) => [r.key, r]));
     // Written today for a start long past: not a forecast.
     expect((await read()).forecast).toMatchObject({ n: null, of: 0 });
     await addForecast(db, id, { measure: "calmTeam", number: "hurt", low: -60, high: -30, startsOn: later });
     expect((await read()).forecast).toMatchObject({ n: 1, of: 1 });
+  });
+
+  it("lets a forecast be changed until its measure starts, and never after", async () => {
+    const id = await saveRequest(db, request());
+    const inDays = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+    const say = (low: number, startsOn: string) => addForecast(db, id, { measure: "calmTeam", number: "hurt", low, high: 0, startsOn });
+    const said = async () => (await getOrganisation(db, id))!.forecasts.map((f) => f.low);
+    expect(await say(-10, inDays(-1))).toBe("STARTED");
+    expect(await said()).toEqual([]);
+    expect(await say(-10, inDays(7))).toBe("SAID");
+    expect(await say(-20, inDays(8))).toBe("SAID");
+    expect(await said()).toEqual([-20]);
+    await db.update(organisationForecasts).set({ startsOn: inDays(-1) }).where(eq(organisationForecasts.organisationId, id));
+    expect(await say(-90, inDays(9))).toBe("FIXED");
+    expect(await said()).toEqual([-20]);
   });
 
   it("takes a wrong count back only at its own organisation", async () => {
