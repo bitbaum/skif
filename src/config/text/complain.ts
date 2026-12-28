@@ -46,9 +46,8 @@ const EN: ComplainWords = {
   category: "What is it about?",
   categories: {
     DISRESPECT: "Disrespect or harassment",
-    DISCRIMINATION: "Discrimination",
     PRIVACY: "A breach of privacy",
-    FORCE: "Threats or force",
+    FELT_UNSAFE: "I felt unsafe",
     UNPROFESSIONAL: "Unprofessional conduct",
     OTHER: "Something else",
   },
@@ -83,9 +82,8 @@ const DE: ComplainWords = {
   category: "Worum geht es?",
   categories: {
     DISRESPECT: "Respektlosigkeit oder Belästigung",
-    DISCRIMINATION: "Diskriminierung",
     PRIVACY: "Verletzung der Privatsphäre",
-    FORCE: "Drohung oder Gewalt",
+    FELT_UNSAFE: "Ich fühlte mich nicht sicher",
     UNPROFESSIONAL: "Unprofessionelles Verhalten",
     OTHER: "Etwas anderes",
   },
@@ -120,9 +118,8 @@ const FR: ComplainWords = {
   category: "De quoi s'agit-il ?",
   categories: {
     DISRESPECT: "Manque de respect ou harcèlement",
-    DISCRIMINATION: "Discrimination",
     PRIVACY: "Atteinte à la vie privée",
-    FORCE: "Menaces ou violence",
+    FELT_UNSAFE: "Je ne me sentais pas en sécurité",
     UNPROFESSIONAL: "Comportement non professionnel",
     OTHER: "Autre chose",
   },
@@ -157,9 +154,8 @@ const IT: ComplainWords = {
   category: "Di che cosa si tratta?",
   categories: {
     DISRESPECT: "Mancanza di rispetto o molestie",
-    DISCRIMINATION: "Discriminazione",
     PRIVACY: "Violazione della privacy",
-    FORCE: "Minacce o violenza",
+    FELT_UNSAFE: "Non mi sentivo al sicuro",
     UNPROFESSIONAL: "Comportamento non professionale",
     OTHER: "Altro",
   },
