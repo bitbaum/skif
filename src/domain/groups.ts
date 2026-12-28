@@ -91,3 +91,14 @@ export function buildGroupPlan(
     lessons,
   });
 }
+
+/**
+ * How many of the others must agree before someone is taken out of a group.
+ * Where each person counts, all of them: together they could leave and start
+ * again without that person anyway, so this gives nobody a new power, and one
+ * of several cannot push another out to be rid of their limits.
+ */
+export function agreementsToRemove(kind: GroupKind, members: number): number {
+  const others = members - 1;
+  return groupKind(kind).decides === "EACH" ? others : Math.floor(others / 2) + 1;
+}

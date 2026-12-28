@@ -32,9 +32,10 @@ import { listAssessments } from "@/server/assessments";
 import { listCustomerBookings } from "@/server/bookings";
 import { outcomesOf } from "@/server/step-outcomes";
 import { listEnvironments } from "@/server/environments";
-import { listGroups } from "@/server/groups";
+import { listFarewells, listGroups } from "@/server/groups";
 import { getPreferences } from "@/server/preferences";
 import { requireViewer } from "@/server/viewer";
+import { readFarewellAction } from "../groups/actions";
 import { assessLifeAction, createEnvironmentAction } from "./actions";
 
 export const metadata: Metadata = { title: "Safety assessment" };
@@ -49,12 +50,13 @@ export default async function AssessmentsPage() {
   const db = getDb();
   const prefs = await getPreferences(db, viewer.sub);
   if (!prefs) redirect("/preferences?next=/assessments");
-  const [past, environments, outcomes, bookings, shared] = await Promise.all([
+  const [past, environments, outcomes, bookings, shared, farewells] = await Promise.all([
     listAssessments(db, viewer.sub),
     listEnvironments(db, viewer.sub),
     outcomesOf(db, viewer.sub),
     listCustomerBookings(db, viewer.sub),
     listGroups(db, viewer.sub),
+    listFarewells(db, viewer.sub),
   ]);
   const places = environments.filter((e) => e.type !== "PERSON");
   const latest = past[0];
@@ -72,6 +74,26 @@ export default async function AssessmentsPage() {
         title="Safety assessment"
         lead="Tell us what matters to you and what worries you, and what you already do. You get the most proportionate plan within your limits and budget — and if the answer is to buy nothing, we say so."
       />
+      {farewells.map((f) => (
+        <Card
+          key={f.id}
+          title={`You are no longer part of “${f.groupName}”`}
+          className="mb-6"
+        >
+          <form action={readFarewellAction} className="space-y-3 text-sm">
+            <input type="hidden" name="id" value={f.id} />
+            <p>
+              The others took you out of this shared plan on{" "}
+              {formatWhen(f.createdAt)}. Your part is gone from it. If you had
+              answered, your answers are now a plan of your own, below under
+              “Past plans”.
+            </p>
+            <button type="submit" className={buttonClass.secondary}>
+              I have read this
+            </button>
+          </form>
+        </Card>
+      ))}
       {next.length > 0 && (
         <Card title="Next for you" className="mb-6">
           <ul className="divide-y divide-line">

@@ -33,7 +33,7 @@ export const PRIVACY_IT: SitePage = {
         ],
         [
           "Piani che condividi",
-          "Il nome della famiglia, il nome che usi al suo interno, ciò che vi indichi e ciò che il gruppo ha detto delle sue misure, senza dire chi. Gli inviti aperti restano finché non vengono usati o ritirati, e valgono al massimo sette giorni. Se esci, la tua parte viene cancellata subito.",
+          "Il nome della famiglia, il nome che usi al suo interno, ciò che vi indichi e ciò che il gruppo ha detto delle sue misure, senza dire chi. Gli inviti aperti restano finché non vengono usati o ritirati, e valgono al massimo sette giorni. Se dei membri sono d'accordo di togliere qualcuno, resta registrato chi ha detto sì finché non è fatto o annullato. Se esci, la tua parte viene cancellata subito. Chi viene tolto trova una nota al riguardo, conservata finché non l'ha letta.",
           "Gli altri vedono il piano e i limiti che rispetta, mai di chi è una risposta o un limite. In una famiglia piccola spesso si può indovinare.",
         ],
         [

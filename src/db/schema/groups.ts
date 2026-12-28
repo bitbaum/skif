@@ -1,6 +1,6 @@
 /** Groups that share one safety plan. The plan itself is not a row: it is
  * worked out from the members (src/domain/groups.ts). */
-import { index, jsonb, pgTable, primaryKey, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { foreignKey, index, jsonb, pgTable, primaryKey, text, timestamp, uuid } from "drizzle-orm/pg-core";
 import type { GroupKind } from "@/config/groups";
 import type { GroupAnswers } from "@/domain/groups";
 import type { StepHelped, StepStatus } from "@/domain/step-outcomes";
@@ -62,3 +62,28 @@ export const groupStepOutcomes = pgTable(
   },
   (t) => [primaryKey({ columns: [t.groupId, t.interventionKey] })],
 );
+
+/** One member agreeing that another should no longer be in the group. Gone as
+ * soon as either of them is out, or the one who agreed takes it back. */
+export const groupRemovals = pgTable(
+  "group_removals",
+  {
+    groupId: uuid("group_id").notNull(),
+    sub: text("sub").notNull(),
+    agreedBy: text("agreed_by").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.groupId, t.sub, t.agreedBy] }),
+    foreignKey({ columns: [t.groupId, t.sub], foreignColumns: [groupMembers.groupId, groupMembers.sub] }).onDelete("cascade"),
+    foreignKey({ columns: [t.groupId, t.agreedBy], foreignColumns: [groupMembers.groupId, groupMembers.sub] }).onDelete("cascade"),
+  ],
+);
+
+/** What someone taken out of a group is told, until they have read it. */
+export const groupFarewells = pgTable("group_farewells", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  sub: text("sub").notNull(),
+  groupName: text("group_name").notNull(),
+  createdAt: createdAt(),
+});

@@ -19,7 +19,7 @@ import { findIntervention } from "@/config/interventions";
 import { planSteps } from "@/domain/safety-plan";
 import { getGroup, type GroupView } from "@/server/groups";
 import { requireViewer } from "@/server/viewer";
-import { groupStepAction, inviteAction, leaveAction, withdrawInviteAction } from "../actions";
+import { groupStepAction, inviteAction, leaveAction, removalAction, withdrawInviteAction } from "../actions";
 
 export const metadata: Metadata = { title: "Shared safety plan" };
 
@@ -114,7 +114,7 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
                 hidden={{ groupId: group.id }}
               >
                 <p className="text-sm">
-                  Your limits and answers leave the plan at once. Nobody can remove you, and nobody has to agree.
+                  Your limits and answers leave the plan at once, and nobody has to agree.
                   {group.members.length === 1 && " You are the last one, so the plan ends with you."}
                 </p>
                 {group.me.answers && (
@@ -141,13 +141,16 @@ function People({ group }: { group: GroupView }) {
   return (
     <Card title="Who shares it">
       <ul className="divide-y divide-line">
-        {group.members.map((m, n) => (
-          <li key={n} className="flex items-center justify-between gap-3 py-2 text-sm">
-            <span className="min-w-0 break-words font-medium">
-              {m.name}
-              {m.me && <span className="font-normal text-muted"> (you)</span>}
-            </span>
-            <Badge tone={m.answered ? "accent" : "neutral"}>{m.answered ? "In the plan" : "Not yet"}</Badge>
+        {group.members.map((m) => (
+          <li key={m.ref} className="py-2 text-sm">
+            <div className="flex items-center justify-between gap-3">
+              <span className="min-w-0 break-words font-medium">
+                {m.name}
+                {m.me && <span className="font-normal text-muted"> (you)</span>}
+              </span>
+              <Badge tone={m.answered ? "accent" : "neutral"}>{m.answered ? "In the plan" : "Not yet"}</Badge>
+            </div>
+            {!m.me && <Removal group={group} member={m} />}
           </li>
         ))}
       </ul>
@@ -178,5 +181,51 @@ function People({ group }: { group: GroupView }) {
         />
       </div>
     </Card>
+  );
+}
+
+/** Taking someone out needs everybody else. Said in full before the button. */
+function Removal({ group, member }: { group: GroupView; member: GroupView["members"][number] }) {
+  const { removal } = member;
+  const form = (agree: boolean, label: string) => (
+    <ActionForm
+      action={removalAction}
+      submitLabel={label}
+      variant={agree ? "danger" : "secondary"}
+      hidden={{ groupId: group.id, member: member.ref, agree: agree ? "yes" : "no" }}
+    />
+  );
+  const after = `Then ${member.name}'s part leaves the plan. Their answers become a plan of their own, and they are told that they are no longer in this one. Open invitations stop working.`;
+  if (removal) {
+    return (
+      <div className="mt-2 space-y-3 rounded-lg border border-line p-3 print:hidden">
+        <p>
+          {removal.agreed} of {removal.needed} agree that {member.name} should leave this plan. {member.name} does not see
+          this.
+        </p>
+        {removal.byMe ? form(false, "Take back my yes") : (
+          <>
+            <p className="text-muted">{after}</p>
+            {form(true, "I agree")}
+          </>
+        )}
+      </div>
+    );
+  }
+  return (
+    <details className="print:hidden">
+      <summary className={`${buttonClass.link} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+        Remove {member.name}
+      </summary>
+      <div className="space-y-3 rounded-lg border border-line p-3">
+        <p>
+          {group.members.length === 2
+            ? "There are only two of you, so this happens at once."
+            : `Everyone else here has to agree. Until then ${member.name} does not see it.`}
+        </p>
+        <p className="text-muted">{after}</p>
+        {form(true, group.members.length === 2 ? `Remove ${member.name}` : "Ask the others")}
+      </div>
+    </details>
   );
 }
