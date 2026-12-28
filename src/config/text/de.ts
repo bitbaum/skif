@@ -69,8 +69,11 @@ export const DE: SiteWords = {
     training: "Training",
     protector: "Protector",
     jobs: "Meine Einsätze",
-    opsDenied: "Betrieb ist nur für die Leute, die diesen Dienst führen. Weiter geht es bei deinem Sicherheitsplan.",
-    opsDeniedBack: "Sicherheitsplan",
+    opsClosed: {
+      title: "Betrieb",
+      lead: "Hier bearbeiten die Leute, die {brand} betreiben, Buchungen, Vorfälle und Beschwerden von allen. Dieses Konto hat keinen Zugang.",
+      yours: { title: "Suchst du deinen Plan oder deine Buchungen?", body: "Sie sind in deinem Konto, nicht hier.", plan: "Mein Sicherheitsplan", bookings: "Meine Buchungen" },
+    },
     ops: "Betrieb",
   },
   account: {

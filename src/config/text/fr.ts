@@ -69,8 +69,11 @@ export const FR: SiteWords = {
     protector: "Protector",
     jobs: "Mes missions",
     ops: "Opérations",
-    opsDenied: "Les opérations sont réservées aux personnes qui font tourner ce service. Continuez depuis votre plan de sécurité.",
-    opsDeniedBack: "Plan de sécurité",
+    opsClosed: {
+      title: "Opérations",
+      lead: "C’est ici que les personnes qui gèrent {brand} traitent les réservations, les incidents et les plaintes de tout le monde. Ce compte n’y a pas accès.",
+      yours: { title: "Vous cherchez votre plan ou vos réservations ?", body: "Ils se trouvent dans votre compte, pas ici.", plan: "Mon plan de sécurité", bookings: "Mes réservations" },
+    },
   },
   account: {
     pageTitle: "Créer un compte ou se connecter",

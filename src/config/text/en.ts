@@ -77,8 +77,11 @@ export const EN = {
     protector: "Protector",
     jobs: "My jobs",
     ops: "Operations",
-    opsDenied: "Operations is only for the people who run this service. Your Safety plan is the place to continue.",
-    opsDeniedBack: "Safety plan",
+    opsClosed: {
+      title: "Operations",
+      lead: "This is where the people who run {brand} answer bookings, incidents and complaints from everyone. This account does not have access.",
+      yours: { title: "Looking for your own plan or bookings?", body: "They are in your account, not here.", plan: "My Safety plan", bookings: "My bookings" },
+    },
   },
   account: {
     pageTitle: "Create an account or sign in",
