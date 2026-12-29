@@ -68,7 +68,7 @@ export const PUBLIC_DEVELOPMENT: DevelopmentProfile = {
   changelog: [
     {
       date: "2026-12-28",
-      done: "The Protectors page now says what stands behind a Protector: an application Operations reviewed and approved, and each capability a job requires checked against its evidence. It also says that what you send is a request, confirmed only when a Protector accepts. The page for joining no longer calls Skif a company.",
+      done: "The Protectors page now says what stands behind a Protector: an application Operations reviewed and approved, and each capability a job requires checked against its evidence. It also says that what you send is a request, confirmed only when a Protector accepts. The page for joining no longer speaks of a company.",
     },
     {
       date: "2026-12-28",
