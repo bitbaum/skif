@@ -21,10 +21,11 @@ export function protectorsPage(): SitePage {
         eyebrow: "Protectors",
         statement: "Someone calm beside you.",
         lead: [
-          "A Skif Protector is a vetted professional you would want next to you: observant, steady, trained in de-escalation and first aid. Chosen for judgment rather than size, matched to what you asked for, and the match is explained.",
+          "A Skif Protector is someone whose application Operations has reviewed and approved, with each capability a job requires verified against its evidence. Chosen for judgment rather than size, matched to what you asked for, and the match is explained.",
+          "What you send is a request, not a confirmed booking: it is confirmed when a Protector accepts, and it expires at its start time if none does.",
         ],
         actions: [
-          { label: "Book a Protector", href: signInTo("/bookings/new") },
+          { label: "Request a Protector", href: signInTo("/bookings/new") },
           { label: "Become a Protector", href: "/join" },
         ],
       },

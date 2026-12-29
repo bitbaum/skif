@@ -27,7 +27,7 @@ export function joinPage(): SitePage {
         eyebrow: "Join",
         statement: "Work with Skif.",
         lead: [
-          "Skif is a new safety company, built on judgment rather than intimidation. It needs three kinds of people: Protectors to be with those who ask, schools to teach what Protectors learn, and specialists for the steps a Safety Plan recommends.",
+          "Skif is built on judgment rather than intimidation. It needs three kinds of people: Protectors to be with those who ask, schools to teach what Protectors learn, and specialists for the steps a Safety Plan recommends.",
         ],
         actions: [
           { label: "Apply as a Protector", href: signInTo("/protector") },

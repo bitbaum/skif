@@ -194,7 +194,7 @@ export const FR: OrganisationWords = {
     email: "Votre adresse e-mail",
     message: "Que se passe-t-il chez vous ? (facultatif)",
     messageHint: "Pas de noms de personnes blessées, s'il vous plaît.",
-    kept: "Nous gardons cela, avec ce que vous avez coché, pour vous répondre. S'il n'y a pas d'essai, nous l'effaçons un an après avoir clos votre demande, ou dès que vous le demandez.",
+    kept: "Nous gardons cela, avec ce que vous avez coché, pour vous répondre. S'il n'y a pas d'essai, nous l'effaçons une fois un an écoulé depuis la clôture de votre demande, à la prochaine ouverture de la liste des demandes, ou dès que vous le demandez.",
     send: "Demander un essai",
     sending: "Envoi…",
     missing: "Indiquez votre organisation, votre nom et une adresse e-mail valable.",

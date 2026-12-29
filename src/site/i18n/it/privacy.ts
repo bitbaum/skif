@@ -49,7 +49,7 @@ export const PRIVACY_IT: SitePage = {
         ],
         [
           "Richieste di organizzazioni",
-          "Il nome dell'organizzazione, il tuo nome e indirizzo e-mail, ciò che hai spuntato e scritto, e la nostra risposta. Senza una prova, cancellato un anno dopo la chiusura della richiesta. Durante una prova, quante persone sono state ferite, perquisite e così via, mai chi.",
+          "Il nome dell'organizzazione, il tuo nome e indirizzo e-mail, ciò che hai spuntato e scritto, e la nostra risposta. Senza una prova, cancellato trascorso un anno dalla chiusura della richiesta, alla successiva apertura dell'elenco delle richieste. Durante una prova, quante persone sono state ferite, perquisite e così via, mai chi.",
           "Chi gestisce {brand} e può vedere le richieste",
         ],
         [

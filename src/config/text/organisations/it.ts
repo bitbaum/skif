@@ -194,7 +194,7 @@ export const IT: OrganisationWords = {
     email: "Il tuo indirizzo e-mail",
     message: "Che cosa succede da voi? (facoltativo)",
     messageHint: "Per favore, niente nomi di persone ferite.",
-    kept: "Conserviamo questo, insieme a ciò che hai spuntato, per risponderti. Se non ne nasce una prova, lo cancelliamo un anno dopo aver chiuso la richiesta, o appena lo chiedi.",
+    kept: "Conserviamo questo, insieme a ciò che hai spuntato, per risponderti. Se non ne nasce una prova, lo cancelliamo trascorso un anno dalla chiusura della richiesta, alla successiva apertura dell'elenco delle richieste, o appena lo chiedi.",
     send: "Chiedi una prova",
     sending: "Invio…",
     missing: "Indica la tua organizzazione, il tuo nome e un indirizzo e-mail valido.",

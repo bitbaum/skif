@@ -194,7 +194,7 @@ export const EN: OrganisationWords = {
     email: "Your email address",
     message: "What happens at your place? (optional)",
     messageHint: "No names of people who were hurt, please.",
-    kept: "We keep this, with what you ticked, to answer you. If no pilot comes of it, it is deleted a year after we closed your request, or as soon as you ask.",
+    kept: "We keep this, with what you ticked, to answer you. If no pilot comes of it, it is deleted once a year has passed since we closed your request, the next time we open the list of requests, or as soon as you ask.",
     send: "Ask for a pilot",
     sending: "Sending…",
     missing: "Please fill in your organisation, your name and an email address that works.",

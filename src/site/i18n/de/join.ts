@@ -10,7 +10,7 @@ export const JOIN_DE: SitePage = {
       eyebrow: "Mitmachen",
       statement: "Arbeite mit Skif.",
       lead: [
-        "Skif ist ein neues Sicherheitsunternehmen, gebaut auf Urteilsvermögen statt Einschüchterung. Es braucht drei Arten von Menschen: Protectors, die bei denen sind, die darum bitten, Schulen, die lehren, was Protectors lernen, und Fachleute für die Schritte, die ein Sicherheitsplan empfiehlt.",
+        "Skif ist auf Urteilsvermögen gebaut statt auf Einschüchterung. Es braucht drei Arten von Menschen: Protectors, die bei denen sind, die darum bitten, Schulen, die lehren, was Protectors lernen, und Fachleute für die Schritte, die ein Sicherheitsplan empfiehlt.",
       ],
       actions: [
         { label: "Als Protector bewerben", href: "/signin?mode=create&from=%2Fprotector" },
